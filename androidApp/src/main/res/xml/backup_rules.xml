@@ -4,4 +4,7 @@
     <exclude
         domain="sharedpref"
         path="filmy_account.xml" />
+    <exclude
+        domain="file"
+        path="datastore/filmy_account.preferences_pb" />
 </full-backup-content>

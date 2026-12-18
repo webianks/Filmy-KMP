@@ -13,6 +13,7 @@ kotlin {
             implementation(project(":core:network"))
             implementation(project(":core:database"))
             implementation(project(":core:datastore"))
+            implementation(libs.koin.core)
             // api: the dtos are @Serializable, and feature data modules decode them too.
             api(libs.kotlinx.serialization.json)
         }

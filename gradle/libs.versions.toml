@@ -7,7 +7,9 @@ google-services = "4.4.4"
 firebase-crashlytics-plugin = "3.0.6"
 compose-screenshot = "0.0.1-alpha15"
 compose-multiplatform = "1.12.2"
-compose-multiplatform-material3 = "1.9.0"
+# Alpha: the first matching Compose Multiplatform 1.12 that makes the expressive APIs
+# (LoadingIndicator) public. androidApp uses an alpha material3 for them too.
+compose-multiplatform-material3 = "1.12.0-alpha03"
 
 androidx-activity = "1.11.0"
 androidx-appcompat = "1.7.1"

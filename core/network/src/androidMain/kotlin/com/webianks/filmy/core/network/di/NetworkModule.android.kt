@@ -1,0 +1,13 @@
+package com.webianks.filmy.core.network.di
+
+import io.ktor.client.engine.HttpClientEngine
+import io.ktor.client.engine.okhttp.OkHttp
+import io.ktor.client.plugins.logging.ANDROID
+import io.ktor.client.plugins.logging.Logger
+import org.koin.core.module.Module
+import org.koin.dsl.module
+
+internal actual val platformNetworkModule: Module = module {
+    single<HttpClientEngine> { OkHttp.create() }
+    single<Logger> { Logger.ANDROID }
+}

@@ -1,5 +1,7 @@
 package com.webianks.filmy.core.domain.crash_reporting
 
+import com.webianks.filmy.core.domain.error.DataError
+import com.webianks.filmy.core.domain.error.DataException
 import kotlin.concurrent.Volatile
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.io.IOException
@@ -28,5 +30,8 @@ object CrashReporting {
 fun Throwable.reportNonFatal() {
     if (this is CancellationException) return
     if (this is IOException) return
+    if (this is DataException && error in CONNECTIVITY_ERRORS) return
     runCatching { CrashReporting.reporter.recordNonFatal(this) }
 }
+
+private val CONNECTIVITY_ERRORS = setOf(DataError.NO_INTERNET, DataError.REQUEST_TIMEOUT)

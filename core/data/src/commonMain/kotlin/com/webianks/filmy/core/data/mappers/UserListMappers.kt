@@ -9,7 +9,7 @@ internal fun MediaType.toTmdbMediaType(): String = when (this) {
     MediaType.TV -> "tv"
 }
 
-fun TmdbListItemDto.toModel(): UserListItem? = UserListItem(
+internal fun TmdbListItemDto.toModel(): UserListItem? = UserListItem(
     id = id ?: return null,
     type = if (mediaType == "tv") MediaType.TV else MediaType.MOVIE,
     title = title ?: name ?: "",

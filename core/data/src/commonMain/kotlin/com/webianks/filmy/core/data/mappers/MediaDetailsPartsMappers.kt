@@ -43,7 +43,7 @@ fun SpokenLanguageDto.toModel(): SpokenLanguage? = SpokenLanguage(
     englishName = englishName?.takeIf { it.isNotBlank() },
 )
 
-fun TmdbListDto.toModel(): UserList? = UserList(
+internal fun TmdbListDto.toModel(): UserList? = UserList(
     id = id ?: return null,
     name = name.orEmpty(),
     description = description?.takeIf { it.isNotBlank() },

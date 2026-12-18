@@ -6,21 +6,21 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class TmdbListsPageDto(
+internal data class TmdbListsPageDto(
     @SerialName("page") val page: Int? = null,
     @SerialName("results") val results: List<TmdbListDto> = emptyList(),
     @SerialName("total_pages") val totalPages: Int? = null,
 )
 
 @Serializable
-data class TmdbListDetailsDto(
+internal data class TmdbListDetailsDto(
     @SerialName("page") val page: Int? = null,
     @SerialName("results") val results: List<TmdbListItemDto> = emptyList(),
     @SerialName("total_pages") val totalPages: Int? = null,
 )
 
 @Serializable
-data class TmdbListItemDto(
+internal data class TmdbListItemDto(
     @SerialName("id") val id: Int? = null,
     @SerialName("media_type") val mediaType: String? = null,
     @SerialName("title") val title: String? = null,
@@ -32,7 +32,7 @@ data class TmdbListItemDto(
 
 @OptIn(ExperimentalSerializationApi::class)
 @Serializable
-data class CreateListRequestDto(
+internal data class CreateListRequestDto(
     @SerialName("name") val name: String,
     @SerialName("description") val description: String = "",
     // TMDB requires it, and kotlinx leaves out values equal to their default.
@@ -40,25 +40,25 @@ data class CreateListRequestDto(
 )
 
 @Serializable
-data class CreateListResponseDto(
+internal data class CreateListResponseDto(
     @SerialName("id") val id: Int? = null,
     @SerialName("success") val success: Boolean? = null,
 )
 
 @Serializable
-data class ListItemsRequestDto(
+internal data class ListItemsRequestDto(
     @SerialName("items") val items: List<ListItemRefDto>,
 )
 
 @Serializable
-data class ListItemRefDto(
+internal data class ListItemRefDto(
     @SerialName("media_type") val mediaType: String,
     @SerialName("media_id") val mediaId: Int,
 )
 
 // TMDB answers 200 even when it rejects an item, and reports that per item.
 @Serializable
-data class ListItemsResponseDto(
+internal data class ListItemsResponseDto(
     @SerialName("success") val success: Boolean? = null,
     @SerialName("results") val results: List<ListItemResultDto> = emptyList(),
 ) {
@@ -66,7 +66,7 @@ data class ListItemsResponseDto(
 }
 
 @Serializable
-data class ListItemResultDto(
+internal data class ListItemResultDto(
     @SerialName("media_id") val mediaId: Int? = null,
     @SerialName("media_type") val mediaType: String? = null,
     @SerialName("success") val success: Boolean? = null,

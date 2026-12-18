@@ -3,6 +3,8 @@ package com.webianks.filmy.core.domain
 import com.webianks.filmy.core.domain.crash_reporting.CrashReporter
 import com.webianks.filmy.core.domain.crash_reporting.CrashReporting
 import com.webianks.filmy.core.domain.crash_reporting.reportNonFatal
+import com.webianks.filmy.core.domain.error.DataError
+import com.webianks.filmy.core.domain.error.DataException
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -51,6 +53,23 @@ class CrashReportingTest {
         IOException("offline").reportNonFatal()
 
         assertTrue(reporter.recorded.isEmpty())
+    }
+
+    @Test
+    fun `a wrapped connectivity failure is not reported`() {
+        DataException(DataError.NO_INTERNET).reportNonFatal()
+        DataException(DataError.REQUEST_TIMEOUT).reportNonFatal()
+
+        assertTrue(reporter.recorded.isEmpty())
+    }
+
+    @Test
+    fun `a server error is reported`() {
+        val failure = DataException(DataError.SERVER)
+
+        failure.reportNonFatal()
+
+        assertEquals(listOf<Throwable>(failure), reporter.recorded)
     }
 
     @Test

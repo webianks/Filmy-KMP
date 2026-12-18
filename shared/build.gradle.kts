@@ -73,6 +73,9 @@ kotlin {
             implementation(project(":feature:settings:data"))
             implementation(project(":feature:settings:presentation"))
 
+            // api: startFilmyKoin takes Koin types, so its callers need them too.
+            api(libs.koin.core)
+
             implementation(libs.jetbrains.compose.runtime)
             implementation(libs.jetbrains.compose.foundation)
             implementation(libs.jetbrains.compose.ui)

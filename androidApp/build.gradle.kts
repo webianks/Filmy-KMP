@@ -100,6 +100,7 @@ kotlin {
 
 dependencies {
     implementation(project(":shared"))
+    implementation(libs.koin.android)
 
     implementation(libs.kotlin.stdlib.jdk7)
     implementation(libs.material)

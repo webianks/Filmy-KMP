@@ -5,7 +5,7 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 
 /** `filmy.kmp.compose`: adds Compose Multiplatform to a `filmy.kmp.library` module. */
 class KmpComposeConventionPlugin : Plugin<Project> {
-    override fun apply(target: Project) = with(target) {
+    override fun apply(target: Project): Unit = with(target) {
         pluginManager.apply("filmy.kmp.library")
         pluginManager.apply("org.jetbrains.kotlin.plugin.compose")
         pluginManager.apply("org.jetbrains.compose")
@@ -19,5 +19,8 @@ class KmpComposeConventionPlugin : Plugin<Project> {
                 implementation(libs.library("jetbrains-compose-ui-tooling-preview"))
             }
         }
+
+        // Android Studio renders @Preview with ui-tooling, which the app itself never needs.
+        dependencies.add("androidRuntimeClasspath", libs.library("jetbrains-compose-ui-tooling"))
     }
 }

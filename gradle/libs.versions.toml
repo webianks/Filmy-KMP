@@ -39,6 +39,8 @@ compose-material3 = "1.5.0-alpha16"
 firebase-bom = "34.11.0"
 junit = "4.13.2"
 koin = "4.2.2"
+# 0.18 and later need Kotlin Gradle plugin 2.3.20+, which would raise the project's Kotlin.
+buildkonfig = "0.17.1"
 kotlinx-coroutines = "1.10.2"
 kotlinx-datetime = "0.8.0"
 kotlinx-io = "0.9.3"
@@ -167,3 +169,4 @@ google-services = { id = "com.google.gms.google-services", version.ref = "google
 firebase-crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "firebase-crashlytics-plugin" }
 compose-screenshot = { id = "com.android.compose.screenshot", version.ref = "compose-screenshot" }
 compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "compose-multiplatform" }
+buildkonfig = { id = "com.codingfeline.buildkonfig", version.ref = "buildkonfig" }

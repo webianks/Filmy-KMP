@@ -31,30 +31,6 @@ class AppRouteTest {
     }
 
     @Test
-    fun `list and collection routes fill their pattern`() {
-        assertEquals(
-            AppRoute.ReviewsList.fill("id" to 27205, "isTv" to false, "title" to "Inception"),
-            AppRoute.ReviewsList.create(27205, false, "Inception"),
-        )
-        assertEquals(
-            AppRoute.ListDetails.fill("listId" to 8, "listName" to "Faves"),
-            AppRoute.ListDetails.create(8, "Faves"),
-        )
-        assertEquals(
-            AppRoute.Franchise.fill("id" to 10, "name" to "Bond"),
-            AppRoute.Franchise.create(10, "Bond"),
-        )
-        assertEquals(
-            AppRoute.SeasonDetails.fill("tvId" to 1399, "seasonNumber" to 2, "showTitle" to "Dark"),
-            AppRoute.SeasonDetails.create(1399, 2, "Dark"),
-        )
-        assertEquals(
-            AppRoute.Gallery.fill("id" to 27205, "isTv" to false),
-            AppRoute.Gallery.create(27205, false),
-        )
-    }
-
-    @Test
     fun `discover adds the keyword only when both id and name are given`() {
         assertEquals("discover/true", AppRoute.Discover.create(isTv = true))
         assertEquals("discover/false", AppRoute.Discover.create(isTv = false, keywordId = 9715))

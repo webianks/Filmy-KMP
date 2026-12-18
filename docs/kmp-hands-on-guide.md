@@ -133,7 +133,8 @@ Core:
 | `ui/home/MoviesRepository`, `AccountRepository`, `AccountSyncRepository` (used across features) | interfaces in `:core:domain`, implementations in `:core:data` |
 | `ui/theme/**`, the generic parts of `ui/common/**` (icons, components that know nothing of movies) | `:core:designsystem` |
 | parts of `ui/common/**` built on the models (poster cards, paging states), `utility/ImageConfig` | `:core:ui` |
-| route definitions from `core/navigation/AppRoute.kt` | `:core:navigation` |
+| routes from `core/navigation/AppRoute.kt` that a feature other than the owner opens | `:core:navigation` |
+| the other routes in `AppRoute.kt` | the owning feature's `presentation`; the four tab graph routes go to `shared` |
 | `AppNavHost`, `AppNavigationBar`, `TopLevelDestination`, the scaffold in `MainActivityCompose` | `shared` |
 | `ui/widget/**`, `FilmyApplication`, `MainActivity`, Firebase setup | stay in `androidApp` |
 
@@ -339,7 +340,8 @@ screens call the moved ViewModels until the screens move too.
 3. Theme into `:core:designsystem`, shared components into `:core:ui`, then screens leaf-first
    (reviews, gallery, people) into their `presentation` modules, with androidApp calling the
    moved composables.
-4. Navigation last: routes in `:core:navigation`, `AppNavHost` and the bottom bar in `shared`,
+4. Navigation last: each feature's own routes in its `presentation`, `AppNavHost`, the graph
+   routes and the bottom bar in `shared`,
    then `MainActivity.setContent { App() }`.
 
 **Watch for:**
@@ -350,9 +352,12 @@ screens call the moved ViewModels until the screens move too.
   `filmy.kmp.compose`.
 - `Res` is `internal` by default (`publicResClass = false`). Presentation modules can use
   `:core:designsystem`'s strings only if it sets `publicResClass = true`.
-- `:core:navigation` is a plain library, without Compose: it holds route definitions only
-  (string constants today, `@Serializable` objects later, which needs the serialization
-  plugin there). The NavHost is in `shared`, so add
+- `:core:navigation` is a plain library, without Compose. It holds only the routes a feature
+  other than the owner opens: details, cast and crew, people, discover, a person's movies,
+  about and licences. A route used only inside its feature stays in that feature, and moves
+  to core once another feature opens it. Routes are string constants today (`@Serializable`
+  objects later, which needs the serialization plugin there). The NavHost is in `shared`, so
+  add
   `org.jetbrains.androidx.navigation:navigation-compose` to `shared`, and to the presentation
   plugin if features contribute their own `NavGraphBuilder` functions.
 - Navigating across features: a screen never imports another feature's screen. It takes

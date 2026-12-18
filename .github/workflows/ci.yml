@@ -22,13 +22,13 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup
-      - run: ./gradlew :app:lintRelease
+      - run: ./gradlew :androidApp:lintRelease
       - name: Upload lint report
         if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: lint-report
-          path: app/build/reports/lint-results-release.html
+          path: androidApp/build/reports/lint-results-release.html
 
   test:
     name: Unit and screenshot tests
@@ -38,21 +38,21 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup
       - name: Unit tests
-        run: ./gradlew :app:testDebugUnitTest
+        run: ./gradlew :androidApp:testDebugUnitTest
       - name: Screenshot tests
         # Still runs when a unit test fails, so one push reports both.
         if: success() || failure()
-        run: ./gradlew :app:validateDebugScreenshotTest
+        run: ./gradlew :androidApp:validateDebugScreenshotTest
       - name: Upload test reports
         if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: test-reports
           path: |
-            app/build/reports/tests/
-            app/build/reports/screenshotTest/
-            app/build/outputs/screenshotTest-results/
-            app/build/test-results/
+            androidApp/build/reports/tests/
+            androidApp/build/reports/screenshotTest/
+            androidApp/build/outputs/screenshotTest-results/
+            androidApp/build/test-results/
 
   build:
     name: Release build
@@ -63,4 +63,4 @@ jobs:
       - uses: ./.github/actions/setup
       # The release bundle is the build that runs R8, so this catches
       # shrinking breakage that a debug build would miss. It is unsigned.
-      - run: ./gradlew :app:bundleRelease
+      - run: ./gradlew :androidApp:bundleRelease

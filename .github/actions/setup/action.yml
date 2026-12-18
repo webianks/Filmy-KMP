@@ -23,7 +23,7 @@ runs:
         TMDB_ACCESS_TOKEN=ci-placeholder
         OMDB_API_KEY=ci-placeholder
         PROPS
-        cat > app/google-services.json <<'JSON'
+        cat > androidApp/google-services.json <<'JSON'
         {
           "project_info": {
             "project_number": "000000000000",

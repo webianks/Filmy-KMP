@@ -19,4 +19,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Filmy"
 
-include(":app")
+include(":androidApp")

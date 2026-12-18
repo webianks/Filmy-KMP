@@ -17,5 +17,9 @@ kotlin {
             // api: the dtos are @Serializable, and feature data modules decode them too.
             api(libs.kotlinx.serialization.json)
         }
+        iosTest.dependencies {
+            implementation(libs.androidx.sqlite.bundled)
+            implementation(libs.kotlinx.coroutines.test.kmp)
+        }
     }
 }

@@ -1,10 +1,8 @@
 package com.webianks.filmy.core.data.session
 
-import com.webianks.filmy.core.datastore.SessionStore
+import com.webianks.filmy.core.data.FakeSessionStore
 import com.webianks.filmy.core.datastore.UserAccess
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
@@ -14,24 +12,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-
-private class FakeSessionStore : SessionStore {
-    override val sessionId = MutableStateFlow<String?>(null)
-    override val userAccess = MutableStateFlow<UserAccess?>(null)
-
-    override suspend fun setSessionId(sessionId: String?) {
-        this.sessionId.value = sessionId
-    }
-
-    override suspend fun setUserAccess(userAccess: UserAccess?) {
-        this.userAccess.value = userAccess
-    }
-
-    override suspend fun clear() {
-        sessionId.value = null
-        userAccess.value = null
-    }
-}
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class DataStoreSessionRepositoryTest {

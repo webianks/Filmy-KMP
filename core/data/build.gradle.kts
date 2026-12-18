@@ -19,6 +19,7 @@ kotlin {
         }
         commonTest.dependencies {
             implementation(libs.kotlinx.coroutines.test.kmp)
+            implementation(libs.ktor.client.mock)
         }
         iosTest.dependencies {
             implementation(libs.androidx.sqlite.bundled)

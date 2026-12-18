@@ -42,6 +42,37 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
+            // shared is the umbrella: it pulls in every module, so the iOS framework and
+            // androidApp get them all through this one module. This is also where dependency
+            // injection will connect each feature's data layer to its presentation layer.
+            implementation(project(":core:model"))
+            implementation(project(":core:network"))
+            implementation(project(":core:database"))
+            implementation(project(":core:datastore"))
+            implementation(project(":core:domain"))
+            implementation(project(":core:data"))
+            implementation(project(":core:designsystem"))
+            implementation(project(":core:ui"))
+            implementation(project(":core:navigation"))
+            implementation(project(":feature:browse:domain"))
+            implementation(project(":feature:browse:data"))
+            implementation(project(":feature:browse:presentation"))
+            implementation(project(":feature:details:domain"))
+            implementation(project(":feature:details:data"))
+            implementation(project(":feature:details:presentation"))
+            implementation(project(":feature:people:domain"))
+            implementation(project(":feature:people:data"))
+            implementation(project(":feature:people:presentation"))
+            implementation(project(":feature:search:domain"))
+            implementation(project(":feature:search:data"))
+            implementation(project(":feature:search:presentation"))
+            implementation(project(":feature:account:domain"))
+            implementation(project(":feature:account:data"))
+            implementation(project(":feature:account:presentation"))
+            implementation(project(":feature:settings:domain"))
+            implementation(project(":feature:settings:data"))
+            implementation(project(":feature:settings:presentation"))
+
             implementation(libs.jetbrains.compose.runtime)
             implementation(libs.jetbrains.compose.foundation)
             implementation(libs.jetbrains.compose.ui)

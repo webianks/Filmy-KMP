@@ -40,6 +40,10 @@ robolectric = "4.16"
 turbine = "1.2.0"
 
 [libraries]
+# Gradle plugins, for the convention plugins in build-logic.
+android-gradle-plugin = { module = "com.android.tools.build:gradle", version.ref = "agp" }
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+
 kotlin-stdlib-jdk7 = { module = "org.jetbrains.kotlin:kotlin-stdlib-jdk7", version.ref = "kotlin" }
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinx-coroutines" }
 # Versionless: aligned with kotlinx-coroutines-android through the coroutines BOM.

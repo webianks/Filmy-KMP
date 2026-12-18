@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - development
+      - kmp
       - 'release/**'
 
 concurrency:
@@ -38,7 +39,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup
       - name: Unit tests
-        run: ./gradlew :androidApp:testDebugUnitTest
+        run: ./gradlew :androidApp:testDebugUnitTest :shared:testAndroidHostTest
       - name: Screenshot tests
         # Still runs when a unit test fails, so one push reports both.
         if: success() || failure()
@@ -53,6 +54,7 @@ jobs:
             androidApp/build/reports/screenshotTest/
             androidApp/build/outputs/screenshotTest-results/
             androidApp/build/test-results/
+            shared/build/reports/tests/
 
   build:
     name: Release build
@@ -64,3 +66,25 @@ jobs:
       # The release bundle is the build that runs R8, so this catches
       # shrinking breakage that a debug build would miss. It is unsigned.
       - run: ./gradlew :androidApp:bundleRelease
+
+  ios:
+    name: Shared module on iOS
+    # Kotlin/Native's Apple targets only build on macOS, so this is the job
+    # that catches iOS breakage in the shared module.
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - name: Cache the Kotlin/Native toolchain
+        uses: actions/cache@v4
+        with:
+          path: ~/.konan
+          key: konan-${{ runner.os }}-${{ hashFiles('gradle/libs.versions.toml') }}
+      - run: ./gradlew :shared:compileKotlinIosArm64 :shared:iosSimulatorArm64Test
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-test-reports
+          path: shared/build/reports/tests/

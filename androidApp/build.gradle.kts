@@ -100,6 +100,8 @@ kotlin {
 
 dependencies {
     implementation(project(":shared"))
+    // androidContext() for initKoin's config.
+    implementation(libs.koin.android)
 
     implementation(libs.kotlin.stdlib.jdk7)
     implementation(libs.material)

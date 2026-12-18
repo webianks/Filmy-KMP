@@ -9,7 +9,7 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
  * `filmy.kmp.library`: a Kotlin Multiplatform library for Android and iOS, set up like :shared.
  *
  * The Android namespace comes from the module's path: `:core:model` is
- * `tech.salroid.filmy.core.model`, `:feature:search:data` is `tech.salroid.filmy.feature.search.data`.
+ * `com.webianks.filmy.core.model`, `:feature:search:data` is `com.webianks.filmy.feature.search.data`.
  */
 class KmpLibraryConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) = with(target) {
@@ -22,7 +22,7 @@ class KmpLibraryConventionPlugin : Plugin<Project> {
             val android = (this as ExtensionAware).extensions.getByName("android")
                 as KotlinMultiplatformAndroidLibraryTarget
             android.apply {
-                namespace = "tech.salroid.filmy" + path.replace(':', '.')
+                namespace = "com.webianks.filmy" + path.replace(':', '.')
                 // Many modules share a name (every feature has a `data`), so name the Kotlin
                 // module after the full path; otherwise their META-INF/<name>.kotlin_module
                 // files would clash when the app is packaged.

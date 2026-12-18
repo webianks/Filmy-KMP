@@ -19,7 +19,7 @@ kotlin {
 
     // Target 1: Android, built as an Android library (AGP 9's KMP library plugin).
     android {
-        namespace = "tech.salroid.filmy.shared"
+        namespace = "com.webianks.filmy.shared"
         compileSdk = 37
         minSdk = 24
 
@@ -88,6 +88,6 @@ kotlin {
 
 // Generates the `Res` class for everything in src/commonMain/composeResources.
 compose.resources {
-    packageOfResClass = "tech.salroid.filmy.shared.resources"
+    packageOfResClass = "com.webianks.filmy.shared.resources"
     publicResClass = false
 }

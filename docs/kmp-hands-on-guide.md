@@ -27,6 +27,14 @@ iosApp/              Xcode project: SwiftUI @main → ContentView → MainViewCo
 28 KMP modules in all (9 core, 18 feature layers, shared). Every one has the same two targets:
 Android, and iOS (arm64 device, arm64 simulator).
 
+**Packages.** New code lives under `com.webianks.filmy`, one package per module, matching its
+path: `:core:model` is `com.webianks.filmy.core.model`, `:feature:search:presentation` is
+`com.webianks.filmy.feature.search.presentation`, `shared` is `com.webianks.filmy.shared`.
+androidApp's code is still `tech.salroid.filmy.*`, and each file changes package as it moves.
+The app's identity does **not** change: androidApp keeps `applicationId` and `namespace`
+`tech.salroid.filmy` (Play Store updates, `google-services.json`), and iosApp's `BUNDLE_ID` is
+set separately in `Config.xcconfig`.
+
 ### How the modules depend on each other
 
 Inside one feature, `search` as the example:
@@ -86,7 +94,7 @@ choice is the main design tool this layout gives you.
 
 | Plugin id | What it does | Used by |
 |---|---|---|
-| `filmy.kmp.library` | KMP + AGP KMP library plugin, Android + iOS targets, SDKs, JDK 21, `kotlin-test` in commonTest. Namespace from the path (`:feature:search:data` → `tech.salroid.filmy.feature.search.data`) and a Kotlin module name from the path too | everything below, and the plain core modules |
+| `filmy.kmp.library` | KMP + AGP KMP library plugin, Android + iOS targets, SDKs, JDK 21, `kotlin-test` in commonTest. Namespace from the path (`:feature:search:data` → `com.webianks.filmy.feature.search.data`) and a Kotlin module name from the path too | everything below, and the plain core modules |
 | `filmy.kmp.compose` | library + the Compose compiler + Compose Multiplatform (runtime, foundation, ui, material3, preview) | `:core:designsystem`, `:core:ui`, presentation |
 | `filmy.feature.domain` | library + `api(:core:model)`, `:core:domain` | each `:feature:*:domain` |
 | `filmy.feature.data` | library + its own `domain` + `:core:model`, `data`, `network`, `database`, `datastore` | each `:feature:*:data` |
@@ -204,8 +212,10 @@ reaches the modules only through `shared`, which uses `implementation`, so add
   expect/actual for localized formatting.
 - `HtmlCompat` and `String.format` are JVM-only. Kotlin's `String.format` doesn't exist in
   common code.
-- Moving a class changes its package. Use Android Studio's *Move* refactoring so imports
-  update everywhere, tests included.
+- Moving a class changes its package, from `tech.salroid.filmy.data.local.model` to
+  `com.webianks.filmy.core.model`. Use Android Studio's *Move* refactoring so imports update
+  everywhere, tests included. If you care about `git log --follow`, commit the file move and
+  the package change separately: git spots a rename only when the content barely changed.
 
 ## Step 3: DI: Hilt → Koin (before moving anything with dependencies)
 
@@ -269,7 +279,11 @@ as features move, each feature's endpoints can move to its own `data` module, ta
   `androidx.sqlite:sqlite-bundled` and an `expect object FilmyDatabaseConstructor :
   RoomDatabaseConstructor<FilmyDatabase>`. Add the Room compiler to KSP for **every** target:
   `kspAndroid`, `kspIosArm64`, `kspIosSimulatorArm64`. Move `androidApp/schemas/` along with it
-  and point `room { schemaDirectory(…) }` at the new place.
+  and point `room { schemaDirectory(…) }` at the new place. The schema folder is named after
+  the database's full class name, so rename
+  `tech.salroid.filmy.data.local.db.FilmyDatabase/` to match its new package, or
+  `MigrationTest` won't find version 5. Installed databases are unaffected: the file and table
+  names don't depend on the package.
 
 **Watch for:**
 - One database, in core. Feature `data` modules get DAOs from Koin; they don't own tables.

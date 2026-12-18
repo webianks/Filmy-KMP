@@ -10,6 +10,8 @@ compose-multiplatform = "1.12.2"
 # Alpha: the first matching Compose Multiplatform 1.12 that makes the expressive APIs
 # (LoadingIndicator) public. androidApp uses an alpha material3 for them too.
 compose-multiplatform-material3 = "1.12.0-alpha03"
+# 1.3.0 needs Kotlin 2.4 on iOS; move with Kotlin.
+compose-multiplatform-adaptive = "1.3.0-rc01"
 
 androidx-activity = "1.11.0"
 androidx-appcompat = "1.7.1"
@@ -119,6 +121,7 @@ jetbrains-compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", 
 jetbrains-compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
 jetbrains-compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose-multiplatform" }
 jetbrains-compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "compose-multiplatform-material3" }
+jetbrains-compose-material3-adaptive = { module = "org.jetbrains.compose.material3.adaptive:adaptive", version.ref = "compose-multiplatform-adaptive" }
 jetbrains-compose-components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose-multiplatform" }
 jetbrains-compose-ui-tooling-preview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "compose-multiplatform" }
 jetbrains-compose-ui-tooling = { module = "org.jetbrains.compose.ui:ui-tooling", version.ref = "compose-multiplatform" }

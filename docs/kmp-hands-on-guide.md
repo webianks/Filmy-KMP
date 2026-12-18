@@ -54,7 +54,7 @@ Inside core:
 :core:domain ──api──► :core:model
 :core:data   ──api──► :core:domain,  and ──► :core:model :core:network :core:database :core:datastore
 :core:network, :core:database, :core:datastore, :core:navigation ──► :core:model
-:core:ui ──► :core:model :core:designsystem
+:core:ui ──► :core:model :core:domain :core:designsystem
 ```
 
 And around it all:
@@ -133,6 +133,7 @@ Core:
 | `ui/home/MoviesRepository`, `AccountRepository`, `AccountSyncRepository` (used across features) | interfaces in `:core:domain`, implementations in `:core:data` |
 | `ui/theme/**`, the generic parts of `ui/common/**` (icons, components that know nothing of movies) | `:core:designsystem` |
 | parts of `ui/common/**` built on the models (poster cards, paging states), `utility/ImageConfig` | `:core:ui` |
+| the rest of `ui/common/**`: details content and its UI models, category selector, home top bar, country picker, person role label | the one feature that uses it |
 | routes from `core/navigation/AppRoute.kt` that a feature other than the owner opens | `:core:navigation` |
 | the other routes in `AppRoute.kt` | the owning feature's `presentation`; the four tab graph routes go to `shared` |
 | `AppNavHost`, `AppNavigationBar`, `TopLevelDestination`, the scaffold in `MainActivityCompose` | `shared` |

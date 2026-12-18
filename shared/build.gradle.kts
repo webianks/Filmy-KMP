@@ -83,6 +83,11 @@ kotlin {
             implementation(libs.jetbrains.compose.components.resources)
             implementation(libs.jetbrains.compose.ui.tooling.preview)
         }
+        androidMain.dependencies {
+            implementation(libs.koin.android)
+            implementation(project.dependencies.platform(libs.firebase.bom))
+            implementation(libs.firebase.crashlytics)
+        }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
         }

@@ -1,5 +1,6 @@
 package com.webianks.filmy.shared
 
+import com.webianks.filmy.core.domain.crash_reporting.CrashReporter
 import org.koin.dsl.module
 
 /**
@@ -12,5 +13,8 @@ fun setUpKoin() {
     startFilmyKoin(platformModules = listOf(iosModule))
 }
 
-/** What only the iOS app can build, such as the CrashKiOS crash reporter. Empty for now. */
-private val iosModule = module { }
+/** What only the iOS app can build. */
+private val iosModule = module {
+    // Nothing is reported on iOS yet: CrashKiOS and the Firebase iOS SDK come later.
+    single<CrashReporter> { CrashReporter.None }
+}

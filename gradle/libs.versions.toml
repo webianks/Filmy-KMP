@@ -33,6 +33,7 @@ junit = "4.13.2"
 koin = "4.2.2"
 kotlinx-coroutines = "1.10.2"
 kotlinx-datetime = "0.8.0"
+kotlinx-io = "0.9.3"
 kotlinx-serialization = "1.7.3"
 material = "1.13.0"
 mockk = "1.13.13"
@@ -57,6 +58,7 @@ kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutine
 # Versionless: aligned with kotlinx-coroutines-android through the coroutines BOM.
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test" }
 kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinx-datetime" }
+kotlinx-io-core = { module = "org.jetbrains.kotlinx:kotlinx-io-core", version.ref = "kotlinx-io" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
 material = { module = "com.google.android.material:material", version.ref = "material" }
 

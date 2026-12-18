@@ -21,7 +21,9 @@ class FeatureDomainConventionPlugin : Plugin<Project> {
         pluginManager.apply("filmy.kmp.library")
         commonMainDependencies {
             api(project(":core:model"))
-            implementation(project(":core:domain"))
+            // api: presentation reaches core:domain (crash reporting, shared interfaces)
+            // through its feature's domain, never through data.
+            api(project(":core:domain"))
         }
     }
 }

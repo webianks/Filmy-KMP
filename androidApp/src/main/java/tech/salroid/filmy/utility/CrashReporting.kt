@@ -12,6 +12,10 @@ import tech.salroid.filmy.BuildConfig
  * Coroutine cancellation is normal control flow and connectivity failures
  * (offline, timeouts) aren't bugs, so neither is reported.
  */
+@Deprecated(
+    "Use the multiplatform version in core:domain, installed through Koin.",
+    ReplaceWith("reportNonFatal()", "com.webianks.filmy.core.domain.reportNonFatal"),
+)
 fun Throwable.reportNonFatal() {
     if (this is CancellationException) return
     if (BuildConfig.DEBUG) printStackTrace()

@@ -7,6 +7,8 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(project(":core:model"))
+            // IOException that works in common code.
+            implementation(libs.kotlinx.io.core)
         }
     }
 }

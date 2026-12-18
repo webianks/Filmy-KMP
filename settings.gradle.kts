@@ -20,3 +20,4 @@ dependencyResolutionManagement {
 rootProject.name = "Filmy"
 
 include(":androidApp")
+include(":shared")

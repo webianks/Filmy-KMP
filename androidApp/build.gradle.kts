@@ -99,6 +99,8 @@ kotlin {
 }
 
 dependencies {
+    implementation(project(":shared"))
+
     implementation(libs.kotlin.stdlib.jdk7)
     implementation(libs.material)
     implementation(libs.kotlinx.coroutines.android)

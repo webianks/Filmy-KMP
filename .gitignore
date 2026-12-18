@@ -77,3 +77,12 @@ freeline.py
 freeline/
 freeline_project_description.json
 androidApp/release/
+
+# Kotlin 2.x per-project caches
+.kotlin/
+
+# Xcode (iosApp)
+xcuserdata/
+DerivedData/
+*.xcuserstate
+iosApp/build/

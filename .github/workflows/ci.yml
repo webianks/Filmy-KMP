@@ -68,7 +68,7 @@ jobs:
       - run: ./gradlew :androidApp:bundleRelease
 
   ios:
-    name: Shared module on iOS
+    name: iOS (shared module and app)
     # Kotlin/Native's Apple targets only build on macOS, so this is the job
     # that catches iOS breakage in the shared module.
     runs-on: macos-latest
@@ -82,6 +82,13 @@ jobs:
           path: ~/.konan
           key: konan-${{ runner.os }}-${{ hashFiles('gradle/libs.versions.toml') }}
       - run: ./gradlew :shared:compileKotlinIosArm64 :shared:iosSimulatorArm64Test
+      - name: Build the iOS app
+        # Runs the same "Compile Kotlin Framework" phase Xcode runs locally. Unsigned,
+        # since it only checks that iosApp compiles and links against Shared.framework.
+        run: >
+          xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp
+          -configuration Debug -destination 'generic/platform=iOS Simulator'
+          CODE_SIGNING_ALLOWED=NO build
       - name: Upload test reports
         if: failure()
         uses: actions/upload-artifact@v4

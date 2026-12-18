@@ -1,0 +1,8 @@
+// Settings you are expected to change, kept out of the project file.
+//
+// TEAM_ID:   your Apple Developer team ID (Xcode > Settings > Accounts). Only needed
+//            to run on a real iPhone; the simulator works with it empty.
+// BUNDLE_ID: must be unique to your Apple account before you can install on a device.
+TEAM_ID=
+BUNDLE_ID=tech.salroid.filmy
+APP_NAME=Filmy

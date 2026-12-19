@@ -18,7 +18,7 @@ data class AuthorDetails(
     var avatarPath: String? = null,
 
     @SerialName("rating")
-    var rating: Int? = null
+    var rating: Double? = null
 ) {
 
     fun getAvatarUrl(context: Context): String {

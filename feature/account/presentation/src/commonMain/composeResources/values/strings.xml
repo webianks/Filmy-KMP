@@ -24,4 +24,7 @@
         <item quantity="one">%1$d item</item>
         <item quantity="other">%1$d items</item>
     </plurals>
+    <string name="welcome_to_filmy">Welcome to Filmy</string>
+    <string name="onboarding_country_subtitle">Set your country for accurate watch providers, ratings, and release dates.</string>
+    <string name="continue_label">Continue</string>
 </resources>

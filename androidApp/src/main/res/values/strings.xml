@@ -98,9 +98,6 @@
         <item quantity="other">%1$d Episodes</item>
     </plurals>
     <string name="logout">Logout</string>
-    <string name="welcome_to_filmy">Welcome to Filmy</string>
-    <string name="onboarding_country_subtitle">Set your country for accurate watch providers, ratings, and release dates.</string>
-    <string name="continue_label">Continue</string>
     <string name="popular_people_title">Popular People</string>
     <string name="no_movies_found">No movies found</string>
     <string name="no_shows_found">No shows found</string>

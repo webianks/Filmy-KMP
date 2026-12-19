@@ -69,9 +69,6 @@
         <item quantity="other">%1$d afleveringen</item>
     </plurals>
     <string name="logout">Uitloggen</string>
-    <string name="welcome_to_filmy">Welkom bij Filmy</string>
-    <string name="onboarding_country_subtitle">Stel je land in voor nauwkeurige streamingaanbieders, beoordelingen en releasedata.</string>
-    <string name="continue_label">Doorgaan</string>
     <string name="popular_people_title">Populaire personen</string>
     <string name="no_movies_found">Geen films gevonden</string>
     <string name="no_shows_found">Geen series gevonden</string>

@@ -24,4 +24,7 @@
         <item quantity="one">%1$d आइटम</item>
         <item quantity="other">%1$d आइटम</item>
     </plurals>
+    <string name="welcome_to_filmy">फिल्मी में आपका स्वागत है</string>
+    <string name="onboarding_country_subtitle">सटीक वॉच प्रोवाइडर, रेटिंग और रिलीज़ तिथियों के लिए अपना देश सेट करें।</string>
+    <string name="continue_label">जारी रखें</string>
 </resources>

@@ -1,4 +1,4 @@
-package tech.salroid.filmy.ui.onboarding
+package com.webianks.filmy.feature.account.presentation.onboarding
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -10,9 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Public
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -31,24 +28,29 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import tech.salroid.filmy.R
+import com.webianks.filmy.core.designsystem.icon.FilmyIcons
+import com.webianks.filmy.core.designsystem.icon.KeyboardArrowRight
+import com.webianks.filmy.core.designsystem.icon.Public
 import com.webianks.filmy.core.ui.component.RegionPickerDialog
-import java.util.Locale
+import com.webianks.filmy.core.ui.countryName
+import com.webianks.filmy.feature.account.presentation.OnboardingViewModel
+import com.webianks.filmy.feature.account.presentation.resources.Res
+import com.webianks.filmy.feature.account.presentation.resources.continue_label
+import com.webianks.filmy.feature.account.presentation.resources.onboarding_country_subtitle
+import com.webianks.filmy.feature.account.presentation.resources.welcome_to_filmy
+import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.viewmodel.koinViewModel
 
 private const val HERO_HEIGHT_FRACTION = 0.70f
 
 @Composable
 fun OnboardingScreen(
     onDone: () -> Unit,
-    viewModel: OnboardingViewModel = hiltViewModel()
+    viewModel: OnboardingViewModel = koinViewModel(),
 ) {
     var pickedCountry by remember { mutableStateOf<String?>(null) }
     var showCountryDialog by remember { mutableStateOf(false) }
@@ -60,7 +62,7 @@ fun OnboardingScreen(
     val scope = rememberCoroutineScope()
 
     val selectedCountryName = remember(selectedCountry) {
-        Locale("", selectedCountry).displayCountry.ifBlank { selectedCountry }
+        countryName(selectedCountry).ifBlank { selectedCountry }
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -101,11 +103,11 @@ fun OnboardingScreen(
                         .padding(start = 20.dp, end = 20.dp, bottom = 16.dp)
                 ) {
                     Text(
-                        text = stringResource(R.string.welcome_to_filmy),
+                        text = stringResource(Res.string.welcome_to_filmy),
                         style = MaterialTheme.typography.titleLarge
                     )
                     Text(
-                        text = stringResource(R.string.onboarding_country_subtitle),
+                        text = stringResource(Res.string.onboarding_country_subtitle),
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier
                             .alpha(0.7f)
@@ -119,7 +121,7 @@ fun OnboardingScreen(
                             .semantics(mergeDescendants = true) {}
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Public,
+                            imageVector = FilmyIcons.Public,
                             contentDescription = null,
                             modifier = Modifier.size(20.dp)
                         )
@@ -131,7 +133,7 @@ fun OnboardingScreen(
                             modifier = Modifier.weight(1f)
                         )
                         Icon(
-                            imageVector = Icons.Default.KeyboardArrowRight,
+                            imageVector = FilmyIcons.KeyboardArrowRight,
                             contentDescription = null
                         )
                     }
@@ -147,7 +149,7 @@ fun OnboardingScreen(
                             .fillMaxWidth()
                             .padding(top = 12.dp)
                     ) {
-                        Text(stringResource(R.string.continue_label))
+                        Text(stringResource(Res.string.continue_label))
                     }
                 }
             }

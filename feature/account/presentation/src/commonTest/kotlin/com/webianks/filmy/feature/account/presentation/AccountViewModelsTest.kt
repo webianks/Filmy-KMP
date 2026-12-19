@@ -117,9 +117,9 @@ class AccountViewModelsTest {
 
         assertEquals(listOf(ImageConfig.BASE_URL + "/a.jpg"), viewModel.posterUrls.value)
         assertEquals("DE", viewModel.detectedCountry.value)
+        assertEquals(settings.region.value, viewModel.storedRegion.value)
 
-        viewModel.finish("AT")
-        advanceUntilIdle()
+        viewModel.complete("AT")
         assertEquals("AT", settings.region.value)
         assertTrue(settings.isOnboarded.value)
     }

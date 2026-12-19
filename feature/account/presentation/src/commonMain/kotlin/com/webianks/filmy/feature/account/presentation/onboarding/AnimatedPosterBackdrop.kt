@@ -1,4 +1,4 @@
-package tech.salroid.filmy.ui.onboarding
+package com.webianks.filmy.feature.account.presentation.onboarding
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.scrollBy
@@ -40,7 +40,7 @@ private const val FRAME_DELAY_MS = 16L
  * surface instead.
  */
 @Composable
-fun AnimatedPosterBackdrop(
+internal fun AnimatedPosterBackdrop(
     posterUrls: List<String>,
     modifier: Modifier = Modifier
 ) {

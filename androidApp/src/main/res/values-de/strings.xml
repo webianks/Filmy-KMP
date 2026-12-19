@@ -70,9 +70,6 @@
         <item quantity="other">%1$d Folgen</item>
     </plurals>
     <string name="logout">Abmelden</string>
-    <string name="welcome_to_filmy">Willkommen bei Filmy</string>
-    <string name="onboarding_country_subtitle">Legen Sie Ihr Land fest für genaue Streaminganbieter, Bewertungen und Veröffentlichungstermine.</string>
-    <string name="continue_label">Weiter</string>
     <string name="popular_people_title">Beliebte Personen</string>
     <string name="no_movies_found">Keine Filme gefunden</string>
     <string name="no_shows_found">Keine Serien gefunden</string>

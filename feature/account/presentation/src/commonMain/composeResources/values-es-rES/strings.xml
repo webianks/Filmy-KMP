@@ -24,4 +24,7 @@
         <item quantity="one">%1$d elemento</item>
         <item quantity="other">%1$d elementos</item>
     </plurals>
+    <string name="welcome_to_filmy">Bienvenido a Filmy</string>
+    <string name="onboarding_country_subtitle">Configura tu país para obtener proveedores de streaming, valoraciones y fechas de estreno precisos.</string>
+    <string name="continue_label">Continuar</string>
 </resources>

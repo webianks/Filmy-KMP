@@ -24,4 +24,7 @@
         <item quantity="one">%1$d item</item>
         <item quantity="other">%1$d items</item>
     </plurals>
+    <string name="welcome_to_filmy">Welkom bij Filmy</string>
+    <string name="onboarding_country_subtitle">Stel je land in voor nauwkeurige streamingaanbieders, beoordelingen en releasedata.</string>
+    <string name="continue_label">Doorgaan</string>
 </resources>

@@ -70,9 +70,6 @@
         <item quantity="other">%1$d एपिसोड</item>
     </plurals>
     <string name="logout">लॉग आउट</string>
-    <string name="welcome_to_filmy">फिल्मी में आपका स्वागत है</string>
-    <string name="onboarding_country_subtitle">सटीक वॉच प्रोवाइडर, रेटिंग और रिलीज़ तिथियों के लिए अपना देश सेट करें।</string>
-    <string name="continue_label">जारी रखें</string>
     <string name="popular_people_title">लोकप्रिय व्यक्ति</string>
     <string name="no_movies_found">कोई फ़िल्म नहीं मिली</string>
     <string name="no_shows_found">कोई शो नहीं मिला</string>

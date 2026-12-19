@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The launcher icon as a 120dp circle, for the splash screen. Generated from the launcher art. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="288"
+    android:viewportHeight="288">
+    <group>
+        <clip-path android:pathData="M84,144a60,60 0,1 0,120,0a60,60 0,1 0,-120,0z" />
+        <path android:pathData="M84,84h120v120h-120z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="79"
+                    android:startY="79"
+                    android:endX="208.17"
+                    android:endY="208.17"
+                    android:startColor="#FF536DFE"
+                    android:endColor="#FF6A3DE8" />
+            </aapt:attr>
+        </path>
+        <path
+            android:strokeColor="#3D000000"
+            android:strokeWidth="2.5"
+            android:pathData="M59.62,131.29a14.79,14.79 0,1 0,29.58,0a14.79,14.79 0,1 0,-29.58,0M66.71,176.92a14.79,14.79 0,1 0,29.58,0a14.79,14.79 0,1 0,-29.58,0M95.46,102.33a14.79,14.79 0,1 0,29.58,0a14.79,14.79 0,1 0,-29.58,0M102.54,147.96a14.79,14.79 0,1 0,29.58,0a14.79,14.79 0,1 0,-29.58,0M109.62,193.58a14.79,14.79 0,1 0,29.58,0a14.79,14.79 0,1 0,-29.58,0M131.29,73.38a14.79,14.79 0,1 0,29.58,0a14.79,14.79 0,1 0,-29.58,0M138.38,119a14.79,14.79 0,1 0,29.58,0a14.79,14.79 0,1 0,-29.58,0M145.46,164.62a14.79,14.79 0,1 0,29.58,0a14.79,14.79 0,1 0,-29.58,0M152.54,210.25a14.79,14.79 0,1 0,29.58,0a14.79,14.79 0,1 0,-29.58,0M174.21,90.04a14.79,14.79 0,1 0,29.58,0a14.79,14.79 0,1 0,-29.58,0M181.29,135.67a14.79,14.79 0,1 0,29.58,0a14.79,14.79 0,1 0,-29.58,0M188.38,181.29a14.79,14.79 0,1 0,29.58,0a14.79,14.79 0,1 0,-29.58,0" />
+        <group
+            android:translateX="102.25"
+            android:translateY="102.25"
+            android:scaleX="0.086979"
+            android:scaleY="0.086979">
+            <path
+                android:fillColor="#FFFFFFFF"
+                android:fillType="evenOdd"
+                android:pathData="M160,800Q80,800 80,720L80,240Q80,160 160,160L240,320L360,320L280,160L360,160L440,320L560,320L480,160L560,160L640,320L760,320L680,160L800,160Q880,160 880,240L880,720Q880,800 800,800Z M380,440L342,522L260,560L342,598L380,680L418,598L500,560L418,522Z M620,440L594,494L540,520L594,546L620,600L646,546L700,520L646,494Z" />
+        </group>
+    </group>
+</vector>

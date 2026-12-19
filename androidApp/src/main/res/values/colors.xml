@@ -55,10 +55,5 @@
     <color name="md_theme_dark_inverseSurface">#E2E2E5</color>
     <color name="md_theme_dark_inversePrimary">#00639C</color>
 
-    <color name="colorMore">#2196F3</color>
-
     <color name="skeletonColor">#33CCE8FF</color>
-
-    <color name="black">#212121</color>
-
 </resources>

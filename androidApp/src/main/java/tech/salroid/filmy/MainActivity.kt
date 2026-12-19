@@ -1,4 +1,4 @@
-package tech.salroid.filmy.ui.home
+package tech.salroid.filmy
 
 import android.os.Bundle
 import androidx.activity.SystemBarStyle
@@ -17,9 +17,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.koin.android.ext.android.inject
-import tech.salroid.filmy.ui.theme.nightMode
 
-class MainActivityCompose : AppCompatActivity() {
+class MainActivity : AppCompatActivity() {
 
     private val preferences: FilmyPreferences by inject()
 

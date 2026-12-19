@@ -136,7 +136,7 @@ Core:
 | the rest of `ui/common/**`: details content and its UI models, category selector, home top bar, country picker, person role label | the one feature that uses it |
 | routes from `core/navigation/AppRoute.kt` that a feature other than the owner opens | `:core:navigation` |
 | the other routes in `AppRoute.kt` | the owning feature's `presentation`; the four tab graph routes go to `shared` |
-| `AppNavHost`, `AppNavigationBar`, `TopLevelDestination`, the scaffold in `MainActivityCompose` | `shared` |
+| `AppNavHost`, `AppNavigationBar`, `TopLevelDestination`, the scaffold in `MainActivity` | `shared` |
 | `ui/widget/**`, `FilmyApplication`, `MainActivity`, Firebase setup | stay in `androidApp` |
 
 Features (which feature, then which layer):

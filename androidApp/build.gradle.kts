@@ -18,7 +18,6 @@ android {
         targetSdk = 37
         versionCode = 25
         versionName = "4.0.0"
-        multiDexEnabled = true
         resourceConfigurations += listOf("en", "de", "es-rES", "hi-rIN", "nl-rNL")
     }
 
@@ -73,7 +72,6 @@ dependencies {
     // androidContext() for initKoin's config.
     implementation(libs.koin.android)
 
-    implementation(libs.kotlin.stdlib.jdk7)
     implementation(libs.material)
     implementation(libs.kotlinx.coroutines.android)
 

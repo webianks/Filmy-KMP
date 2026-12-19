@@ -3,15 +3,6 @@
 
     <string name="app_name">Filmy</string>
 
-
-
-
-
-
-
-    <!-- Added by translation pass -->
-    <string name="widget_title">Tendencias ahora</string>
-    <string name="add">Añadir</string>
     <string name="widget_watchlist_title">Lista de seguimiento</string>
     <string name="widget_watchlist_empty">No hay elementos en la lista de seguimiento</string>
     <string name="unknown_title">Desconocido</string>
@@ -19,13 +10,7 @@
     <string name="media_type_show">Serie</string>
     <string name="widget_to_rate_title">Para valorar</string>
     <string name="widget_to_rate_empty">Estás al día</string>
-    <string name="studios">Estudios</string>
-    <string name="close">Cerrar</string>
-    <string name="cd_open_details">Abrir detalles</string>
-    <string name="cd_add_to_watchlist">Añadir a la lista de seguimiento</string>
-    <string name="cd_remove_from_watchlist">Quitar de la lista de seguimiento</string>
     <string name="cd_mark_watched">Marcar como vista</string>
-    <string name="cd_mark_unwatched">Marcar como no vista</string>
     <string name="collection_short_label">Colección</string>
     <string name="collection_long_label">Abre tu colección.</string>
 </resources>

@@ -1,17 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-
     <string name="app_name">फिल्मी</string>
 
-
-
-
-
-
-    <!-- Added by translation pass -->
-    <string name="widget_title">अभी ट्रेंडिंग में</string>
-    <string name="add">जोड़ें</string>
     <string name="widget_watchlist_title">वॉचलिस्ट</string>
     <string name="widget_watchlist_empty">वॉचलिस्ट में कोई आइटम नहीं</string>
     <string name="unknown_title">अज्ञात</string>
@@ -19,13 +10,7 @@
     <string name="media_type_show">शो</string>
     <string name="widget_to_rate_title">रेट करने के लिए</string>
     <string name="widget_to_rate_empty">आप सब कुछ पूरा कर चुके हैं</string>
-    <string name="studios">स्टूडियो</string>
-    <string name="close">बंद करें</string>
-    <string name="cd_open_details">विवरण खोलें</string>
-    <string name="cd_add_to_watchlist">वॉचलिस्ट में जोड़ें</string>
-    <string name="cd_remove_from_watchlist">वॉचलिस्ट से हटाएं</string>
     <string name="cd_mark_watched">देखा गया के रूप में चिह्नित करें</string>
-    <string name="cd_mark_unwatched">न देखा गया के रूप में चिह्नित करें</string>
     <string name="collection_short_label">संग्रह</string>
     <string name="collection_long_label">अपना संग्रह खोलें।</string>
 </resources>

@@ -3,14 +3,6 @@
 
     <string name="app_name">Filmy</string>
 
-
-
-
-
-
-    <!-- Added by translation pass -->
-    <string name="widget_title">Nu trending</string>
-    <string name="add">Toevoegen</string>
     <string name="widget_watchlist_title">Kijklijst</string>
     <string name="widget_watchlist_empty">Geen items op de kijklijst</string>
     <string name="unknown_title">Onbekend</string>
@@ -18,13 +10,7 @@
     <string name="media_type_show">Serie</string>
     <string name="widget_to_rate_title">Te beoordelen</string>
     <string name="widget_to_rate_empty">Je bent helemaal bij</string>
-    <string name="studios">Studio\'s</string>
-    <string name="close">Sluiten</string>
-    <string name="cd_open_details">Details openen</string>
-    <string name="cd_add_to_watchlist">Toevoegen aan kijklijst</string>
-    <string name="cd_remove_from_watchlist">Verwijderen van kijklijst</string>
     <string name="cd_mark_watched">Markeren als bekeken</string>
-    <string name="cd_mark_unwatched">Markeren als onbekeken</string>
     <string name="collection_short_label">Collectie</string>
     <string name="collection_long_label">Open je collectie.</string>
 </resources>

@@ -1,4 +1,4 @@
-package tech.salroid.filmy.ui.theme
+package tech.salroid.filmy
 
 import androidx.appcompat.app.AppCompatDelegate
 import com.webianks.filmy.core.model.ThemeMode

@@ -13,7 +13,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.koin.core.context.GlobalContext
-import tech.salroid.filmy.ui.theme.nightMode
 import tech.salroid.filmy.ui.widget.WidgetRefresher
 
 class FilmyApplication : Application() {

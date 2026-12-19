@@ -1,34 +1,9 @@
 <resources>
 
-
     <string name="collection_short_label">Collections</string>
     <string name="collection_long_label">Open your collection.</string>
 
-
     <string name="app_name">Filmy</string>
-
-
-
-
-
-
-    <!-- About activity -->
-
-
-
-    <!-- New: TODO Finalise position -->
-    <string name="widget_title">Trending Right Now</string>
-
-    <!-- TODO Add Translations of these -->
-
-    <!-- Pref Keys -->
-
-    <!-- Pref Values -->
-    <string name="add">Add</string>
-
-
-
-
 
     <string name="widget_watchlist_title">Watchlist</string>
     <string name="widget_watchlist_empty">No items in watchlist</string>
@@ -37,14 +12,6 @@
     <string name="media_type_show">Show</string>
     <string name="widget_to_rate_title">To Rate</string>
     <string name="widget_to_rate_empty">You\'re all caught up</string>
-    <string name="studios">Studios</string>
-    <string name="close">Close</string>
 
-    <!-- Accessibility content descriptions / labels -->
-    <string name="cd_open_details">Open details</string>
-    <string name="cd_add_to_watchlist">Add to Watchlist</string>
-    <string name="cd_remove_from_watchlist">Remove from Watchlist</string>
     <string name="cd_mark_watched">Mark as Watched</string>
-    <string name="cd_mark_unwatched">Mark as Unwatched</string>
-
 </resources>

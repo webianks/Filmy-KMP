@@ -37,19 +37,9 @@
             android:value="false" />
 
         <activity
-            android:name=".ui.home.MainActivityCompose"
+            android:name=".MainActivity"
             android:exported="true"
             android:theme="@style/Theme.App.Starting">
-
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-
-            <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/shortcuts" />
 
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
@@ -62,6 +52,24 @@
                     android:scheme="http" />
             </intent-filter>
         </activity>
+
+        <!-- The launcher entry keeps the activity's old name, so updating doesn't drop
+             home-screen icons pinned to it. -->
+        <activity-alias
+            android:name=".ui.home.MainActivityCompose"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
 
         <!-- Android 13+ stores the per-app language itself (see localeConfig);
              on older versions AppCompat only persists and re-applies it when

@@ -44,6 +44,7 @@ internal fun AccountTab(
         versionName = rememberAppVersionName(),
         onThemeModeChange = settingsViewModel::setThemeMode,
         onLanguageChange = language.set,
+        onLanguageClick = language.openSettings,
         onRegionChange = settingsViewModel::setRegion,
         onMyListsClick = onMyListsClick,
         onLicensesClick = onLicenseClick,

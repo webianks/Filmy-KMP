@@ -87,6 +87,8 @@ fun SettingsScreen(
     onAboutClick: () -> Unit,
     onShareClick: () -> Unit,
     modifier: Modifier = Modifier,
+    // Replaces the language picker where the system owns the app's language.
+    onLanguageClick: (() -> Unit)? = null,
     header: @Composable () -> Unit = {},
 ) {
     val uriHandler = LocalUriHandler.current
@@ -120,7 +122,7 @@ fun SettingsScreen(
                 title = stringResource(Res.string.language),
                 summary = languageSummary,
                 icon = painterResource(DesignRes.drawable.ic_language_24dp),
-                onClick = { showLanguageDialog = true },
+                onClick = onLanguageClick ?: { showLanguageDialog = true },
             )
             PreferenceItem(
                 title = stringResource(Res.string.region),

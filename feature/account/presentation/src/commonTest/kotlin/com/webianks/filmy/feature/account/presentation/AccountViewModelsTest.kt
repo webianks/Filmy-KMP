@@ -137,15 +137,32 @@ class AccountViewModelsTest {
     fun `a collection removal TMDB refuses is put back`() = runTest {
         val library = FakeLibrary()
         val sync = FakeSync(accepts = false)
-        val viewModel = CollectionsViewModel(library, sync)
+        val viewModel = CollectionsViewModel(library, sync, FakeAuth())
         val movie = MediaDetails(550, MediaType.MOVIE, watched = true, watchlist = true)
 
         viewModel.removeWatched(movie)
-        viewModel.trySync()
         advanceUntilIdle()
 
         assertEquals(listOf(movie.copy(watched = false), movie), library.saved)
+    }
+
+    @Test
+    fun `collections sync each time someone signs in`() = runTest {
+        val auth = FakeAuth()
+        val sync = FakeSync()
+        val viewModel = CollectionsViewModel(FakeLibrary(), sync, auth)
+        advanceUntilIdle()
+        assertEquals(0, sync.syncs)
+
+        auth.completeLogin("req")
+        advanceUntilIdle()
         assertEquals(1, sync.syncs)
+
+        auth.logout()
+        advanceUntilIdle()
+        auth.completeLogin("req")
+        advanceUntilIdle()
+        assertEquals(2, sync.syncs)
         assertFalse(viewModel.isSyncing.value)
     }
 

@@ -31,7 +31,6 @@ import androidx.compose.material3.TabRowDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -77,12 +76,6 @@ fun CollectionScreen(
     val watched by viewModel.watched.collectAsStateWithLifecycle()
     val watchlist by viewModel.watchlist.collectAsStateWithLifecycle()
     val isSyncing by viewModel.isSyncing.collectAsStateWithLifecycle()
-
-    // Every visit: the ViewModel outlives tab switches, and a visit before signing in mustn't
-    // use up the sync. syncIfNeeded only syncs once per process.
-    LaunchedEffect(Unit) {
-        viewModel.trySync()
-    }
 
     var selected by remember { mutableStateOf<MediaDetails?>(null) }
     val pagerState = rememberPagerState(pageCount = { 2 })

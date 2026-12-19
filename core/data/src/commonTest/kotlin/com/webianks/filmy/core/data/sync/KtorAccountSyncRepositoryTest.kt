@@ -45,6 +45,7 @@ class KtorAccountSyncRepositoryTest {
         library: FakeLibraryRepository = FakeLibraryRepository(),
         sessionId: String? = "session",
         profile: ProfileEntity? = ProfileEntity(id = 7),
+        sessionStore: FakeSessionStore = FakeSessionStore(sessionId = sessionId),
     ): KtorAccountSyncRepository {
         val client = createHttpClient(
             engine = MockEngine { request ->
@@ -67,7 +68,7 @@ class KtorAccountSyncRepositoryTest {
             accountApi = TmdbAccountApi(client),
             detailsApi = TmdbDetailsApi(client),
             library = library,
-            sessionStore = FakeSessionStore(sessionId = sessionId),
+            sessionStore = sessionStore,
             accountDao = profile?.let { FakeAccountDao(it) } ?: FakeAccountDao(),
         )
     }
@@ -148,14 +149,18 @@ class KtorAccountSyncRepositoryTest {
     }
 
     @Test
-    fun `sync runs once per app run`() = runTest {
-        val repository = repository()
+    fun `sync runs once per sign-in`() = runTest {
+        val sessionStore = FakeSessionStore(sessionId = "session")
+        val repository = repository(sessionStore = sessionStore)
         repository.syncIfNeeded()
         val first = calls.size
 
         repository.syncIfNeeded()
-
         assertEquals(first, calls.size)
+
+        sessionStore.setSessionId("next session")
+        repository.syncIfNeeded()
+        assertEquals(2 * first, calls.size)
     }
 
     @Test

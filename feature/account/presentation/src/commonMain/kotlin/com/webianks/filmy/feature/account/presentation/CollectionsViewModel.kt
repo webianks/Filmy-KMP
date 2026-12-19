@@ -5,10 +5,14 @@ import androidx.lifecycle.viewModelScope
 import com.webianks.filmy.core.domain.library.LibraryRepository
 import com.webianks.filmy.core.domain.sync.AccountSyncRepository
 import com.webianks.filmy.core.model.MediaDetails
+import com.webianks.filmy.feature.account.domain.AuthRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -16,6 +20,7 @@ import kotlinx.coroutines.launch
 class CollectionsViewModel(
     private val library: LibraryRepository,
     private val sync: AccountSyncRepository,
+    auth: AuthRepository,
 ) : ViewModel() {
 
     private val _isSyncing = MutableStateFlow(false)
@@ -27,11 +32,14 @@ class CollectionsViewModel(
     val watchlist: StateFlow<List<MediaDetails>> = library.observeWatchlist()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    fun trySync() {
+    // Whenever someone signs in, wherever they did it. The profile is saved after the session.
+    init {
         viewModelScope.launch {
-            _isSyncing.value = true
-            sync.syncIfNeeded()
-            _isSyncing.value = false
+            auth.profile.map { it?.id }.distinctUntilChanged().filterNotNull().collect {
+                _isSyncing.value = true
+                sync.syncIfNeeded()
+                _isSyncing.value = false
+            }
         }
     }
 

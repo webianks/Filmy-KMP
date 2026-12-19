@@ -41,12 +41,12 @@ internal class KtorAccountSyncRepository(
     )
 
     private val syncMutex = Mutex()
-    private var hasSynced = false
+    private var syncedSessionId: String? = null
 
     override suspend fun syncIfNeeded() = syncMutex.withLock {
-        if (hasSynced) return@withLock
         val account = signedInAccount() ?: return@withLock
-        hasSynced = true
+        if (account.sessionId == syncedSessionId) return@withLock
+        syncedSessionId = account.sessionId
         try {
             val remote = pull(account)
             pushLocalOnly(account, remote)

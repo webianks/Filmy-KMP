@@ -5,7 +5,7 @@ import com.webianks.filmy.core.model.MediaDetails
 // Keeps the library and the user's TMDB account in step. Watched is a TMDB favorite.
 interface AccountSyncRepository {
 
-    // Once per app run while signed in: pulls TMDB's favorites, watchlist and ratings into the
+    // Once per sign-in per app run: pulls TMDB's favorites, watchlist and ratings into the
     // library, then pushes what's only local. It only adds, never removes, on either side.
     suspend fun syncIfNeeded()
 

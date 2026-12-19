@@ -17,4 +17,18 @@
     <string name="discover_sort_oldest">Älteste</string>
     <string name="cd_movie_poster">Filmposter von %1$s</string>
     <string name="cd_show_poster">Serienposter von %1$s</string>
+    <string name="label_trending">Im Trend</string>
+    <string name="label_pouplar">Beliebt</string>
+    <string name="label_now_playing">Jetzt im Kino</string>
+    <string name="label_upcoming">Demnächst</string>
+    <string name="label_top_rated">Bestbewertet</string>
+    <string name="tv_label_trending">Im Trend</string>
+    <string name="tv_label_popular">Beliebt</string>
+    <string name="tv_label_arriving_today">Läuft heute</string>
+    <string name="tv_label_on_tv">Im TV</string>
+    <string name="tv_label_top_rated">Bestbewertet</string>
+    <string name="more_options">Weitere Optionen</string>
+    <string name="popular_people_title">Beliebte Personen</string>
+    <string name="no_movies_found">Keine Filme gefunden</string>
+    <string name="no_shows_found">Keine Serien gefunden</string>
 </resources>

@@ -14,14 +14,8 @@
     <!-- Added by translation pass -->
     <string name="back">Terug</string>
     <string name="plus_more">+ Meer</string>
-    <string name="discover_movies_title">Films ontdekken</string>
-    <string name="discover_filters">Filters</string>
-    <string name="label_pouplar">Populair</string>
-    <string name="label_now_playing">Nu in de bioscoop</string>
-    <string name="label_upcoming">Binnenkort</string>
     <string name="widget_title">Nu trending</string>
     <string name="view_all">Alles bekijken</string>
-    <string name="label_trending">Trending</string>
     <string name="login_now">Inloggen</string>
     <string name="add">Toevoegen</string>
     <string name="watched">Bekeken</string>
@@ -34,12 +28,6 @@
     <string name="your_rating">Jouw beoordeling</string>
     <string name="create_new_list">Nieuwe lijst maken</string>
     <string name="no_lists_yet">Je hebt nog geen lijsten gemaakt.</string>
-    <string name="tv_label_trending">Trending</string>
-    <string name="tv_label_popular">Populair</string>
-    <string name="tv_label_arriving_today">Vandaag op tv</string>
-    <string name="tv_label_on_tv">Op tv</string>
-    <string name="tv_label_top_rated">Best beoordeeld</string>
-    <string name="label_top_rated">Best beoordeeld</string>
     <string name="cancel">Annuleren</string>
     <string name="where_to_watch">Waar te kijken</string>
     <string name="widget_watchlist_title">Kijklijst</string>
@@ -51,7 +39,6 @@
     <string name="widget_to_rate_empty">Je bent helemaal bij</string>
     <string name="login_required_title">Inloggen vereist</string>
     <string name="share">Delen</string>
-    <string name="more_options">Meer opties</string>
     <string name="budget">Budget</string>
     <string name="revenue">Opbrengst</string>
     <string name="awards">Prijzen</string>
@@ -64,9 +51,6 @@
         <item quantity="one">%1$d aflevering</item>
         <item quantity="other">%1$d afleveringen</item>
     </plurals>
-    <string name="popular_people_title">Populaire personen</string>
-    <string name="no_movies_found">Geen films gevonden</string>
-    <string name="no_shows_found">Geen series gevonden</string>
     <string name="couldnt_load_details">Details konden niet worden geladen. Controleer je verbinding.</string>
     <string name="login_required_add_to_list_message">Log in bij je TMDB-account om dit aan een lijst toe te voegen.</string>
     <string name="photos">Foto\'s</string>
@@ -80,8 +64,6 @@
     <string name="cd_remove_from_watchlist">Verwijderen van kijklijst</string>
     <string name="cd_mark_watched">Markeren als bekeken</string>
     <string name="cd_mark_unwatched">Markeren als onbekeken</string>
-    <string name="cd_movie_poster">Filmposter van %1$s</string>
-    <string name="cd_show_poster">Serieposter van %1$s</string>
     <string name="cd_play_trailer">Trailer afspelen</string>
     <string name="cd_read_full_overview">Volledige samenvatting lezen</string>
     <string name="tab_movies">Films</string>

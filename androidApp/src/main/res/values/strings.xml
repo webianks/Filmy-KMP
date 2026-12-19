@@ -32,14 +32,8 @@
     <string name="movie_poster_url" formatted="false" translatable="false">https://image.tmdb.org/t/p/w500%1$s</string>
     <string name="member_profile_url" formatted="false" translatable="false">https://image.tmdb.org/t/p/w500%1$s</string>
     <string name="plus_more">+ More</string>
-    <string name="discover_movies_title">Discover Movies</string>
-    <string name="discover_filters">Filters</string>
-    <string name="label_pouplar">Popular</string>
-    <string name="label_now_playing">Now Playing</string>
-    <string name="label_upcoming">Upcoming</string>
     <string name="widget_title">Trending Right Now</string>
     <string name="view_all">See All</string>
-    <string name="label_trending">Trending</string>
 
     <!-- TODO Add Translations of these -->
 
@@ -60,12 +54,6 @@
     <string name="create_new_list">Create new list</string>
     <string name="no_lists_yet">You haven\'t created any lists yet.</string>
 
-    <string name="tv_label_trending">Trending</string>
-    <string name="tv_label_popular">Popular</string>
-    <string name="tv_label_arriving_today">Airing Today</string>
-    <string name="tv_label_on_tv">On TV</string>
-    <string name="tv_label_top_rated">Top Rated</string>
-    <string name="label_top_rated">Top Rated</string>
 
     <string name="cancel">Cancel</string>
 
@@ -80,7 +68,6 @@
     <string name="widget_to_rate_empty">You\'re all caught up</string>
     <string name="login_required_title">Log in required</string>
     <string name="share">Share</string>
-    <string name="more_options">More options</string>
     <string name="budget">Budget</string>
     <string name="revenue">Revenue</string>
     <string name="awards">Awards</string>
@@ -93,9 +80,6 @@
         <item quantity="one">%1$d Episode</item>
         <item quantity="other">%1$d Episodes</item>
     </plurals>
-    <string name="popular_people_title">Popular People</string>
-    <string name="no_movies_found">No movies found</string>
-    <string name="no_shows_found">No shows found</string>
     <string name="couldnt_load_details">Couldn\'t load details. Check your connection.</string>
     <string name="login_required_add_to_list_message">Log in to your TMDB account to add this to a list.</string>
     <string name="photos">Photos</string>
@@ -112,8 +96,6 @@
     <string name="cd_remove_from_watchlist">Remove from Watchlist</string>
     <string name="cd_mark_watched">Mark as Watched</string>
     <string name="cd_mark_unwatched">Mark as Unwatched</string>
-    <string name="cd_movie_poster">%1$s movie poster</string>
-    <string name="cd_show_poster">%1$s show poster</string>
     <string name="cd_play_trailer">Play trailer</string>
     <string name="cd_read_full_overview">Read full overview</string>
 

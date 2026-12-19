@@ -17,4 +17,18 @@
     <string name="discover_sort_oldest">Oudste</string>
     <string name="cd_movie_poster">Filmposter van %1$s</string>
     <string name="cd_show_poster">Serieposter van %1$s</string>
+    <string name="label_trending">Trending</string>
+    <string name="label_pouplar">Populair</string>
+    <string name="label_now_playing">Nu in de bioscoop</string>
+    <string name="label_upcoming">Binnenkort</string>
+    <string name="label_top_rated">Best beoordeeld</string>
+    <string name="tv_label_trending">Trending</string>
+    <string name="tv_label_popular">Populair</string>
+    <string name="tv_label_arriving_today">Vandaag op tv</string>
+    <string name="tv_label_on_tv">Op tv</string>
+    <string name="tv_label_top_rated">Best beoordeeld</string>
+    <string name="more_options">Meer opties</string>
+    <string name="popular_people_title">Populaire personen</string>
+    <string name="no_movies_found">Geen films gevonden</string>
+    <string name="no_shows_found">Geen series gevonden</string>
 </resources>

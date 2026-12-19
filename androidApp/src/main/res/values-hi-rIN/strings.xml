@@ -15,14 +15,8 @@
     <!-- Added by translation pass -->
     <string name="back">वापस</string>
     <string name="plus_more">+ अधिक</string>
-    <string name="discover_movies_title">फ़िल्में खोजें</string>
-    <string name="discover_filters">फ़िल्टर</string>
-    <string name="label_pouplar">लोकप्रिय</string>
-    <string name="label_now_playing">अभी चल रही है</string>
-    <string name="label_upcoming">आगामी</string>
     <string name="widget_title">अभी ट्रेंडिंग में</string>
     <string name="view_all">सभी देखें</string>
-    <string name="label_trending">ट्रेंडिंग</string>
     <string name="login_now">लॉग इन करें</string>
     <string name="add">जोड़ें</string>
     <string name="watched">देखा गया</string>
@@ -35,12 +29,6 @@
     <string name="your_rating">आपकी रेटिंग</string>
     <string name="create_new_list">नई सूची बनाएं</string>
     <string name="no_lists_yet">आपने अभी तक कोई सूची नहीं बनाई है।</string>
-    <string name="tv_label_trending">ट्रेंडिंग</string>
-    <string name="tv_label_popular">लोकप्रिय</string>
-    <string name="tv_label_arriving_today">आज प्रसारित हो रहा है</string>
-    <string name="tv_label_on_tv">टीवी पर</string>
-    <string name="tv_label_top_rated">शीर्ष रेटेड</string>
-    <string name="label_top_rated">शीर्ष रेटेड</string>
     <string name="cancel">रद्द करें</string>
     <string name="where_to_watch">कहाँ देखें</string>
     <string name="widget_watchlist_title">वॉचलिस्ट</string>
@@ -52,7 +40,6 @@
     <string name="widget_to_rate_empty">आप सब कुछ पूरा कर चुके हैं</string>
     <string name="login_required_title">लॉग इन आवश्यक है</string>
     <string name="share">साझा करें</string>
-    <string name="more_options">अधिक विकल्प</string>
     <string name="budget">बजट</string>
     <string name="revenue">राजस्व</string>
     <string name="awards">पुरस्कार</string>
@@ -65,9 +52,6 @@
         <item quantity="one">%1$d एपिसोड</item>
         <item quantity="other">%1$d एपिसोड</item>
     </plurals>
-    <string name="popular_people_title">लोकप्रिय व्यक्ति</string>
-    <string name="no_movies_found">कोई फ़िल्म नहीं मिली</string>
-    <string name="no_shows_found">कोई शो नहीं मिला</string>
     <string name="couldnt_load_details">विवरण लोड नहीं हो सका। अपना कनेक्शन जांचें।</string>
     <string name="login_required_add_to_list_message">इसे किसी सूची में जोड़ने के लिए अपने TMDB खाते में लॉग इन करें।</string>
     <string name="photos">फ़ोटो</string>
@@ -81,8 +65,6 @@
     <string name="cd_remove_from_watchlist">वॉचलिस्ट से हटाएं</string>
     <string name="cd_mark_watched">देखा गया के रूप में चिह्नित करें</string>
     <string name="cd_mark_unwatched">न देखा गया के रूप में चिह्नित करें</string>
-    <string name="cd_movie_poster">%1$s फ़िल्म पोस्टर</string>
-    <string name="cd_show_poster">%1$s शो पोस्टर</string>
     <string name="cd_play_trailer">ट्रेलर चलाएं</string>
     <string name="cd_read_full_overview">पूरा विवरण पढ़ें</string>
     <string name="tab_movies">फ़िल्में</string>

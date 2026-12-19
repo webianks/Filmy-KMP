@@ -292,7 +292,7 @@ fun PreviewItem(
     showBackground = true
 )
 @Composable
-private fun MovieItemPreview() {
+fun PreviewItemPreview() {
     PreviewItem(
         modifier = Modifier
             .width(140.dp)

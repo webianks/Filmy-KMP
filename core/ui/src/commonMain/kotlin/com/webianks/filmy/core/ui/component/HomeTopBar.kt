@@ -1,4 +1,4 @@
-package tech.salroid.filmy.ui.common.components
+package com.webianks.filmy.core.ui.component
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.layout.Column
@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -23,23 +22,12 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.unit.Constraints
 import kotlinx.coroutines.launch
-import com.webianks.filmy.core.ui.model.SearchPreview
-import com.webianks.filmy.feature.search.presentation.SearchScreenState
-import com.webianks.filmy.feature.search.presentation.component.AppSearchBar
 
 @Composable
 fun HomeTopBar(
-    modifier: Modifier = Modifier,
-    textFieldState: TextFieldState,
-    searchUiState: SearchScreenState,
     isSearchExpanded: Boolean,
-    onSearchExpandedChange: (Boolean) -> Unit,
-    onSearch: (String) -> Unit,
-    onSearchResultClick: (SearchPreview) -> Unit,
-    recentSearches: List<String> = emptyList(),
-    onRecentSearchClick: (String) -> Unit = {},
-    onRemoveRecentSearch: (String) -> Unit = {},
-    onClearRecentSearches: () -> Unit = {},
+    searchBar: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
     trailingContent: @Composable () -> Unit = {},
     content: @Composable ColumnScope.() -> Unit = {}
 ) {
@@ -95,18 +83,7 @@ fun HomeTopBar(
             AppBranding(trailingContent = trailingContent)
         }
 
-        AppSearchBar(
-            textFieldState = textFieldState,
-            onSearch = onSearch,
-            searchUiState = searchUiState,
-            expanded = isSearchExpanded,
-            onExpandedChange = onSearchExpandedChange,
-            onSearchResultClick = onSearchResultClick,
-            recentSearches = recentSearches,
-            onRecentSearchClick = onRecentSearchClick,
-            onRemoveRecentSearch = onRemoveRecentSearch,
-            onClearRecentSearches = onClearRecentSearches
-        )
+        searchBar()
 
         content()
     }

@@ -17,4 +17,5 @@
     <string name="create_new_list">नई सूची बनाएं</string>
     <string name="list_name_hint">सूची का नाम</string>
     <string name="create">बनाएं</string>
+    <string name="app_name">फिल्मी</string>
 </resources>

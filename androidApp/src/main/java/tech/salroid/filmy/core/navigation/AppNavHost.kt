@@ -2,7 +2,6 @@ package tech.salroid.filmy.core.navigation
 
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
@@ -28,14 +27,12 @@ import com.webianks.filmy.feature.people.presentation.castcrew.CastCrewScreen
 import com.webianks.filmy.feature.people.presentation.filmography.FilmographyScreen
 import com.webianks.filmy.feature.people.presentation.people.PeopleScreen
 import com.webianks.filmy.feature.people.presentation.person.PersonScreen
-import tech.salroid.filmy.ui.movies.MoviesRoute
+import com.webianks.filmy.feature.browse.presentation.movies.MoviesScreen
 import tech.salroid.filmy.ui.movies.details.MovieDetailsScreen
 import com.webianks.filmy.feature.account.presentation.onboarding.OnboardingScreen
-import com.webianks.filmy.core.ui.model.SearchPreview
-import com.webianks.filmy.feature.search.presentation.SearchScreenState
 import com.webianks.filmy.feature.settings.presentation.about.AboutScreen
 import com.webianks.filmy.feature.settings.presentation.licenses.LicensesScreen
-import tech.salroid.filmy.ui.shows.ShowsRoute
+import com.webianks.filmy.feature.browse.presentation.shows.ShowsScreen
 import tech.salroid.filmy.ui.shows.details.ShowDetailsScreen
 
 private const val DEEP_LINK_URI = "http://tech.salroid.com"
@@ -43,15 +40,8 @@ private const val DEEP_LINK_URI = "http://tech.salroid.com"
 @Composable
 fun AppNavHost(
     navController: NavHostController,
-    textFieldState: TextFieldState,
-    searchUiState: SearchScreenState,
     isSearchExpanded: Boolean,
-    onSearchExpandedChange: (Boolean) -> Unit,
-    onSearch: (String) -> Unit,
-    recentSearches: List<String> = emptyList(),
-    onRecentSearchClick: (String) -> Unit = {},
-    onRemoveRecentSearch: (String) -> Unit = {},
-    onClearRecentSearches: () -> Unit = {},
+    searchBar: @Composable () -> Unit,
     bottomPadding: Dp,
     modifier: Modifier = Modifier,
     startDestination: String = AppRoute.MoviesGraph.route
@@ -72,28 +62,14 @@ fun AppNavHost(
         }
         moviesGraph(
             navController,
-            textFieldState,
-            searchUiState,
             isSearchExpanded,
-            onSearchExpandedChange,
-            onSearch,
-            recentSearches,
-            onRecentSearchClick,
-            onRemoveRecentSearch,
-            onClearRecentSearches,
+            searchBar,
             bottomPadding
         )
         showsGraph(
             navController,
-            textFieldState,
-            searchUiState,
             isSearchExpanded,
-            onSearchExpandedChange,
-            onSearch,
-            recentSearches,
-            onRecentSearchClick,
-            onRemoveRecentSearch,
-            onClearRecentSearches,
+            searchBar,
             bottomPadding
         )
         collectionGraph(navController, bottomPadding)
@@ -104,15 +80,8 @@ fun AppNavHost(
 
 private fun NavGraphBuilder.moviesGraph(
     navController: NavHostController,
-    textFieldState: TextFieldState,
-    searchUiState: SearchScreenState,
     isSearchExpanded: Boolean,
-    onSearchExpandedChange: (Boolean) -> Unit,
-    onSearch: (String) -> Unit,
-    recentSearches: List<String>,
-    onRecentSearchClick: (String) -> Unit,
-    onRemoveRecentSearch: (String) -> Unit,
-    onClearRecentSearches: () -> Unit,
+    searchBar: @Composable () -> Unit,
     bottomPadding: Dp
 ) {
     navigation(
@@ -120,30 +89,16 @@ private fun NavGraphBuilder.moviesGraph(
         route = AppRoute.MoviesGraph.route
     ) {
         composable(AppRoute.Movies.route) {
-            MoviesRoute(
+            MoviesScreen(
                 modifier = Modifier
                     .navigationBarsPadding()
                     .padding(bottom = bottomPadding),
-                textFieldState = textFieldState,
-                searchUiState = searchUiState,
                 isSearchExpanded = isSearchExpanded,
-                onSearchExpandedChange = onSearchExpandedChange,
-                onSearch = onSearch,
-                recentSearches = recentSearches,
-                onRecentSearchClick = onRecentSearchClick,
-                onRemoveRecentSearch = onRemoveRecentSearch,
-                onClearRecentSearches = onClearRecentSearches,
+                searchBar = searchBar,
                 onMovieClick = { id ->
                     navController.navigate(AppRoute.MovieDetails.create(id))
                 },
-                onSearchResultClick = { item: SearchPreview ->
-                    when (item.mediaType) {
-                        "tv" -> navController.navigate(AppRoute.ShowDetails.create(item.id))
-                        "person" -> navController.navigate(AppRoute.CastCrewDetails.create(item.id, isTv = false))
-                        else -> navController.navigate(AppRoute.MovieDetails.create(item.id))
-                    }
-                },
-                onFilterClick = {
+                onDiscoverClick = {
                     navController.navigate(AppRoute.Discover.create(isTv = false))
                 },
                 onPeopleClick = {
@@ -191,15 +146,8 @@ private fun NavGraphBuilder.moviesGraph(
 
 private fun NavGraphBuilder.showsGraph(
     navController: NavHostController,
-    textFieldState: TextFieldState,
-    searchUiState: SearchScreenState,
     isSearchExpanded: Boolean,
-    onSearchExpandedChange: (Boolean) -> Unit,
-    onSearch: (String) -> Unit,
-    recentSearches: List<String>,
-    onRecentSearchClick: (String) -> Unit,
-    onRemoveRecentSearch: (String) -> Unit,
-    onClearRecentSearches: () -> Unit,
+    searchBar: @Composable () -> Unit,
     bottomPadding: Dp
 ) {
     navigation(
@@ -207,30 +155,16 @@ private fun NavGraphBuilder.showsGraph(
         startDestination = AppRoute.Shows.route
     ) {
         composable(AppRoute.Shows.route) {
-            ShowsRoute(
+            ShowsScreen(
                 modifier = Modifier
                     .navigationBarsPadding()
                     .padding(bottom = bottomPadding),
-                textFieldState = textFieldState,
-                searchUiState = searchUiState,
                 isSearchExpanded = isSearchExpanded,
-                onSearchExpandedChange = onSearchExpandedChange,
-                onSearch = onSearch,
-                recentSearches = recentSearches,
-                onRecentSearchClick = onRecentSearchClick,
-                onRemoveRecentSearch = onRemoveRecentSearch,
-                onClearRecentSearches = onClearRecentSearches,
+                searchBar = searchBar,
                 onShowClick = { id ->
                     navController.navigate(AppRoute.ShowDetails.create(id))
                 },
-                onSearchResultClick = { item: SearchPreview ->
-                    when (item.mediaType) {
-                        "tv" -> navController.navigate(AppRoute.ShowDetails.create(item.id))
-                        "person" -> navController.navigate(AppRoute.CastCrewDetails.create(item.id, isTv = false))
-                        else -> navController.navigate(AppRoute.MovieDetails.create(item.id))
-                    }
-                },
-                onFilterClick = {
+                onDiscoverClick = {
                     navController.navigate(AppRoute.Discover.create(isTv = true))
                 }
             )

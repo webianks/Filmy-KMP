@@ -15,14 +15,8 @@
     <!-- Added by translation pass -->
     <string name="back">Zurück</string>
     <string name="plus_more">+ Mehr</string>
-    <string name="discover_movies_title">Filme entdecken</string>
-    <string name="discover_filters">Filter</string>
-    <string name="label_pouplar">Beliebt</string>
-    <string name="label_now_playing">Jetzt im Kino</string>
-    <string name="label_upcoming">Demnächst</string>
     <string name="widget_title">Gerade im Trend</string>
     <string name="view_all">Alle anzeigen</string>
-    <string name="label_trending">Im Trend</string>
     <string name="login_now">Anmelden</string>
     <string name="add">Hinzufügen</string>
     <string name="watched">Gesehen</string>
@@ -35,12 +29,6 @@
     <string name="your_rating">Ihre Bewertung</string>
     <string name="create_new_list">Neue Liste erstellen</string>
     <string name="no_lists_yet">Sie haben noch keine Listen erstellt.</string>
-    <string name="tv_label_trending">Im Trend</string>
-    <string name="tv_label_popular">Beliebt</string>
-    <string name="tv_label_arriving_today">Läuft heute</string>
-    <string name="tv_label_on_tv">Im TV</string>
-    <string name="tv_label_top_rated">Bestbewertet</string>
-    <string name="label_top_rated">Bestbewertet</string>
     <string name="cancel">Abbrechen</string>
     <string name="where_to_watch">Wo anschauen</string>
     <string name="widget_watchlist_title">Merkliste</string>
@@ -52,7 +40,6 @@
     <string name="widget_to_rate_empty">Alles erledigt</string>
     <string name="login_required_title">Anmeldung erforderlich</string>
     <string name="share">Teilen</string>
-    <string name="more_options">Weitere Optionen</string>
     <string name="budget">Budget</string>
     <string name="revenue">Einnahmen</string>
     <string name="awards">Auszeichnungen</string>
@@ -65,9 +52,6 @@
         <item quantity="one">%1$d Folge</item>
         <item quantity="other">%1$d Folgen</item>
     </plurals>
-    <string name="popular_people_title">Beliebte Personen</string>
-    <string name="no_movies_found">Keine Filme gefunden</string>
-    <string name="no_shows_found">Keine Serien gefunden</string>
     <string name="couldnt_load_details">Details konnten nicht geladen werden. Überprüfen Sie Ihre Verbindung.</string>
     <string name="login_required_add_to_list_message">Melden Sie sich bei Ihrem TMDB-Konto an, um dies zu einer Liste hinzuzufügen.</string>
     <string name="photos">Fotos</string>
@@ -81,8 +65,6 @@
     <string name="cd_remove_from_watchlist">Von der Merkliste entfernen</string>
     <string name="cd_mark_watched">Als gesehen markieren</string>
     <string name="cd_mark_unwatched">Als ungesehen markieren</string>
-    <string name="cd_movie_poster">Filmposter von %1$s</string>
-    <string name="cd_show_poster">Serienposter von %1$s</string>
     <string name="cd_play_trailer">Trailer abspielen</string>
     <string name="cd_read_full_overview">Vollständige Beschreibung lesen</string>
     <string name="tab_movies">Filme</string>

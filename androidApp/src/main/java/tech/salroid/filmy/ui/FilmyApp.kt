@@ -43,6 +43,7 @@ import tech.salroid.filmy.core.navigation.AppNavigationBar
 import tech.salroid.filmy.core.navigation.AppRoute
 import tech.salroid.filmy.core.navigation.TopLevelDestinations
 import com.webianks.filmy.feature.search.presentation.SearchViewModel
+import com.webianks.filmy.feature.search.presentation.component.AppSearchBar
 
 @Composable
 fun FilmyApp(
@@ -106,18 +107,30 @@ fun FilmyApp(
             ) {
                 AppNavHost(
                     navController = navController,
-                    textFieldState = textFieldState,
-                    searchUiState = searchUiState,
                     isSearchExpanded = isSearchExpanded,
-                    onSearchExpandedChange = { isSearchExpanded = it },
-                    onSearch = {
-                        searchViewModel.onSearchQueryChange(it)
-                        searchViewModel.commitSearch(it)
+                    searchBar = {
+                        AppSearchBar(
+                            textFieldState = textFieldState,
+                            onSearch = {
+                                searchViewModel.onSearchQueryChange(it)
+                                searchViewModel.commitSearch(it)
+                            },
+                            searchUiState = searchUiState,
+                            expanded = isSearchExpanded,
+                            onExpandedChange = { isSearchExpanded = it },
+                            onSearchResultClick = { item ->
+                                when (item.mediaType) {
+                                    "tv" -> navController.navigate(AppRoute.ShowDetails.create(item.id))
+                                    "person" -> navController.navigate(AppRoute.CastCrewDetails.create(item.id, isTv = false))
+                                    else -> navController.navigate(AppRoute.MovieDetails.create(item.id))
+                                }
+                            },
+                            recentSearches = recentSearches,
+                            onRecentSearchClick = { searchViewModel.onSearchQueryChange(it) },
+                            onRemoveRecentSearch = { searchViewModel.removeRecentSearch(it) },
+                            onClearRecentSearches = { searchViewModel.clearRecentSearches() },
+                        )
                     },
-                    recentSearches = recentSearches,
-                    onRecentSearchClick = { searchViewModel.onSearchQueryChange(it) },
-                    onRemoveRecentSearch = { searchViewModel.removeRecentSearch(it) },
-                    onClearRecentSearches = { searchViewModel.clearRecentSearches() },
                     bottomPadding = 80.dp, // Height of NavigationBar
                     modifier = Modifier.fillMaxSize(),
                     startDestination = startDestination

@@ -22,10 +22,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.webianks.filmy.core.designsystem.icon.Check
 import com.webianks.filmy.core.designsystem.icon.FilmyIcons
 import com.webianks.filmy.core.designsystem.icon.KeyboardArrowDown
+import com.webianks.filmy.core.designsystem.theme.FilmyTheme
+import com.webianks.filmy.feature.browse.domain.MovieCategory
 
 @Composable
 fun <T> CategorySelector(
@@ -81,5 +84,35 @@ fun <T> CategorySelector(
                 )
             }
         }
+    }
+}
+
+private fun MovieCategory.previewLabel(): String =
+    name.lowercase().replaceFirstChar(Char::uppercase).replace('_', ' ')
+
+@Preview(showBackground = true)
+@Composable
+fun CategorySelectorPreview() {
+    FilmyTheme {
+        CategorySelector(
+            categories = MovieCategory.entries,
+            selected = MovieCategory.POPULAR,
+            label = { it.previewLabel() },
+            onSelected = {},
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun CategorySelectorExpandedPreview() {
+    FilmyTheme {
+        CategorySelector(
+            categories = MovieCategory.entries,
+            selected = MovieCategory.POPULAR,
+            label = { it.previewLabel() },
+            onSelected = {},
+            startExpanded = true,
+        )
     }
 }

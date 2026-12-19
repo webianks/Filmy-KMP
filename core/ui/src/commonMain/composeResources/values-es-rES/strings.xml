@@ -17,4 +17,5 @@
     <string name="create_new_list">Crear nueva lista</string>
     <string name="list_name_hint">Nombre de la lista</string>
     <string name="create">Crear</string>
+    <string name="app_name">Filmy</string>
 </resources>

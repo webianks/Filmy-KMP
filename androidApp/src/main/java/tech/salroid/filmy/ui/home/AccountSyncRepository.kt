@@ -8,7 +8,6 @@ import kotlinx.coroutines.sync.withPermit
 import tech.salroid.filmy.data.local.db.entity.MovieDetails
 import tech.salroid.filmy.data.local.model.MoviesResponse
 import tech.salroid.filmy.data.local.model.TvShowResponse
-import tech.salroid.filmy.ui.details.toMovieDetails
 import javax.inject.Inject
 import javax.inject.Singleton
 import tech.salroid.filmy.utility.reportNonFatal

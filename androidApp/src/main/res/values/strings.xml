@@ -1,8 +1,5 @@
 <resources>
 
-    <string name="imdb_link_prefix" translatable="false">https://www.imdb.com/title/</string>
-    <string name="trailer_img_url" formatted="false" translatable="false">https://img.youtube.com/vi/%1$s/0.jpg</string>
-    <string name="poster_prefix_500" translatable="false">https://image.tmdb.org/t/p/w1280</string>
 
     <string name="collection_short_label">Collections</string>
     <string name="collection_long_label">Open your collection.</string>
@@ -14,50 +11,31 @@
     <string name="tab_shows">Shows</string>
     <string name="tab_collection">Collection</string>
     <string name="tab_account">Account</string>
-    <string name="cast">Cast</string>
 
 
 
 
     <string name="app_share_link" translatable="false">https://play.google.com/store/apps/details?id=tech.salroid.filmy</string>
 
-    <string name="crew">Crew</string>
 
     <!-- About activity -->
 
 
-    <string name="website">Website</string>
 
     <!-- New: TODO Finalise position -->
-    <string name="movie_poster_url" formatted="false" translatable="false">https://image.tmdb.org/t/p/w500%1$s</string>
     <string name="member_profile_url" formatted="false" translatable="false">https://image.tmdb.org/t/p/w500%1$s</string>
-    <string name="plus_more">+ More</string>
     <string name="widget_title">Trending Right Now</string>
-    <string name="view_all">See All</string>
 
     <!-- TODO Add Translations of these -->
 
     <!-- Pref Keys -->
 
     <!-- Pref Values -->
-    <string name="login_now">Login</string>
     <string name="add">Add</string>
 
-    <string name="watched">Watched</string>
-    <string name="watched_question">Watched?</string>
-    <string name="add_to_watchlist">Watchlist</string>
-    <string name="watchlisted">Watchlisted</string>
-    <string name="add_to_list">Add to List</string>
-    <string name="rate">Rate</string>
-    <string name="remove_rating">Remove Rating</string>
-    <string name="your_rating">Your Rating</string>
-    <string name="create_new_list">Create new list</string>
-    <string name="no_lists_yet">You haven\'t created any lists yet.</string>
 
 
-    <string name="cancel">Cancel</string>
 
-    <string name="where_to_watch">Where to Watch</string>
 
     <string name="widget_watchlist_title">Watchlist</string>
     <string name="widget_watchlist_empty">No items in watchlist</string>
@@ -66,29 +44,8 @@
     <string name="media_type_show">Show</string>
     <string name="widget_to_rate_title">To Rate</string>
     <string name="widget_to_rate_empty">You\'re all caught up</string>
-    <string name="login_required_title">Log in required</string>
-    <string name="share">Share</string>
-    <string name="budget">Budget</string>
-    <string name="revenue">Revenue</string>
-    <string name="awards">Awards</string>
-    <string name="reviews">Reviews</string>
-    <string name="part_of_a_collection">Part of a Collection</string>
-    <string name="ratings">Ratings</string>
     <string name="studios">Studios</string>
-    <string name="seasons">Seasons</string>
-    <plurals name="episode_count">
-        <item quantity="one">%1$d Episode</item>
-        <item quantity="other">%1$d Episodes</item>
-    </plurals>
-    <string name="couldnt_load_details">Couldn\'t load details. Check your connection.</string>
-    <string name="login_required_add_to_list_message">Log in to your TMDB account to add this to a list.</string>
-    <string name="photos">Photos</string>
     <string name="close">Close</string>
-    <string name="lists_relogin_required_message">Lists can now hold shows as well as movies. Log in to TMDB once more to keep using your lists.</string>
-    <plurals name="list_item_count">
-        <item quantity="one">%1$d item</item>
-        <item quantity="other">%1$d items</item>
-    </plurals>
 
     <!-- Accessibility content descriptions / labels -->
     <string name="cd_open_details">Open details</string>
@@ -96,25 +53,12 @@
     <string name="cd_remove_from_watchlist">Remove from Watchlist</string>
     <string name="cd_mark_watched">Mark as Watched</string>
     <string name="cd_mark_unwatched">Mark as Unwatched</string>
-    <string name="cd_play_trailer">Play trailer</string>
-    <string name="cd_read_full_overview">Read full overview</string>
 
-    <string name="similar">Similar</string>
-    <string name="similar_shows">Similar Shows</string>
-    <string name="recommended">Recommended</string>
-    <string name="recommendations">Recommendations</string>
     <string name="retry">Retry</string>
-    <string name="season_number">Season %1$d</string>
-    <string name="runtime_hours_minutes">%1$dh %2$dm</string>
-    <string name="runtime_minutes">%1$dm</string>
-    <string name="rating_source_you">You</string>
-    <string name="rating_source_generic">Rating</string>
     <string name="share_with">Share with</string>
     <string name="share_app_message">Check out this awesome movie app.</string>
     <string name="error_timeout">Request timed out. Please try again.</string>
     <string name="error_no_internet">No internet connection. Check your network and try again.</string>
     <string name="error_server">Something went wrong on our end. Please try again later.</string>
     <string name="error_generic">Something went wrong. Please try again.</string>
-    <string name="loading_lists">Loading your lists</string>
-    <string name="in_list">In List</string>
 </resources>

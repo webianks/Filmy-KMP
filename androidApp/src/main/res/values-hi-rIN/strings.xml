@@ -3,34 +3,16 @@
 
 
     <string name="app_name">फिल्मी</string>
-    <string name="cast">कलाकार</string>
-
-
-    <string name="website">वेबसाइट</string>
 
 
 
-    <string name="crew">क्रू</string>
+
+
 
     <!-- Added by translation pass -->
     <string name="back">वापस</string>
-    <string name="plus_more">+ अधिक</string>
     <string name="widget_title">अभी ट्रेंडिंग में</string>
-    <string name="view_all">सभी देखें</string>
-    <string name="login_now">लॉग इन करें</string>
     <string name="add">जोड़ें</string>
-    <string name="watched">देखा गया</string>
-    <string name="watched_question">देखा गया?</string>
-    <string name="add_to_watchlist">वॉचलिस्ट</string>
-    <string name="watchlisted">वॉचलिस्ट में जोड़ा गया</string>
-    <string name="add_to_list">सूची में जोड़ें</string>
-    <string name="rate">रेट करें</string>
-    <string name="remove_rating">रेटिंग हटाएं</string>
-    <string name="your_rating">आपकी रेटिंग</string>
-    <string name="create_new_list">नई सूची बनाएं</string>
-    <string name="no_lists_yet">आपने अभी तक कोई सूची नहीं बनाई है।</string>
-    <string name="cancel">रद्द करें</string>
-    <string name="where_to_watch">कहाँ देखें</string>
     <string name="widget_watchlist_title">वॉचलिस्ट</string>
     <string name="widget_watchlist_empty">वॉचलिस्ट में कोई आइटम नहीं</string>
     <string name="unknown_title">अज्ञात</string>
@@ -38,50 +20,18 @@
     <string name="media_type_show">शो</string>
     <string name="widget_to_rate_title">रेट करने के लिए</string>
     <string name="widget_to_rate_empty">आप सब कुछ पूरा कर चुके हैं</string>
-    <string name="login_required_title">लॉग इन आवश्यक है</string>
-    <string name="share">साझा करें</string>
-    <string name="budget">बजट</string>
-    <string name="revenue">राजस्व</string>
-    <string name="awards">पुरस्कार</string>
-    <string name="reviews">समीक्षाएं</string>
-    <string name="part_of_a_collection">एक संग्रह का हिस्सा</string>
-    <string name="ratings">रेटिंग</string>
     <string name="studios">स्टूडियो</string>
-    <string name="seasons">सीज़न</string>
-    <plurals name="episode_count">
-        <item quantity="one">%1$d एपिसोड</item>
-        <item quantity="other">%1$d एपिसोड</item>
-    </plurals>
-    <string name="couldnt_load_details">विवरण लोड नहीं हो सका। अपना कनेक्शन जांचें।</string>
-    <string name="login_required_add_to_list_message">इसे किसी सूची में जोड़ने के लिए अपने TMDB खाते में लॉग इन करें।</string>
-    <string name="photos">फ़ोटो</string>
     <string name="close">बंद करें</string>
-    <plurals name="list_item_count">
-        <item quantity="one">%1$d आइटम</item>
-        <item quantity="other">%1$d आइटम</item>
-    </plurals>
     <string name="cd_open_details">विवरण खोलें</string>
     <string name="cd_add_to_watchlist">वॉचलिस्ट में जोड़ें</string>
     <string name="cd_remove_from_watchlist">वॉचलिस्ट से हटाएं</string>
     <string name="cd_mark_watched">देखा गया के रूप में चिह्नित करें</string>
     <string name="cd_mark_unwatched">न देखा गया के रूप में चिह्नित करें</string>
-    <string name="cd_play_trailer">ट्रेलर चलाएं</string>
-    <string name="cd_read_full_overview">पूरा विवरण पढ़ें</string>
     <string name="tab_movies">फ़िल्में</string>
     <string name="tab_shows">शो</string>
     <string name="tab_collection">संग्रह</string>
     <string name="tab_account">खाता</string>
-    <string name="lists_relogin_required_message">सूचियों में अब फ़िल्मों के साथ शो भी जोड़े जा सकते हैं। अपनी सूचियों का उपयोग जारी रखने के लिए TMDB में एक बार फिर लॉग इन करें।</string>
-    <string name="similar">मिलती-जुलती फ़िल्में</string>
-    <string name="similar_shows">मिलते-जुलते शो</string>
-    <string name="recommended">अनुशंसित</string>
-    <string name="recommendations">सुझाव</string>
     <string name="retry">फिर से कोशिश करें</string>
-    <string name="season_number">सीज़न %1$d</string>
-    <string name="runtime_hours_minutes">%1$d घं %2$d मि</string>
-    <string name="runtime_minutes">%1$d मि</string>
-    <string name="rating_source_you">आप</string>
-    <string name="rating_source_generic">रेटिंग</string>
     <string name="share_with">इसके साथ शेयर करें</string>
     <string name="share_app_message">इस शानदार मूवी ऐप को देखें।</string>
     <string name="error_timeout">अनुरोध का समय समाप्त हो गया। कृपया फिर से कोशिश करें।</string>
@@ -90,6 +40,4 @@
     <string name="error_generic">कुछ गड़बड़ी हुई। कृपया फिर से कोशिश करें।</string>
     <string name="collection_short_label">संग्रह</string>
     <string name="collection_long_label">अपना संग्रह खोलें।</string>
-    <string name="loading_lists">आपकी सूचियाँ लोड हो रही हैं</string>
-    <string name="in_list">सूची में</string>
 </resources>

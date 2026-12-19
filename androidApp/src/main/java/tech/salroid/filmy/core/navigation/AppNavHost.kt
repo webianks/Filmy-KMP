@@ -28,12 +28,12 @@ import com.webianks.filmy.feature.people.presentation.filmography.FilmographyScr
 import com.webianks.filmy.feature.people.presentation.people.PeopleScreen
 import com.webianks.filmy.feature.people.presentation.person.PersonScreen
 import com.webianks.filmy.feature.browse.presentation.movies.MoviesScreen
-import tech.salroid.filmy.ui.movies.details.MovieDetailsScreen
+import com.webianks.filmy.feature.details.presentation.media.MediaDetailsScreen
+import com.webianks.filmy.feature.account.presentation.signin.rememberSignInLauncher
 import com.webianks.filmy.feature.account.presentation.onboarding.OnboardingScreen
 import com.webianks.filmy.feature.settings.presentation.about.AboutScreen
 import com.webianks.filmy.feature.settings.presentation.licenses.LicensesScreen
 import com.webianks.filmy.feature.browse.presentation.shows.ShowsScreen
-import tech.salroid.filmy.ui.shows.details.ShowDetailsScreen
 
 private const val DEEP_LINK_URI = "http://tech.salroid.com"
 
@@ -115,30 +115,33 @@ private fun NavGraphBuilder.moviesGraph(
                 uriPattern = "$DEEP_LINK_URI/movies/{movieId}"
             })
         ) {
-            MovieDetailsScreen(
-                movieId = it.arguments?.getInt("movieId") ?: 0,
-                onBackNavigation = { navController.popBackStack() },
-                onViewAllCastClick = { id, isTv, title ->
-                    navController.navigate(AppRoute.AllCastCrew.create(id, isTv, title))
+            MediaDetailsScreen(
+                id = it.arguments?.getInt("movieId") ?: 0,
+                type = MediaType.MOVIE,
+                onSignInClick = rememberSignInLauncher(),
+                onCastCrewClick = { id, type, title ->
+                    navController.navigate(AppRoute.AllCastCrew.create(id, type == MediaType.TV, title))
                 },
-                onViewAllReviewsClick = { id, isTv, title ->
-                    navController.navigate(AppRoute.ReviewsList.create(id, isTv, title))
+                onReviewsClick = { id, type, title ->
+                    navController.navigate(AppRoute.ReviewsList.create(id, type == MediaType.TV, title))
                 },
-                onMemberClick = { memberId, isTv ->
-                    navController.navigate(AppRoute.CastCrewDetails.create(memberId, isTv))
+                onPersonClick = { personId ->
+                    navController.navigate(AppRoute.CastCrewDetails.create(personId, isTv = false))
                 },
-                onMovieClick = { id ->
-                    navController.navigate(AppRoute.MovieDetails.create(id))
-                },
-                onCollectionClick = { id, name ->
+                onTitleClick = { id, type -> navController.navigateToTitle(id, type) },
+                onFranchiseClick = { id, name ->
                     navController.navigate(AppRoute.Franchise.create(id, name))
                 },
-                onGalleryClick = { id, isTv ->
-                    navController.navigate(AppRoute.Gallery.create(id, isTv))
+                onSeasonClick = { showId, seasonNumber, showTitle ->
+                    navController.navigate(AppRoute.SeasonDetails.create(showId, seasonNumber, showTitle))
+                },
+                onGalleryClick = { id, type ->
+                    navController.navigate(AppRoute.Gallery.create(id, type == MediaType.TV))
                 },
                 onKeywordClick = { id, name ->
                     navController.navigate(AppRoute.Discover.create(isTv = false, keywordId = id, keywordName = name))
-                }
+                },
+                onBackClick = { navController.popBackStack() },
             )
         }
     }
@@ -178,30 +181,33 @@ private fun NavGraphBuilder.showsGraph(
                 uriPattern = "$DEEP_LINK_URI/shows/{showId}"
             })
         ) {
-            ShowDetailsScreen(
-                showId = it.arguments?.getInt("showId") ?: 0,
-                onBackNavigation = { navController.popBackStack() },
-                onViewAllCastClick = { id, isTv, title ->
-                    navController.navigate(AppRoute.AllCastCrew.create(id, isTv, title))
+            MediaDetailsScreen(
+                id = it.arguments?.getInt("showId") ?: 0,
+                type = MediaType.TV,
+                onSignInClick = rememberSignInLauncher(),
+                onCastCrewClick = { id, type, title ->
+                    navController.navigate(AppRoute.AllCastCrew.create(id, type == MediaType.TV, title))
                 },
-                onViewAllReviewsClick = { id, isTv, title ->
-                    navController.navigate(AppRoute.ReviewsList.create(id, isTv, title))
+                onReviewsClick = { id, type, title ->
+                    navController.navigate(AppRoute.ReviewsList.create(id, type == MediaType.TV, title))
                 },
-                onMemberClick = { memberId, isTv ->
-                    navController.navigate(AppRoute.CastCrewDetails.create(memberId, isTv))
+                onPersonClick = { personId ->
+                    navController.navigate(AppRoute.CastCrewDetails.create(personId, isTv = true))
                 },
-                onShowClick = { id ->
-                    navController.navigate(AppRoute.ShowDetails.create(id))
+                onTitleClick = { id, type -> navController.navigateToTitle(id, type) },
+                onFranchiseClick = { id, name ->
+                    navController.navigate(AppRoute.Franchise.create(id, name))
                 },
-                onSeasonClick = { tvId, seasonNumber, showTitle ->
-                    navController.navigate(AppRoute.SeasonDetails.create(tvId, seasonNumber, showTitle))
+                onSeasonClick = { showId, seasonNumber, showTitle ->
+                    navController.navigate(AppRoute.SeasonDetails.create(showId, seasonNumber, showTitle))
                 },
-                onGalleryClick = { id, isTv ->
-                    navController.navigate(AppRoute.Gallery.create(id, isTv))
+                onGalleryClick = { id, type ->
+                    navController.navigate(AppRoute.Gallery.create(id, type == MediaType.TV))
                 },
                 onKeywordClick = { id, name ->
                     navController.navigate(AppRoute.Discover.create(isTv = true, keywordId = id, keywordName = name))
-                }
+                },
+                onBackClick = { navController.popBackStack() },
             )
         }
     }
@@ -471,4 +477,8 @@ private fun NavGraphBuilder.commonScreens(navController: NavHostController) {
             onBackClick = { navController.popBackStack() }
         )
     }
+}
+
+private fun NavHostController.navigateToTitle(id: Int, type: MediaType) {
+    navigate(if (type == MediaType.TV) AppRoute.ShowDetails.create(id) else AppRoute.MovieDetails.create(id))
 }

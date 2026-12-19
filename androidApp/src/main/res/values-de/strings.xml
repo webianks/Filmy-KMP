@@ -3,34 +3,16 @@
 
     <string name="app_name">Filmy</string>
 
-    <string name="cast">Besetzung</string>
-
-
-    <string name="website">Webseite</string>
 
 
 
-    <string name="crew">Crew</string>
+
+
 
     <!-- Added by translation pass -->
     <string name="back">Zurück</string>
-    <string name="plus_more">+ Mehr</string>
     <string name="widget_title">Gerade im Trend</string>
-    <string name="view_all">Alle anzeigen</string>
-    <string name="login_now">Anmelden</string>
     <string name="add">Hinzufügen</string>
-    <string name="watched">Gesehen</string>
-    <string name="watched_question">Gesehen?</string>
-    <string name="add_to_watchlist">Merkliste</string>
-    <string name="watchlisted">Auf der Merkliste</string>
-    <string name="add_to_list">Zur Liste hinzufügen</string>
-    <string name="rate">Bewerten</string>
-    <string name="remove_rating">Bewertung entfernen</string>
-    <string name="your_rating">Ihre Bewertung</string>
-    <string name="create_new_list">Neue Liste erstellen</string>
-    <string name="no_lists_yet">Sie haben noch keine Listen erstellt.</string>
-    <string name="cancel">Abbrechen</string>
-    <string name="where_to_watch">Wo anschauen</string>
     <string name="widget_watchlist_title">Merkliste</string>
     <string name="widget_watchlist_empty">Keine Einträge auf der Merkliste</string>
     <string name="unknown_title">Unbekannt</string>
@@ -38,50 +20,18 @@
     <string name="media_type_show">Serie</string>
     <string name="widget_to_rate_title">Zu bewerten</string>
     <string name="widget_to_rate_empty">Alles erledigt</string>
-    <string name="login_required_title">Anmeldung erforderlich</string>
-    <string name="share">Teilen</string>
-    <string name="budget">Budget</string>
-    <string name="revenue">Einnahmen</string>
-    <string name="awards">Auszeichnungen</string>
-    <string name="reviews">Rezensionen</string>
-    <string name="part_of_a_collection">Teil einer Sammlung</string>
-    <string name="ratings">Bewertungen</string>
     <string name="studios">Studios</string>
-    <string name="seasons">Staffeln</string>
-    <plurals name="episode_count">
-        <item quantity="one">%1$d Folge</item>
-        <item quantity="other">%1$d Folgen</item>
-    </plurals>
-    <string name="couldnt_load_details">Details konnten nicht geladen werden. Überprüfen Sie Ihre Verbindung.</string>
-    <string name="login_required_add_to_list_message">Melden Sie sich bei Ihrem TMDB-Konto an, um dies zu einer Liste hinzuzufügen.</string>
-    <string name="photos">Fotos</string>
     <string name="close">Schließen</string>
-    <plurals name="list_item_count">
-        <item quantity="one">%1$d Eintrag</item>
-        <item quantity="other">%1$d Einträge</item>
-    </plurals>
     <string name="cd_open_details">Details öffnen</string>
     <string name="cd_add_to_watchlist">Zur Merkliste hinzufügen</string>
     <string name="cd_remove_from_watchlist">Von der Merkliste entfernen</string>
     <string name="cd_mark_watched">Als gesehen markieren</string>
     <string name="cd_mark_unwatched">Als ungesehen markieren</string>
-    <string name="cd_play_trailer">Trailer abspielen</string>
-    <string name="cd_read_full_overview">Vollständige Beschreibung lesen</string>
     <string name="tab_movies">Filme</string>
     <string name="tab_shows">Serien</string>
     <string name="tab_collection">Sammlung</string>
     <string name="tab_account">Konto</string>
-    <string name="lists_relogin_required_message">Listen können jetzt neben Filmen auch Serien enthalten. Melden Sie sich einmal erneut bei TMDB an, um Ihre Listen weiter zu nutzen.</string>
-    <string name="similar">Ähnliche Filme</string>
-    <string name="similar_shows">Ähnliche Serien</string>
-    <string name="recommended">Empfohlen</string>
-    <string name="recommendations">Empfehlungen</string>
     <string name="retry">Erneut versuchen</string>
-    <string name="season_number">Staffel %1$d</string>
-    <string name="runtime_hours_minutes">%1$d Std. %2$d Min.</string>
-    <string name="runtime_minutes">%1$d Min.</string>
-    <string name="rating_source_you">Sie</string>
-    <string name="rating_source_generic">Bewertung</string>
     <string name="share_with">Teilen mit</string>
     <string name="share_app_message">Schauen Sie sich diese großartige Film-App an.</string>
     <string name="error_timeout">Zeitüberschreitung der Anfrage. Bitte versuchen Sie es erneut.</string>
@@ -90,6 +40,4 @@
     <string name="error_generic">Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.</string>
     <string name="collection_short_label">Sammlung</string>
     <string name="collection_long_label">Ihre Sammlung öffnen.</string>
-    <string name="loading_lists">Ihre Listen werden geladen</string>
-    <string name="in_list">In Liste</string>
 </resources>

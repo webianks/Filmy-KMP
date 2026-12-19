@@ -126,9 +126,7 @@ dependencies {
     implementation(libs.androidx.paging.runtime.ktx)
     implementation(libs.androidx.paging.compose)
 
-    implementation(libs.androidx.browser)
     implementation(libs.androidx.work.runtime)
-    implementation(libs.androidx.palette.ktx)
     implementation(libs.androidx.concurrent.futures.ktx)
 
     implementation(libs.androidx.core.splashscreen)
@@ -158,8 +156,6 @@ dependencies {
     implementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.material.icons.core)
-    implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3.adaptive)

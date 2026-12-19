@@ -6,6 +6,7 @@ import io.ktor.client.engine.mock.respond
 import io.ktor.client.plugins.ClientRequestException
 import io.ktor.client.request.HttpRequestData
 import io.ktor.client.request.get
+import io.ktor.client.request.post
 import io.ktor.client.request.header
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
@@ -135,5 +136,46 @@ class HttpClientFactoryTest {
     @Test
     fun englishAsksForEnglishOnce() {
         assertEquals("en,null", imageLanguagesFor("en-US"))
+    }
+
+    private fun flakyClient(failures: Int, status: HttpStatusCode = HttpStatusCode.OK): HttpClient {
+        var left = failures
+        return createHttpClient(
+            engine = MockEngine { request ->
+                requests += request
+                if (left-- > 0) throw kotlinx.io.IOException("handshake failed")
+                respond("{}", status, headersOf(HttpHeaders.ContentType, "application/json"))
+            },
+            config = TmdbConfig(accessToken = "app-token", isDebug = false),
+            locale = FakeLocale(),
+        )
+    }
+
+    @Test
+    fun aGetThatFailsToConnectIsTriedOnceMore() = runTest {
+        flakyClient(failures = 1).get("movie/popular")
+
+        assertEquals(2, requests.size)
+    }
+
+    @Test
+    fun aGetIsNotTriedAThirdTime() = runTest {
+        assertFailsWith<kotlinx.io.IOException> { flakyClient(failures = 2).get("movie/popular") }
+
+        assertEquals(2, requests.size)
+    }
+
+    @Test
+    fun errorAnswersAreNotRetried() = runTest {
+        assertFailsWith<ClientRequestException> { client(status = HttpStatusCode.NotFound).get("movie/1") }
+
+        assertEquals(1, requests.size)
+    }
+
+    @Test
+    fun postsAreNotRetried() = runTest {
+        assertFailsWith<kotlinx.io.IOException> { flakyClient(failures = 1).post("movie/1/rating") }
+
+        assertEquals(1, requests.size)
     }
 }

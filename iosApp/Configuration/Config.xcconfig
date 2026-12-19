@@ -6,3 +6,7 @@
 TEAM_ID=
 BUNDLE_ID=tech.salroid.filmy
 APP_NAME=Filmy
+
+// Keep in step with versionName and versionCode in androidApp/build.gradle.kts.
+MARKETING_VERSION=4.0.0
+CURRENT_PROJECT_VERSION=25

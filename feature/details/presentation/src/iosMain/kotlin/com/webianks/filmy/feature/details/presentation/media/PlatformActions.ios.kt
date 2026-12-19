@@ -2,12 +2,11 @@ package com.webianks.filmy.feature.details.presentation.media
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import com.webianks.filmy.core.ui.presentShareSheet
 import androidx.compose.ui.platform.LocalUriHandler
 import platform.Foundation.NSNumber
 import platform.Foundation.NSNumberFormatter
 import platform.Foundation.NSNumberFormatterDecimalStyle
-import platform.UIKit.UIActivityViewController
-import platform.UIKit.UIApplication
 
 @Composable
 internal actual fun rememberTrailerOpener(): (youtubeKey: String) -> Unit {
@@ -23,11 +22,7 @@ internal actual fun rememberInAppBrowser(): (url: String) -> Unit {
 
 @Composable
 internal actual fun rememberSharer(): (text: String, chooserTitle: String) -> Unit = remember {
-    { text, _ ->
-        val sheet = UIActivityViewController(activityItems = listOf(text), applicationActivities = null)
-        UIApplication.sharedApplication.keyWindow?.rootViewController
-            ?.presentViewController(sheet, animated = true, completion = null)
-    }
+    { text, _ -> presentShareSheet(text) }
 }
 
 @Composable

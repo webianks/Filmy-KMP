@@ -14,7 +14,7 @@ struct ComposeView: UIViewControllerRepresentable {
 
 struct ContentView: View {
     var body: some View {
-        // Compose handles insets itself (safeDrawingPadding in App.kt), so let it draw edge to edge.
+        // Compose handles insets itself, so let it draw edge to edge.
         ComposeView()
             .ignoresSafeArea()
     }

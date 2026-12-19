@@ -5,6 +5,12 @@ import org.koin.core.module.Module
 import org.koin.dsl.module
 
 actual val platformAppModule: Module = module {
-    // Nothing is reported on iOS yet: CrashKiOS and the Firebase iOS SDK come later.
-    single<CrashReporter> { CrashReporter.None }
+    // Logged to the console until CrashKiOS and the Firebase iOS SDK come.
+    single<CrashReporter> {
+        object : CrashReporter {
+            override fun recordNonFatal(throwable: Throwable) {
+                println("Filmy non-fatal: ${throwable.stackTraceToString()}")
+            }
+        }
+    }
 }

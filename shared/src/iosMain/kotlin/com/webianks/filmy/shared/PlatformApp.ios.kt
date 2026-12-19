@@ -2,10 +2,9 @@ package com.webianks.filmy.shared
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import com.webianks.filmy.core.ui.presentShareSheet
 import platform.Foundation.NSBundle
 import platform.Foundation.NSUserDefaults
-import platform.UIKit.UIActivityViewController
-import platform.UIKit.UIApplication
 
 private const val APP_LANGUAGE_KEY = "filmy.appLanguage"
 private const val APPLE_LANGUAGES_KEY = "AppleLanguages"
@@ -34,11 +33,7 @@ internal actual fun rememberAppVersionName(): String = remember {
 
 @Composable
 internal actual fun rememberAppSharer(): (text: String, chooserTitle: String) -> Unit = remember {
-    { text, _ ->
-        val sheet = UIActivityViewController(activityItems = listOf(text), applicationActivities = null)
-        UIApplication.sharedApplication.keyWindow?.rootViewController
-            ?.presentViewController(sheet, animated = true, completion = null)
-    }
+    { text, _ -> presentShareSheet(text) }
 }
 
 internal actual val appShareLink: String? = null

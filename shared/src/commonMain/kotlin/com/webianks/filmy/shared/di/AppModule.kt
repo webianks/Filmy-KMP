@@ -4,6 +4,8 @@ import com.webianks.filmy.core.data.di.dataModule
 import com.webianks.filmy.core.database.di.databaseModule
 import com.webianks.filmy.core.datastore.di.datastoreModule
 import com.webianks.filmy.core.network.di.networkModule
+import com.webianks.filmy.feature.search.data.di.searchDataModule
+import com.webianks.filmy.feature.search.presentation.di.searchPresentationModule
 import org.koin.core.module.Module
 import org.koin.dsl.module
 
@@ -15,6 +17,8 @@ val appModule = module {
         networkModule,
         databaseModule,
         datastoreModule,
-        dataModule
+        dataModule,
+        searchDataModule,
+        searchPresentationModule
     )
 }

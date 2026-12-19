@@ -53,6 +53,9 @@ class FeaturePresentationConventionPlugin : Plugin<Project> {
             implementation(project(":core:designsystem"))
             implementation(project(":core:ui"))
             implementation(project(":core:navigation"))
+            implementation(libs.library("jetbrains-lifecycle-viewmodel"))
+            implementation(libs.library("koin-core-viewmodel"))
+            implementation(libs.library("jetbrains-compose-components-resources"))
         }
     }
 }

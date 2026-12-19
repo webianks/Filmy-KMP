@@ -9,6 +9,9 @@ import com.webianks.filmy.core.domain.session.SessionRepository
 import com.webianks.filmy.core.domain.sync.AccountSyncRepository
 import com.webianks.filmy.core.network.RequestLocale
 import com.webianks.filmy.core.network.TmdbConfig
+import com.webianks.filmy.feature.search.domain.RecentSearchesRepository
+import com.webianks.filmy.feature.search.domain.SearchRepository
+import com.webianks.filmy.feature.search.presentation.SearchViewModel
 import io.ktor.client.HttpClient
 import org.koin.dsl.KoinAppDeclaration
 import org.koin.dsl.koinApplication
@@ -32,6 +35,9 @@ fun assertCoreGraphResolves(platform: KoinAppDeclaration = {}) {
             get<SessionRepository>()
             get<UserListsRepository>()
             get<AccountSyncRepository>()
+            get<SearchRepository>()
+            get<RecentSearchesRepository>()
+            get<SearchViewModel>()
         }
     } finally {
         app.close()

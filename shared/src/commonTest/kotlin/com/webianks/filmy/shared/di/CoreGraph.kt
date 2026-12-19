@@ -13,6 +13,10 @@ import com.webianks.filmy.feature.search.domain.RecentSearchesRepository
 import com.webianks.filmy.feature.search.domain.SearchRepository
 import com.webianks.filmy.feature.search.presentation.SearchViewModel
 import com.webianks.filmy.core.model.MediaType
+import com.webianks.filmy.feature.browse.domain.BrowseRepository
+import com.webianks.filmy.feature.browse.presentation.DiscoverViewModel
+import com.webianks.filmy.feature.browse.presentation.MoviesViewModel
+import com.webianks.filmy.feature.browse.presentation.ShowsViewModel
 import com.webianks.filmy.feature.people.domain.PeopleRepository
 import com.webianks.filmy.feature.people.presentation.CastCrewViewModel
 import com.webianks.filmy.feature.people.presentation.FilmographyViewModel
@@ -50,6 +54,10 @@ fun assertCoreGraphResolves(platform: KoinAppDeclaration = {}) {
             get<CastCrewViewModel> { parametersOf(1399, MediaType.TV) }
             get<PersonDetailsViewModel> { parametersOf(287) }
             get<FilmographyViewModel> { parametersOf(287, MediaType.MOVIE) }
+            get<BrowseRepository>()
+            get<MoviesViewModel>()
+            get<ShowsViewModel>()
+            get<DiscoverViewModel> { parametersOf(MediaType.TV, null, null) }
         }
     } finally {
         app.close()

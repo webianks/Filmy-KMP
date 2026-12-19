@@ -4,6 +4,8 @@ import com.webianks.filmy.core.data.di.dataModule
 import com.webianks.filmy.core.database.di.databaseModule
 import com.webianks.filmy.core.datastore.di.datastoreModule
 import com.webianks.filmy.core.network.di.networkModule
+import com.webianks.filmy.feature.browse.data.di.browseDataModule
+import com.webianks.filmy.feature.browse.presentation.di.browsePresentationModule
 import com.webianks.filmy.feature.people.data.di.peopleDataModule
 import com.webianks.filmy.feature.people.presentation.di.peoplePresentationModule
 import com.webianks.filmy.feature.search.data.di.searchDataModule
@@ -23,6 +25,8 @@ val appModule = module {
         searchDataModule,
         searchPresentationModule,
         peopleDataModule,
-        peoplePresentationModule
+        peoplePresentationModule,
+        browseDataModule,
+        browsePresentationModule
     )
 }

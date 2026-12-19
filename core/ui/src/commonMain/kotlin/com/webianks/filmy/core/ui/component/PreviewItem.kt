@@ -53,7 +53,7 @@ import coil3.compose.AsyncImage
 import com.webianks.filmy.core.designsystem.icon.Close
 import com.webianks.filmy.core.designsystem.icon.FilmyIcons
 import com.webianks.filmy.core.designsystem.resources.close
-import com.webianks.filmy.core.designsystem.resources.Res as DesignRes
+import com.webianks.filmy.core.designsystem.resources.poster_error_placeholder
 import com.webianks.filmy.core.ui.resources.Res
 import com.webianks.filmy.core.ui.resources.cd_add_to_watchlist
 import com.webianks.filmy.core.ui.resources.cd_mark_unwatched
@@ -64,9 +64,9 @@ import com.webianks.filmy.core.ui.resources.ic_check
 import com.webianks.filmy.core.ui.resources.ic_round_bookmark_add_24
 import com.webianks.filmy.core.ui.resources.ic_round_bookmark_added_24
 import com.webianks.filmy.core.ui.resources.more_options
-import com.webianks.filmy.core.ui.resources.poster_error_placeholder
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import com.webianks.filmy.core.designsystem.resources.Res as DesignRes
 
 /** Current watchlist/watched state for a grid item's long-press quick-actions. */
 data class QuickActionState(
@@ -149,7 +149,7 @@ fun PreviewItem(
                         contentScale = ContentScale.Crop,
                         model = posterUrl,
                         contentDescription = contentDescription,
-                        error = painterResource(Res.drawable.poster_error_placeholder)
+                        error = painterResource(DesignRes.drawable.poster_error_placeholder)
                     )
                 } else {
                     val isWatchlisted = quickActionState?.isWatchlisted == true

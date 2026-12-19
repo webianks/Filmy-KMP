@@ -7,4 +7,7 @@
     <string name="cd_gallery_poster">पोस्टर छवि %1$d</string>
     <string name="reviews">समीक्षाएं</string>
     <string name="no_reviews_found">कोई समीक्षा नहीं मिली।</string>
+    <string name="where_to_watch">कहाँ देखें</string>
+    <string name="no_watch_providers_available">आपके क्षेत्र के लिए कोई वॉच प्रोवाइडर उपलब्ध नहीं है।</string>
+    <string name="episode_title_format">%1$d. %2$s</string>
 </resources>

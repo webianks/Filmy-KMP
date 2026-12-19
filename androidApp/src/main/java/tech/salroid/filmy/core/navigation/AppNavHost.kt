@@ -17,10 +17,11 @@ import androidx.navigation.navDeepLink
 import tech.salroid.filmy.ui.account.AccountScreen
 import tech.salroid.filmy.ui.collections.CollectionScreen
 import tech.salroid.filmy.ui.discover.DiscoverRoute
-import tech.salroid.filmy.ui.franchise.FranchiseScreen
 import com.webianks.filmy.core.model.MediaType
+import com.webianks.filmy.feature.details.presentation.franchise.FranchiseScreen
 import com.webianks.filmy.feature.details.presentation.gallery.GalleryScreen
 import com.webianks.filmy.feature.details.presentation.reviews.ReviewsScreen
+import com.webianks.filmy.feature.details.presentation.season.SeasonScreen
 import com.webianks.filmy.feature.people.presentation.castcrew.CastCrewScreen
 import com.webianks.filmy.feature.people.presentation.filmography.FilmographyScreen
 import com.webianks.filmy.feature.people.presentation.people.PeopleScreen
@@ -32,7 +33,6 @@ import tech.salroid.filmy.ui.movies.details.MovieDetailsScreen
 import tech.salroid.filmy.ui.onboarding.OnboardingScreen
 import tech.salroid.filmy.data.model.SearchPreview
 import tech.salroid.filmy.ui.search.SearchScreenState
-import tech.salroid.filmy.ui.season.SeasonScreen
 import tech.salroid.filmy.ui.settings.AboutScreen
 import tech.salroid.filmy.ui.settings.LicenseScreen
 import tech.salroid.filmy.ui.shows.ShowsRoute
@@ -491,7 +491,7 @@ private fun NavGraphBuilder.commonScreens(navController: NavHostController) {
         val id = backStackEntry.arguments?.getInt("id") ?: 0
         val name = backStackEntry.arguments?.getString("name") ?: ""
         FranchiseScreen(
-            collectionId = id,
+            franchiseId = id,
             title = name,
             onMovieClick = { movieId ->
                 navController.navigate(AppRoute.MovieDetails.create(movieId))
@@ -512,7 +512,7 @@ private fun NavGraphBuilder.commonScreens(navController: NavHostController) {
         val seasonNumber = backStackEntry.arguments?.getInt("seasonNumber") ?: 0
         val showTitle = backStackEntry.arguments?.getString("showTitle") ?: ""
         SeasonScreen(
-            tvId = tvId,
+            showId = tvId,
             seasonNumber = seasonNumber,
             showTitle = showTitle,
             onBackClick = { navController.popBackStack() }

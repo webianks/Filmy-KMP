@@ -7,4 +7,7 @@
     <string name="cd_gallery_poster">Poster %1$d</string>
     <string name="reviews">Rezensionen</string>
     <string name="no_reviews_found">Keine Rezensionen gefunden.</string>
+    <string name="where_to_watch">Wo anschauen</string>
+    <string name="no_watch_providers_available">Für Ihre Region sind keine Streaminganbieter verfügbar.</string>
+    <string name="episode_title_format">%1$d. %2$s</string>
 </resources>

@@ -126,7 +126,6 @@
     <string name="language">Taal</string>
     <string name="open_source_libraries">Opensourcebibliotheken</string>
     <string name="logout">Uitloggen</string>
-    <string name="episode_title_format">%1$d. %2$s</string>
     <string name="welcome_to_filmy">Welkom bij Filmy</string>
     <string name="onboarding_country_subtitle">Stel je land in voor nauwkeurige streamingaanbieders, beoordelingen en releasedata.</string>
     <string name="continue_label">Doorgaan</string>
@@ -156,7 +155,6 @@
     <string name="tab_shows">Series</string>
     <string name="tab_collection">Collectie</string>
     <string name="tab_account">Account</string>
-    <string name="no_watch_providers_available">Geen streamingaanbieders beschikbaar voor je regio.</string>
     <string name="lists_relogin_required_message">Lijsten kunnen nu naast films ook series bevatten. Log nog één keer in bij TMDB om je lijsten te blijven gebruiken.</string>
     <string name="similar">Vergelijkbaar</string>
     <string name="similar_shows">Vergelijkbare series</string>

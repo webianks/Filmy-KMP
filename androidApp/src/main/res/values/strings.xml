@@ -133,7 +133,6 @@
     <string name="cancel">Cancel</string>
 
     <string name="where_to_watch">Where to Watch</string>
-    <string name="no_watch_providers_available">No watch providers available for your region.</string>
 
     <string name="people">People</string>
     <string name="search_bar_hint">Search Movies, Shows or People</string>
@@ -171,7 +170,6 @@
     <string name="language">Language</string>
     <string name="open_source_libraries">Open Source Libraries</string>
     <string name="logout">Logout</string>
-    <string name="episode_title_format">%1$d. %2$s</string>
     <string name="welcome_to_filmy">Welcome to Filmy</string>
     <string name="onboarding_country_subtitle">Set your country for accurate watch providers, ratings, and release dates.</string>
     <string name="continue_label">Continue</string>

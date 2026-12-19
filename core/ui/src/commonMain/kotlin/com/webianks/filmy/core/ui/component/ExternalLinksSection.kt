@@ -31,14 +31,15 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.webianks.filmy.core.designsystem.icon.FilmyIcons
 import com.webianks.filmy.core.designsystem.icon.OpenInNew
+import com.webianks.filmy.core.designsystem.resources.ic_chevron_right
+import com.webianks.filmy.core.designsystem.resources.imdb
 import com.webianks.filmy.core.ui.resources.Res
-import com.webianks.filmy.core.ui.resources.ic_chevron_right
 import com.webianks.filmy.core.ui.resources.ic_language_24dp
-import com.webianks.filmy.core.ui.resources.imdb
 import com.webianks.filmy.core.ui.resources.website
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import com.webianks.filmy.core.designsystem.resources.Res as DesignRes
 
 private sealed interface LinkIcon {
     data class Logo(val image: DrawableResource) : LinkIcon
@@ -63,7 +64,7 @@ fun ExternalLinksSection(
     val websiteLabel = stringResource(Res.string.website)
     val links = buildList {
         homepage?.let { add(ExternalLink(websiteLabel, it, LinkIcon.Glyph(Res.drawable.ic_language_24dp))) }
-        imdbId?.let { add(ExternalLink("IMDb", "https://www.imdb.com/title/$it/", LinkIcon.Logo(Res.drawable.imdb))) }
+        imdbId?.let { add(ExternalLink("IMDb", "https://www.imdb.com/title/$it/", LinkIcon.Logo(DesignRes.drawable.imdb))) }
         facebookId?.let { add(ExternalLink("Facebook", "https://www.facebook.com/$it", LinkIcon.OpenInNew)) }
         instagramId?.let { add(ExternalLink("Instagram", "https://www.instagram.com/$it", LinkIcon.OpenInNew)) }
         twitterId?.let { add(ExternalLink("X", "https://x.com/$it", LinkIcon.OpenInNew)) }
@@ -158,7 +159,7 @@ private fun LinkTile(link: ExternalLink, onLinkClick: (String) -> Unit, modifier
             modifier = Modifier.weight(1f),
         )
         Icon(
-            painter = painterResource(Res.drawable.ic_chevron_right),
+            painter = painterResource(DesignRes.drawable.ic_chevron_right),
             contentDescription = null,
             tint = mutedColor.copy(alpha = 0.5f),
             modifier = Modifier

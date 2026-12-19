@@ -127,7 +127,6 @@
     <string name="language">Idioma</string>
     <string name="open_source_libraries">Bibliotecas de código abierto</string>
     <string name="logout">Cerrar sesión</string>
-    <string name="episode_title_format">%1$d. %2$s</string>
     <string name="welcome_to_filmy">Bienvenido a Filmy</string>
     <string name="onboarding_country_subtitle">Configura tu país para obtener proveedores de streaming, valoraciones y fechas de estreno precisos.</string>
     <string name="continue_label">Continuar</string>
@@ -157,7 +156,6 @@
     <string name="tab_shows">Series</string>
     <string name="tab_collection">Colección</string>
     <string name="tab_account">Cuenta</string>
-    <string name="no_watch_providers_available">No hay proveedores de streaming disponibles en tu región.</string>
     <string name="lists_relogin_required_message">Las listas ahora pueden incluir series además de películas. Inicia sesión en TMDB una vez más para seguir usando tus listas.</string>
     <string name="similar">Similares</string>
     <string name="similar_shows">Series similares</string>

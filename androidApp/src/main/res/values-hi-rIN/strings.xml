@@ -127,7 +127,6 @@
     <string name="language">भाषा</string>
     <string name="open_source_libraries">ओपन सोर्स लाइब्रेरी</string>
     <string name="logout">लॉग आउट</string>
-    <string name="episode_title_format">%1$d. %2$s</string>
     <string name="welcome_to_filmy">फिल्मी में आपका स्वागत है</string>
     <string name="onboarding_country_subtitle">सटीक वॉच प्रोवाइडर, रेटिंग और रिलीज़ तिथियों के लिए अपना देश सेट करें।</string>
     <string name="continue_label">जारी रखें</string>
@@ -157,7 +156,6 @@
     <string name="tab_shows">शो</string>
     <string name="tab_collection">संग्रह</string>
     <string name="tab_account">खाता</string>
-    <string name="no_watch_providers_available">आपके क्षेत्र के लिए कोई वॉच प्रोवाइडर उपलब्ध नहीं है।</string>
     <string name="lists_relogin_required_message">सूचियों में अब फ़िल्मों के साथ शो भी जोड़े जा सकते हैं। अपनी सूचियों का उपयोग जारी रखने के लिए TMDB में एक बार फिर लॉग इन करें।</string>
     <string name="similar">मिलती-जुलती फ़िल्में</string>
     <string name="similar_shows">मिलते-जुलते शो</string>

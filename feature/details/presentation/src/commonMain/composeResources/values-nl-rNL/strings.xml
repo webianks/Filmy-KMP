@@ -7,4 +7,7 @@
     <string name="cd_gallery_poster">Posterafbeelding %1$d</string>
     <string name="reviews">Recensies</string>
     <string name="no_reviews_found">Geen recensies gevonden.</string>
+    <string name="where_to_watch">Waar te kijken</string>
+    <string name="no_watch_providers_available">Geen streamingaanbieders beschikbaar voor je regio.</string>
+    <string name="episode_title_format">%1$d. %2$s</string>
 </resources>

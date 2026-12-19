@@ -7,4 +7,7 @@
     <string name="cd_gallery_poster">Poster image %1$d</string>
     <string name="reviews">Reviews</string>
     <string name="no_reviews_found">No reviews found.</string>
+    <string name="where_to_watch">Where to Watch</string>
+    <string name="no_watch_providers_available">No watch providers available for your region.</string>
+    <string name="episode_title_format">%1$d. %2$s</string>
 </resources>

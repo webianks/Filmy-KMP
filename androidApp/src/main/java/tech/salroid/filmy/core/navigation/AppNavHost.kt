@@ -6,6 +6,7 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -15,9 +16,12 @@ import androidx.navigation.compose.navigation
 import androidx.navigation.navArgument
 import androidx.navigation.navDeepLink
 import tech.salroid.filmy.ui.account.AccountScreen
+import tech.salroid.filmy.ui.home.rememberLoginLauncher
 import tech.salroid.filmy.ui.discover.DiscoverRoute
 import com.webianks.filmy.core.model.MediaType
 import com.webianks.filmy.feature.account.presentation.collections.CollectionScreen
+import com.webianks.filmy.feature.account.presentation.lists.ListDetailsScreen
+import com.webianks.filmy.feature.account.presentation.lists.MyListsScreen
 import com.webianks.filmy.feature.details.presentation.franchise.FranchiseScreen
 import com.webianks.filmy.feature.details.presentation.gallery.GalleryScreen
 import com.webianks.filmy.feature.details.presentation.reviews.ReviewsScreen
@@ -26,8 +30,6 @@ import com.webianks.filmy.feature.people.presentation.castcrew.CastCrewScreen
 import com.webianks.filmy.feature.people.presentation.filmography.FilmographyScreen
 import com.webianks.filmy.feature.people.presentation.people.PeopleScreen
 import com.webianks.filmy.feature.people.presentation.person.PersonScreen
-import tech.salroid.filmy.ui.lists.ListDetailsScreen
-import tech.salroid.filmy.ui.lists.MyListsScreen
 import tech.salroid.filmy.ui.movies.MoviesRoute
 import tech.salroid.filmy.ui.movies.details.MovieDetailsScreen
 import tech.salroid.filmy.ui.onboarding.OnboardingScreen
@@ -321,6 +323,7 @@ private fun NavGraphBuilder.accountGraph(navController: NavHostController, botto
                 onListClick = { listId, listName ->
                     navController.navigate(AppRoute.ListDetails.create(listId, listName))
                 },
+                onLoginClick = rememberLoginLauncher(hiltViewModel()),
                 onBackClick = { navController.popBackStack() }
             )
         }
@@ -472,11 +475,12 @@ private fun NavGraphBuilder.commonScreens(navController: NavHostController) {
         ListDetailsScreen(
             listId = listId,
             title = listName,
-            onMovieClick = { id ->
-                navController.navigate(AppRoute.MovieDetails.create(id))
-            },
-            onShowClick = { id ->
-                navController.navigate(AppRoute.ShowDetails.create(id))
+            onItemClick = { id, type ->
+                if (type == MediaType.TV) {
+                    navController.navigate(AppRoute.ShowDetails.create(id))
+                } else {
+                    navController.navigate(AppRoute.MovieDetails.create(id))
+                }
             },
             onBackClick = { navController.popBackStack() }
         )

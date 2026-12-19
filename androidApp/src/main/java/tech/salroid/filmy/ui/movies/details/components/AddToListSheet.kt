@@ -51,7 +51,7 @@ import androidx.compose.ui.unit.dp
 import tech.salroid.filmy.R
 import tech.salroid.filmy.data.local.model.account.TmdbList
 import tech.salroid.filmy.ui.common.components.LoadingWidget
-import tech.salroid.filmy.ui.lists.CreateListDialog
+import com.webianks.filmy.core.ui.component.CreateListDialog
 import tech.salroid.filmy.ui.theme.AppTheme
 
 @OptIn(ExperimentalMaterial3Api::class)

@@ -51,12 +51,8 @@
     <string name="rate">Beoordelen</string>
     <string name="remove_rating">Beoordeling verwijderen</string>
     <string name="your_rating">Jouw beoordeling</string>
-    <string name="my_lists">Mijn lijsten</string>
     <string name="create_new_list">Nieuwe lijst maken</string>
-    <string name="list_name_hint">Lijstnaam</string>
     <string name="no_lists_yet">Je hebt nog geen lijsten gemaakt.</string>
-    <string name="list_empty">Deze lijst is leeg.</string>
-    <string name="delete_list_confirmation">Deze lijst verwijderen?</string>
     <string name="tv_label_trending">Trending</string>
     <string name="tv_label_popular">Populair</string>
     <string name="tv_label_arriving_today">Vandaag op tv</string>
@@ -107,7 +103,6 @@
     <string name="login_required_add_to_list_message">Log in bij je TMDB-account om dit aan een lijst toe te voegen.</string>
     <string name="photos">Foto\'s</string>
     <string name="close">Sluiten</string>
-    <string name="lists_login_required_message">Log in bij je TMDB-account om je lijsten te bekijken\n en te beheren</string>
     <plurals name="list_item_count">
         <item quantity="one">%1$d item</item>
         <item quantity="other">%1$d items</item>
@@ -145,8 +140,6 @@
     <string name="remove">Verwijderen</string>
     <string name="collection_short_label">Collectie</string>
     <string name="collection_long_label">Open je collectie.</string>
-    <string name="list_more_items">+%1$d meer</string>
-    <string name="create">Aanmaken</string>
     <string name="loading_lists">Je lijsten worden geladen</string>
     <string name="in_list">In lijst</string>
 </resources>

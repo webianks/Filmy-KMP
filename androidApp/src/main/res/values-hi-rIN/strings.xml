@@ -52,12 +52,8 @@
     <string name="rate">रेट करें</string>
     <string name="remove_rating">रेटिंग हटाएं</string>
     <string name="your_rating">आपकी रेटिंग</string>
-    <string name="my_lists">मेरी सूचियाँ</string>
     <string name="create_new_list">नई सूची बनाएं</string>
-    <string name="list_name_hint">सूची का नाम</string>
     <string name="no_lists_yet">आपने अभी तक कोई सूची नहीं बनाई है।</string>
-    <string name="list_empty">यह सूची खाली है।</string>
-    <string name="delete_list_confirmation">इस सूची को हटाएं?</string>
     <string name="tv_label_trending">ट्रेंडिंग</string>
     <string name="tv_label_popular">लोकप्रिय</string>
     <string name="tv_label_arriving_today">आज प्रसारित हो रहा है</string>
@@ -108,7 +104,6 @@
     <string name="login_required_add_to_list_message">इसे किसी सूची में जोड़ने के लिए अपने TMDB खाते में लॉग इन करें।</string>
     <string name="photos">फ़ोटो</string>
     <string name="close">बंद करें</string>
-    <string name="lists_login_required_message">अपनी सूचियाँ देखने\n और प्रबंधित करने के लिए अपने TMDB खाते में लॉग इन करें</string>
     <plurals name="list_item_count">
         <item quantity="one">%1$d आइटम</item>
         <item quantity="other">%1$d आइटम</item>
@@ -146,8 +141,6 @@
     <string name="remove">हटाएं</string>
     <string name="collection_short_label">संग्रह</string>
     <string name="collection_long_label">अपना संग्रह खोलें।</string>
-    <string name="list_more_items">+%1$d और</string>
-    <string name="create">बनाएं</string>
     <string name="loading_lists">आपकी सूचियाँ लोड हो रही हैं</string>
     <string name="in_list">सूची में</string>
 </resources>

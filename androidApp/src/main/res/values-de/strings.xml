@@ -52,12 +52,8 @@
     <string name="rate">Bewerten</string>
     <string name="remove_rating">Bewertung entfernen</string>
     <string name="your_rating">Ihre Bewertung</string>
-    <string name="my_lists">Meine Listen</string>
     <string name="create_new_list">Neue Liste erstellen</string>
-    <string name="list_name_hint">Listenname</string>
     <string name="no_lists_yet">Sie haben noch keine Listen erstellt.</string>
-    <string name="list_empty">Diese Liste ist leer.</string>
-    <string name="delete_list_confirmation">Diese Liste löschen?</string>
     <string name="tv_label_trending">Im Trend</string>
     <string name="tv_label_popular">Beliebt</string>
     <string name="tv_label_arriving_today">Läuft heute</string>
@@ -108,7 +104,6 @@
     <string name="login_required_add_to_list_message">Melden Sie sich bei Ihrem TMDB-Konto an, um dies zu einer Liste hinzuzufügen.</string>
     <string name="photos">Fotos</string>
     <string name="close">Schließen</string>
-    <string name="lists_login_required_message">Melden Sie sich bei Ihrem TMDB-Konto an, um Ihre Listen anzuzeigen\n und zu verwalten</string>
     <plurals name="list_item_count">
         <item quantity="one">%1$d Eintrag</item>
         <item quantity="other">%1$d Einträge</item>
@@ -146,8 +141,6 @@
     <string name="remove">Entfernen</string>
     <string name="collection_short_label">Sammlung</string>
     <string name="collection_long_label">Ihre Sammlung öffnen.</string>
-    <string name="list_more_items">+%1$d weitere</string>
-    <string name="create">Erstellen</string>
     <string name="loading_lists">Ihre Listen werden geladen</string>
     <string name="in_list">In Liste</string>
 </resources>

@@ -1,6 +1,5 @@
-package tech.salroid.filmy.ui.lists
+package com.webianks.filmy.feature.account.presentation.lists
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -17,8 +16,6 @@ import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -41,9 +38,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.pluralStringResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -51,34 +45,55 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import tech.salroid.filmy.R
-import tech.salroid.filmy.data.local.model.account.TmdbList
-import tech.salroid.filmy.ui.common.components.LoadingWidget
-import tech.salroid.filmy.ui.home.LoginViewModel
-import tech.salroid.filmy.ui.home.rememberLoginLauncher
-import tech.salroid.filmy.ui.theme.AppTheme
+import com.webianks.filmy.core.designsystem.component.LoadingWidget
+import com.webianks.filmy.core.designsystem.icon.Add
+import com.webianks.filmy.core.designsystem.icon.ArrowBack
+import com.webianks.filmy.core.designsystem.icon.FilmyIcons
+import com.webianks.filmy.core.designsystem.resources.back
+import com.webianks.filmy.core.designsystem.resources.list_empty
+import com.webianks.filmy.core.designsystem.theme.FilmyTheme
+import com.webianks.filmy.core.model.UserList
+import com.webianks.filmy.core.ui.component.CreateListDialog
+import com.webianks.filmy.feature.account.presentation.LoginViewModel
+import com.webianks.filmy.feature.account.presentation.MyListsViewModel
+import com.webianks.filmy.feature.account.presentation.resources.Res
+import com.webianks.filmy.feature.account.presentation.resources.cancel
+import com.webianks.filmy.feature.account.presentation.resources.cd_open_details
+import com.webianks.filmy.feature.account.presentation.resources.create_new_list
+import com.webianks.filmy.feature.account.presentation.resources.delete_list_confirmation
+import com.webianks.filmy.feature.account.presentation.resources.list_item_count
+import com.webianks.filmy.feature.account.presentation.resources.list_more_items
+import com.webianks.filmy.feature.account.presentation.resources.lists_login_required_message
+import com.webianks.filmy.feature.account.presentation.resources.lists_relogin_required_message
+import com.webianks.filmy.feature.account.presentation.resources.login_now
+import com.webianks.filmy.feature.account.presentation.resources.my_lists
+import com.webianks.filmy.feature.account.presentation.resources.no_lists_yet
+import com.webianks.filmy.feature.account.presentation.resources.remove
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.viewmodel.koinViewModel
+import com.webianks.filmy.core.designsystem.resources.Res as DesignRes
 
+// Signing in stays with the platform for now, through onLoginClick.
 @Composable
 fun MyListsScreen(
-    viewModel: MyListsViewModel = hiltViewModel(),
-    loginViewModel: LoginViewModel = hiltViewModel(),
-    onListClick: (Int, String) -> Unit,
-    onBackClick: () -> Unit
+    onListClick: (id: Int, name: String) -> Unit,
+    onLoginClick: () -> Unit,
+    onBackClick: () -> Unit,
+    viewModel: MyListsViewModel = koinViewModel(),
+    loginViewModel: LoginViewModel = koinViewModel(),
 ) {
-    val lists by viewModel.lists.collectAsStateWithLifecycle()
+    val lists by viewModel.userLists.collectAsStateWithLifecycle()
     val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()
     val itemPreviews by viewModel.itemPreviews.collectAsStateWithLifecycle()
-    val profile by loginViewModel.uiStateProfile.collectAsStateWithLifecycle()
+    val profile by loginViewModel.profile.collectAsStateWithLifecycle()
     val canManageLists by loginViewModel.canManageLists.collectAsStateWithLifecycle()
-    val startLogin = rememberLoginLauncher(loginViewModel)
 
     var showCreateDialog by remember { mutableStateOf(false) }
-    var listToDelete by remember { mutableStateOf<TmdbList?>(null) }
+    var listToDelete by remember { mutableStateOf<UserList?>(null) }
 
-    // Logging in here refreshes this same screen's lists immediately -
-    // no need to leave and come back.
+    // Signing in from here shows the lists without leaving the screen.
     LaunchedEffect(profile, canManageLists) {
         if (profile != null && canManageLists == true) {
             viewModel.loadLists()
@@ -87,14 +102,11 @@ fun MyListsScreen(
 
     if (profile == null || canManageLists == false) {
         LoggedOutContent(
-            // Logged in, but from before lists could hold shows: one more
-            // login grants the access they need.
-            message = if (profile != null) {
-                stringResource(R.string.lists_relogin_required_message)
-            } else {
-                stringResource(R.string.lists_login_required_message)
-            },
-            onLoginClick = startLogin,
+            message = stringResource(
+                if (profile != null) Res.string.lists_relogin_required_message
+                else Res.string.lists_login_required_message
+            ),
+            onLoginClick = onLoginClick,
             onBackClick = onBackClick
         )
     } else {
@@ -124,22 +136,22 @@ fun MyListsScreen(
             onDismissRequest = { listToDelete = null },
             title = {
                 Text(
-                    stringResource(R.string.delete_list_confirmation),
+                    stringResource(Res.string.delete_list_confirmation),
                     style = MaterialTheme.typography.titleLarge
                 )
             },
-            text = { Text(list.name ?: "") },
+            text = { Text(list.name) },
             confirmButton = {
                 TextButton(onClick = {
                     viewModel.deleteList(list.id)
                     listToDelete = null
                 }) {
-                    Text(stringResource(R.string.remove))
+                    Text(stringResource(Res.string.remove))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { listToDelete = null }) {
-                    Text(stringResource(android.R.string.cancel))
+                    Text(stringResource(Res.string.cancel))
                 }
             }
         )
@@ -149,41 +161,30 @@ fun MyListsScreen(
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun MyListsContent(
-    lists: List<TmdbList>,
+    lists: List<UserList>,
     itemPreviews: Map<Int, List<String>>,
     isLoading: Boolean,
-    onListClick: (Int, String) -> Unit,
+    onListClick: (id: Int, name: String) -> Unit,
     onCreateClick: () -> Unit,
-    onListLongClick: (TmdbList) -> Unit,
-    onBackClick: () -> Unit
+    onListLongClick: (UserList) -> Unit,
+    onBackClick: () -> Unit,
 ) {
     val gridState = rememberLazyStaggeredGridState()
-    // The button shows its label at rest and shrinks to just the icon once
-    // the cards are scrolled, so it stays out of their way.
+    // The button shrinks to its icon once the cards scroll, to stay out of their way.
     val isAtTop by remember {
         derivedStateOf { gridState.firstVisibleItemIndex == 0 && gridState.firstVisibleItemScrollOffset == 0 }
     }
 
     Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.my_lists)) },
-                navigationIcon = {
-                    IconButton(onClick = onBackClick) {
-                        Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = stringResource(R.string.back))
-                    }
-                }
-            )
-        },
+        topBar = { ListsTopBar(onBackClick) },
         floatingActionButton = {
             if (!isLoading) {
                 SmallExtendedFloatingActionButton(
-                    text = { Text(stringResource(R.string.create_new_list)) },
-                    // Once collapsed the label is gone, so the icon has to carry it.
+                    text = { Text(stringResource(Res.string.create_new_list)) },
                     icon = {
                         Icon(
-                            Icons.Default.Add,
-                            contentDescription = if (isAtTop) null else stringResource(R.string.create_new_list)
+                            FilmyIcons.Add,
+                            contentDescription = if (isAtTop) null else stringResource(Res.string.create_new_list)
                         )
                     },
                     onClick = onCreateClick,
@@ -210,7 +211,7 @@ fun MyListsContent(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = stringResource(R.string.no_lists_yet),
+                        text = stringResource(Res.string.no_lists_yet),
                         style = MaterialTheme.typography.bodyLarge,
                         textAlign = TextAlign.Center,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -234,7 +235,7 @@ fun MyListsContent(
                         ListCard(
                             list = list,
                             previewTitles = itemPreviews[list.id],
-                            onClick = { onListClick(list.id, list.name ?: "") },
+                            onClick = { onListClick(list.id, list.name) },
                             onLongClick = { onListLongClick(list) }
                         )
                     }
@@ -246,23 +247,24 @@ fun MyListsContent(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
+private fun ListsTopBar(onBackClick: () -> Unit) {
+    TopAppBar(
+        title = { Text(stringResource(Res.string.my_lists)) },
+        navigationIcon = {
+            IconButton(onClick = onBackClick) {
+                Icon(FilmyIcons.ArrowBack, contentDescription = stringResource(DesignRes.string.back))
+            }
+        }
+    )
+}
+
+@Composable
 private fun LoggedOutContent(
     message: String,
     onLoginClick: () -> Unit,
-    onBackClick: () -> Unit
+    onBackClick: () -> Unit,
 ) {
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.my_lists)) },
-                navigationIcon = {
-                    IconButton(onClick = onBackClick) {
-                        Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = stringResource(R.string.back))
-                    }
-                }
-            )
-        }
-    ) { paddingValues ->
+    Scaffold(topBar = { ListsTopBar(onBackClick) }) { paddingValues ->
         Column(
             modifier = Modifier
                 .padding(paddingValues)
@@ -279,28 +281,21 @@ private fun LoggedOutContent(
             )
             Spacer(modifier = Modifier.height(16.dp))
             Button(onClick = onLoginClick) {
-                Text(stringResource(R.string.login_now))
+                Text(stringResource(Res.string.login_now))
             }
         }
     }
 }
 
-/**
- * One list as a card: its name, the first few titles in it and how many it
- * holds in total. Cards differ in height with how much they have to show,
- * which is what the staggered grid is for.
- *
- * [previewTitles] is null while that list's titles are still loading.
- */
-@OptIn(ExperimentalFoundationApi::class)
+// A list's name, its first few titles and how many it holds; previewTitles is null while loading.
 @Composable
 private fun ListCard(
-    list: TmdbList,
+    list: UserList,
     previewTitles: List<String>?,
     onClick: () -> Unit,
-    onLongClick: () -> Unit
+    onLongClick: () -> Unit,
 ) {
-    val itemCount = list.itemCount ?: 0
+    val itemCount = list.itemCount
     val shape = RoundedCornerShape(20.dp)
 
     Column(
@@ -310,16 +305,16 @@ private fun ListCard(
             .background(MaterialTheme.colorScheme.surfaceContainerHigh)
             .combinedClickable(
                 onClick = onClick,
-                onClickLabel = stringResource(R.string.cd_open_details),
+                onClickLabel = stringResource(Res.string.cd_open_details),
                 onLongClick = onLongClick,
-                onLongClickLabel = stringResource(R.string.remove),
+                onLongClickLabel = stringResource(Res.string.remove),
                 role = Role.Button
             )
             .semantics(mergeDescendants = true) {}
             .padding(16.dp)
     ) {
         Text(
-            text = list.name ?: "",
+            text = list.name,
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
             maxLines = 2,
@@ -328,7 +323,7 @@ private fun ListCard(
 
         if (itemCount == 0) {
             Text(
-                text = stringResource(R.string.list_empty),
+                text = stringResource(DesignRes.string.list_empty),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 8.dp)
@@ -351,7 +346,7 @@ private fun ListCard(
             val remaining = itemCount - previewTitles.size
             if (remaining > 0) {
                 Text(
-                    text = stringResource(R.string.list_more_items, remaining),
+                    text = stringResource(Res.string.list_more_items, remaining),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.padding(top = 2.dp)
@@ -360,7 +355,7 @@ private fun ListCard(
         }
 
         Text(
-            text = pluralStringResource(R.plurals.list_item_count, itemCount, itemCount),
+            text = pluralStringResource(Res.plurals.list_item_count, itemCount, itemCount),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 12.dp)
@@ -368,18 +363,21 @@ private fun ListCard(
     }
 }
 
+private fun previewList(id: Int, name: String, itemCount: Int) =
+    UserList(id = id, name = name, description = null, itemCount = itemCount, posterPath = null)
+
 @Preview(showBackground = true)
 @Composable
-internal fun MyListsContentPreview() {
-    AppTheme {
+fun MyListsContentPreview() {
+    FilmyTheme {
         MyListsContent(
             lists = listOf(
-                TmdbList(id = 1, name = "Weekend watch", itemCount = 12),
-                TmdbList(id = 2, name = "Shows to finish", itemCount = 3),
-                TmdbList(id = 3, name = "Rewatch someday", itemCount = 0),
-                TmdbList(id = 4, name = "Christopher Nolan, ranked", itemCount = 2),
-                TmdbList(id = 5, name = "Still loading", itemCount = 7),
-                TmdbList(id = 6, name = "Just the one", itemCount = 1)
+                previewList(1, "Weekend watch", 12),
+                previewList(2, "Shows to finish", 3),
+                previewList(3, "Rewatch someday", 0),
+                previewList(4, "Christopher Nolan, ranked", 2),
+                previewList(5, "Still loading", 7),
+                previewList(6, "Just the one", 1),
             ),
             itemPreviews = mapOf(
                 1 to listOf("Fight Club", "Inception", "Breaking Bad", "The Grand Budapest Hotel"),
@@ -398,10 +396,10 @@ internal fun MyListsContentPreview() {
 
 @Preview(showBackground = true)
 @Composable
-internal fun MyListsReloginPreview() {
-    AppTheme {
+fun MyListsReloginPreview() {
+    FilmyTheme {
         LoggedOutContent(
-            message = stringResource(R.string.lists_relogin_required_message),
+            message = stringResource(Res.string.lists_relogin_required_message),
             onLoginClick = {},
             onBackClick = {}
         )

@@ -24,8 +24,9 @@ class LoginViewModel(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     // False while signed in means the sign-in predates lists, and signing in again fixes it.
-    val canManageLists: StateFlow<Boolean> = session.canManageLists
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+    // Null until read, so a signed-in user isn't asked to sign in again meanwhile.
+    val canManageLists: StateFlow<Boolean?> = session.canManageLists
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     // True from starting a sign-in until it succeeds or fails, closing TMDB's page included.
     private val _isAuthenticating = MutableStateFlow(false)

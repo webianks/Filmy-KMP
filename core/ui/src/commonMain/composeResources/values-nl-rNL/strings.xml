@@ -14,4 +14,7 @@
     <string name="region">Regio</string>
     <string name="search_country">Land zoeken</string>
     <string name="cancel">Annuleren</string>
+    <string name="create_new_list">Nieuwe lijst maken</string>
+    <string name="list_name_hint">Lijstnaam</string>
+    <string name="create">Aanmaken</string>
 </resources>

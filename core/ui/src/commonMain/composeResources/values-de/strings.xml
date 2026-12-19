@@ -14,4 +14,7 @@
     <string name="region">Region</string>
     <string name="search_country">Land suchen</string>
     <string name="cancel">Abbrechen</string>
+    <string name="create_new_list">Neue Liste erstellen</string>
+    <string name="list_name_hint">Listenname</string>
+    <string name="create">Erstellen</string>
 </resources>

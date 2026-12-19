@@ -12,4 +12,16 @@
     <string name="badge_show">SERIE</string>
     <string name="cancel">Annuleren</string>
     <string name="cd_open_details">Details openen</string>
+    <string name="my_lists">Mijn lijsten</string>
+    <string name="create_new_list">Nieuwe lijst maken</string>
+    <string name="no_lists_yet">Je hebt nog geen lijsten gemaakt.</string>
+    <string name="lists_login_required_message">Log in bij je TMDB-account om je lijsten te bekijken\n en te beheren</string>
+    <string name="lists_relogin_required_message">Lijsten kunnen nu naast films ook series bevatten. Log nog één keer in bij TMDB om je lijsten te blijven gebruiken.</string>
+    <string name="login_now">Inloggen</string>
+    <string name="delete_list_confirmation">Deze lijst verwijderen?</string>
+    <string name="list_more_items">+%1$d meer</string>
+    <plurals name="list_item_count">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
 </resources>

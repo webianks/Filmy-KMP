@@ -12,4 +12,16 @@
     <string name="badge_show">SERIE</string>
     <string name="cancel">Cancelar</string>
     <string name="cd_open_details">Abrir detalles</string>
+    <string name="my_lists">Mis listas</string>
+    <string name="create_new_list">Crear nueva lista</string>
+    <string name="no_lists_yet">Todavía no has creado ninguna lista.</string>
+    <string name="lists_login_required_message">Inicia sesión en tu cuenta de TMDB para ver\n y gestionar tus listas</string>
+    <string name="lists_relogin_required_message">Las listas ahora pueden incluir series además de películas. Inicia sesión en TMDB una vez más para seguir usando tus listas.</string>
+    <string name="login_now">Iniciar sesión</string>
+    <string name="delete_list_confirmation">¿Eliminar esta lista?</string>
+    <string name="list_more_items">+%1$d más</string>
+    <plurals name="list_item_count">
+        <item quantity="one">%1$d elemento</item>
+        <item quantity="other">%1$d elementos</item>
+    </plurals>
 </resources>

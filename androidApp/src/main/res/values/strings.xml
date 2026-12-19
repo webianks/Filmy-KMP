@@ -77,12 +77,8 @@
     <string name="rate">Rate</string>
     <string name="remove_rating">Remove Rating</string>
     <string name="your_rating">Your Rating</string>
-    <string name="my_lists">My Lists</string>
     <string name="create_new_list">Create new list</string>
-    <string name="list_name_hint">List name</string>
     <string name="no_lists_yet">You haven\'t created any lists yet.</string>
-    <string name="list_empty">This list is empty.</string>
-    <string name="delete_list_confirmation">Delete this list?</string>
 
     <string name="tv_label_trending">Trending</string>
     <string name="tv_label_popular">Popular</string>
@@ -137,7 +133,6 @@
     <string name="login_required_add_to_list_message">Log in to your TMDB account to add this to a list.</string>
     <string name="photos">Photos</string>
     <string name="close">Close</string>
-    <string name="lists_login_required_message">Log in to your TMDB account to view\n and manage your lists</string>
     <string name="lists_relogin_required_message">Lists can now hold shows as well as movies. Log in to TMDB once more to keep using your lists.</string>
     <plurals name="list_item_count">
         <item quantity="one">%1$d item</item>
@@ -171,8 +166,6 @@
     <string name="error_no_internet">No internet connection. Check your network and try again.</string>
     <string name="error_server">Something went wrong on our end. Please try again later.</string>
     <string name="error_generic">Something went wrong. Please try again.</string>
-    <string name="list_more_items">+%1$d more</string>
-    <string name="create">Create</string>
     <string name="loading_lists">Loading your lists</string>
     <string name="in_list">In List</string>
 </resources>

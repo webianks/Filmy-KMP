@@ -12,4 +12,16 @@
     <string name="badge_show">शो</string>
     <string name="cancel">रद्द करें</string>
     <string name="cd_open_details">विवरण खोलें</string>
+    <string name="my_lists">मेरी सूचियाँ</string>
+    <string name="create_new_list">नई सूची बनाएं</string>
+    <string name="no_lists_yet">आपने अभी तक कोई सूची नहीं बनाई है।</string>
+    <string name="lists_login_required_message">अपनी सूचियाँ देखने\n और प्रबंधित करने के लिए अपने TMDB खाते में लॉग इन करें</string>
+    <string name="lists_relogin_required_message">सूचियों में अब फ़िल्मों के साथ शो भी जोड़े जा सकते हैं। अपनी सूचियों का उपयोग जारी रखने के लिए TMDB में एक बार फिर लॉग इन करें।</string>
+    <string name="login_now">लॉग इन करें</string>
+    <string name="delete_list_confirmation">इस सूची को हटाएं?</string>
+    <string name="list_more_items">+%1$d और</string>
+    <plurals name="list_item_count">
+        <item quantity="one">%1$d आइटम</item>
+        <item quantity="other">%1$d आइटम</item>
+    </plurals>
 </resources>

@@ -1,4 +1,4 @@
-package tech.salroid.filmy.ui.search.component
+package com.webianks.filmy.feature.search.presentation.component
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -23,8 +23,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Color.Companion.Transparent
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -32,21 +30,28 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
-import tech.salroid.filmy.R
-import tech.salroid.filmy.data.model.SearchPreview
-import tech.salroid.filmy.ui.theme.AppTheme
+import com.webianks.filmy.core.designsystem.resources.default_avatar
+import com.webianks.filmy.core.designsystem.resources.poster_error_placeholder
+import com.webianks.filmy.core.designsystem.theme.FilmyTheme
+import com.webianks.filmy.core.ui.model.SearchPreview
+import com.webianks.filmy.feature.search.presentation.resources.Res
+import com.webianks.filmy.feature.search.presentation.resources.badge_person
+import com.webianks.filmy.feature.search.presentation.resources.badge_show
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import com.webianks.filmy.core.designsystem.resources.Res as DesignRes
 
 @Composable
 fun SearchItem(
-    modifier: Modifier = Modifier,
     searchPreview: SearchPreview,
-    onItemClick: () -> Unit
+    onItemClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     Card(
         modifier = modifier.semantics(mergeDescendants = true) {},
         shape = RoundedCornerShape(corner = CornerSize(4.dp)),
         colors = CardDefaults.cardColors(containerColor = Transparent),
-        onClick = { onItemClick() }
+        onClick = onItemClick,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             val isPerson = searchPreview.mediaType == "person"
@@ -65,8 +70,8 @@ fun SearchItem(
                 model = searchPreview.posterUrl,
                 contentDescription = null,
                 error = painterResource(
-                    if (isPerson) R.drawable.default_avatar else R.drawable.poster_error_placeholder
-                )
+                    if (isPerson) DesignRes.drawable.default_avatar else DesignRes.drawable.poster_error_placeholder,
+                ),
             )
 
             Spacer(modifier = Modifier.padding(start = 16.dp))
@@ -79,14 +84,14 @@ fun SearchItem(
                         style = MaterialTheme.typography.bodyLarge.copy(
                             letterSpacing = 0.0.sp,
                             fontWeight = FontWeight.Medium,
-                            lineHeight = 18.sp
+                            lineHeight = 18.sp,
                         ),
-                        text = searchPreview.title
+                        text = searchPreview.title,
                     )
 
                     val badgeText = when (searchPreview.mediaType) {
-                        "tv" -> stringResource(R.string.badge_show)
-                        "person" -> stringResource(R.string.badge_person)
+                        "tv" -> stringResource(Res.string.badge_show)
+                        "person" -> stringResource(Res.string.badge_person)
                         else -> null
                     }
                     if (badgeText != null) {
@@ -94,13 +99,13 @@ fun SearchItem(
                         Surface(
                             color = MaterialTheme.colorScheme.secondaryContainer,
                             shape = RoundedCornerShape(4.dp),
-                            modifier = Modifier.padding(top = 8.dp)
+                            modifier = Modifier.padding(top = 8.dp),
                         ) {
                             Text(
                                 text = badgeText,
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                 color = MaterialTheme.colorScheme.onSecondaryContainer,
-                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
                             )
                         }
                     }
@@ -110,46 +115,41 @@ fun SearchItem(
                     modifier = Modifier.padding(top = 4.dp),
                     textAlign = TextAlign.Start,
                     style = MaterialTheme.typography.bodyMedium,
-                    text = searchPreview.readableReleaseDate
+                    text = searchPreview.readableReleaseDate,
                 )
             }
         }
         HorizontalDivider(
             modifier = Modifier.padding(top = 16.dp),
-            color = Color.LightGray
+            color = Color.LightGray,
         )
     }
 }
 
 @Preview(showBackground = true)
 @Composable
-internal fun SearchItemPreview() {
-    AppTheme {
+fun SearchItemPreview() {
+    FilmyTheme {
         SearchItem(
-            searchPreview = SearchPreview(
-                id = 1,
-                title = "Inception",
-                posterUrl = "",
-                readableReleaseDate = "2010"
-            ),
-            onItemClick = {}
+            searchPreview = SearchPreview(id = 1, title = "Inception", posterUrl = "", readableReleaseDate = "2010"),
+            onItemClick = {},
         )
     }
 }
 
 @Preview(showBackground = true)
 @Composable
-internal fun SearchItemTvPreview() {
-    AppTheme {
+fun SearchItemTvPreview() {
+    FilmyTheme {
         SearchItem(
             searchPreview = SearchPreview(
                 id = 1,
                 title = "Breaking Bad",
                 posterUrl = "",
                 readableReleaseDate = "2008",
-                mediaType = "tv"
+                mediaType = "tv",
             ),
-            onItemClick = {}
+            onItemClick = {},
         )
     }
 }

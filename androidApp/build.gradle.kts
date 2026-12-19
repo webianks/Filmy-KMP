@@ -109,6 +109,7 @@ dependencies {
     implementation(project(":feature:browse:presentation"))
     implementation(project(":feature:details:presentation"))
     implementation(project(":feature:people:presentation"))
+    implementation(project(":feature:search:presentation"))
     implementation(project(":feature:settings:presentation"))
     // androidContext() for initKoin's config.
     implementation(libs.koin.android)

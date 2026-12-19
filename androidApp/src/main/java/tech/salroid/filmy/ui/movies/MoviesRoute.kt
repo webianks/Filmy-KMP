@@ -7,8 +7,8 @@ import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.paging.compose.collectAsLazyPagingItems
-import tech.salroid.filmy.data.model.SearchPreview
-import tech.salroid.filmy.ui.search.SearchScreenState
+import com.webianks.filmy.core.ui.model.SearchPreview
+import com.webianks.filmy.feature.search.presentation.SearchScreenState
 
 @Composable
 fun MoviesRoute(

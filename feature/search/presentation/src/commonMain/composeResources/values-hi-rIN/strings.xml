@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_bar_hint">फ़िल्में, शो या लोग खोजें</string>
+    <string name="clear_search">खोज साफ़ करें</string>
+    <string name="no_results_for_query">"%1$s" के लिए कोई परिणाम नहीं</string>
+    <string name="search_prefix">खोजें </string>
+    <string name="movies">फ़िल्में</string>
+    <string name="tv_shows">शो</string>
+    <string name="people">लोग</string>
+    <string name="recent_searches">हाल की खोजें</string>
+    <string name="clear_all">सभी साफ़ करें</string>
+    <string name="remove">हटाएं</string>
+    <string name="badge_show">शो</string>
+    <string name="badge_person">व्यक्ति</string>
+</resources>

@@ -3,7 +3,6 @@
 
 
     <string name="app_name">फिल्मी</string>
-    <string name="movies">फ़िल्में</string>
     <string name="cast">कलाकार</string>
 
 
@@ -29,7 +28,6 @@
     <string name="login_now">लॉग इन करें</string>
     <string name="logout_confirmation">क्या आप वाकई लॉग आउट करना चाहते हैं?</string>
     <string name="yes">हाँ</string>
-    <string name="tv_shows">शो</string>
     <string name="add">जोड़ें</string>
     <string name="watched">देखा गया</string>
     <string name="watched_question">देखा गया?</string>
@@ -49,15 +47,6 @@
     <string name="label_top_rated">शीर्ष रेटेड</string>
     <string name="cancel">रद्द करें</string>
     <string name="where_to_watch">कहाँ देखें</string>
-    <string name="people">लोग</string>
-    <string name="search_bar_hint">फ़िल्में, शो या लोग खोजें</string>
-    <string name="clear_search">खोज साफ़ करें</string>
-    <string name="no_results_for_query">\"%1$s\" के लिए कोई परिणाम नहीं</string>
-    <string name="search_prefix">"खोजें "</string>
-    <string name="recent_searches">हाल की खोजें</string>
-    <string name="clear_all">सभी साफ़ करें</string>
-    <string name="badge_show">शो</string>
-    <string name="badge_person">व्यक्ति</string>
     <string name="widget_watchlist_title">वॉचलिस्ट</string>
     <string name="widget_watchlist_empty">वॉचलिस्ट में कोई आइटम नहीं</string>
     <string name="unknown_title">अज्ञात</string>
@@ -125,7 +114,6 @@
     <string name="error_no_internet">इंटरनेट कनेक्शन नहीं है। अपना नेटवर्क जांचें और फिर से कोशिश करें।</string>
     <string name="error_server">हमारी ओर से कुछ गड़बड़ी हुई। कृपया बाद में फिर से कोशिश करें।</string>
     <string name="error_generic">कुछ गड़बड़ी हुई। कृपया फिर से कोशिश करें।</string>
-    <string name="remove">हटाएं</string>
     <string name="collection_short_label">संग्रह</string>
     <string name="collection_long_label">अपना संग्रह खोलें।</string>
     <string name="loading_lists">आपकी सूचियाँ लोड हो रही हैं</string>

@@ -32,17 +32,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.window.core.layout.WindowSizeClass
 import kotlinx.coroutines.flow.distinctUntilChanged
+import org.koin.compose.viewmodel.koinViewModel
 import tech.salroid.filmy.core.navigation.AppNavHost
 import tech.salroid.filmy.core.navigation.AppNavigationBar
 import tech.salroid.filmy.core.navigation.AppRoute
 import tech.salroid.filmy.core.navigation.TopLevelDestinations
-import tech.salroid.filmy.ui.search.SearchViewModel
+import com.webianks.filmy.feature.search.presentation.SearchViewModel
 
 @Composable
 fun FilmyApp(
@@ -50,7 +50,7 @@ fun FilmyApp(
         supportLargeAndXLargeWidth = true
     ).windowSizeClass,
     showOnboarding: Boolean,
-    searchViewModel: SearchViewModel = viewModel(),
+    searchViewModel: SearchViewModel = koinViewModel(),
     throughShortcut: Boolean = false
 ) {
     val navController = rememberNavController()

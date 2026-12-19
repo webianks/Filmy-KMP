@@ -17,14 +17,14 @@ import androidx.paging.compose.LazyPagingItems
 import tech.salroid.filmy.R
 import tech.salroid.filmy.data.local.model.TvShow
 import tech.salroid.filmy.data.model.TvShowPreview
-import tech.salroid.filmy.data.model.SearchPreview
+import com.webianks.filmy.core.ui.model.SearchPreview
 import tech.salroid.filmy.ui.common.components.CategorySelector
 import tech.salroid.filmy.ui.common.components.ErrorWidget
 import tech.salroid.filmy.ui.common.components.HomeTopBar
 import tech.salroid.filmy.ui.common.components.LoadingWidget
 import tech.salroid.filmy.ui.common.components.QuickActionState
 import tech.salroid.filmy.ui.shows.components.ShowsList
-import tech.salroid.filmy.ui.search.SearchScreenState
+import com.webianks.filmy.feature.search.presentation.SearchScreenState
 import tech.salroid.filmy.utility.toUserMessageRes
 
 private fun labelFor(category: TvShow.ShowType): Int = when (category) {

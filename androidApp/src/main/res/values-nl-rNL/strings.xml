@@ -2,7 +2,6 @@
 <resources>
 
     <string name="app_name">Filmy</string>
-    <string name="movies">Films</string>
     <string name="cast">Cast</string>
 
 
@@ -28,7 +27,6 @@
     <string name="login_now">Inloggen</string>
     <string name="logout_confirmation">Weet je zeker dat je wilt uitloggen?</string>
     <string name="yes">Ja</string>
-    <string name="tv_shows">Series</string>
     <string name="add">Toevoegen</string>
     <string name="watched">Bekeken</string>
     <string name="watched_question">Bekeken?</string>
@@ -48,15 +46,6 @@
     <string name="label_top_rated">Best beoordeeld</string>
     <string name="cancel">Annuleren</string>
     <string name="where_to_watch">Waar te kijken</string>
-    <string name="people">Personen</string>
-    <string name="search_bar_hint">Zoek films, series of personen</string>
-    <string name="clear_search">Zoekopdracht wissen</string>
-    <string name="no_results_for_query">Geen resultaten voor \"%1$s\"</string>
-    <string name="search_prefix">"Zoeken "</string>
-    <string name="recent_searches">Recente zoekopdrachten</string>
-    <string name="clear_all">Alles wissen</string>
-    <string name="badge_show">SERIE</string>
-    <string name="badge_person">PERSOON</string>
     <string name="widget_watchlist_title">Kijklijst</string>
     <string name="widget_watchlist_empty">Geen items op de kijklijst</string>
     <string name="unknown_title">Onbekend</string>
@@ -124,7 +113,6 @@
     <string name="error_no_internet">Geen internetverbinding. Controleer je netwerk en probeer het opnieuw.</string>
     <string name="error_server">Er ging iets mis aan onze kant. Probeer het later opnieuw.</string>
     <string name="error_generic">Er ging iets mis. Probeer het opnieuw.</string>
-    <string name="remove">Verwijderen</string>
     <string name="collection_short_label">Collectie</string>
     <string name="collection_long_label">Open je collectie.</string>
     <string name="loading_lists">Je lijsten worden geladen</string>

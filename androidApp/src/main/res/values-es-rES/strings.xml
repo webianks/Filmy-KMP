@@ -3,7 +3,6 @@
 
     <string name="app_name">Filmy</string>
 
-    <string name="movies">Películas</string>
     <string name="cast">Reparto</string>
 
 
@@ -29,7 +28,6 @@
     <string name="login_now">Iniciar sesión</string>
     <string name="logout_confirmation">¿Seguro que quieres cerrar sesión?</string>
     <string name="yes">Sí</string>
-    <string name="tv_shows">Series</string>
     <string name="add">Añadir</string>
     <string name="watched">Vista</string>
     <string name="watched_question">¿Vista?</string>
@@ -49,15 +47,6 @@
     <string name="label_top_rated">Mejor valoradas</string>
     <string name="cancel">Cancelar</string>
     <string name="where_to_watch">Dónde ver</string>
-    <string name="people">Personas</string>
-    <string name="search_bar_hint">Buscar películas, series o personas</string>
-    <string name="clear_search">Borrar búsqueda</string>
-    <string name="no_results_for_query">Sin resultados para \"%1$s\"</string>
-    <string name="search_prefix">"Buscar "</string>
-    <string name="recent_searches">Búsquedas recientes</string>
-    <string name="clear_all">Borrar todo</string>
-    <string name="badge_show">SERIE</string>
-    <string name="badge_person">PERSONA</string>
     <string name="widget_watchlist_title">Lista de seguimiento</string>
     <string name="widget_watchlist_empty">No hay elementos en la lista de seguimiento</string>
     <string name="unknown_title">Desconocido</string>
@@ -125,7 +114,6 @@
     <string name="error_no_internet">Sin conexión a Internet. Comprueba tu red e inténtalo de nuevo.</string>
     <string name="error_server">Algo ha fallado por nuestra parte. Inténtalo de nuevo más tarde.</string>
     <string name="error_generic">Algo ha salido mal. Inténtalo de nuevo.</string>
-    <string name="remove">Quitar</string>
     <string name="collection_short_label">Colección</string>
     <string name="collection_long_label">Abre tu colección.</string>
     <string name="loading_lists">Cargando tus listas</string>

@@ -23,9 +23,9 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.unit.Constraints
 import kotlinx.coroutines.launch
-import tech.salroid.filmy.data.model.SearchPreview
-import tech.salroid.filmy.ui.search.SearchScreenState
-import tech.salroid.filmy.ui.search.component.AppSearchBar
+import com.webianks.filmy.core.ui.model.SearchPreview
+import com.webianks.filmy.feature.search.presentation.SearchScreenState
+import com.webianks.filmy.feature.search.presentation.component.AppSearchBar
 
 @Composable
 fun HomeTopBar(

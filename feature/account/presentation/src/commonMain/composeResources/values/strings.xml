@@ -14,7 +14,7 @@
     <string name="cd_open_details">Open details</string>
     <string name="my_lists">My Lists</string>
     <string name="create_new_list">Create new list</string>
-    <string name="no_lists_yet">You haven\'t created any lists yet.</string>
+    <string name="no_lists_yet">You haven't created any lists yet.</string>
     <string name="lists_login_required_message">Log in to your TMDB account to view\n and manage your lists</string>
     <string name="lists_relogin_required_message">Lists can now hold shows as well as movies. Log in to TMDB once more to keep using your lists.</string>
     <string name="login_now">Login</string>

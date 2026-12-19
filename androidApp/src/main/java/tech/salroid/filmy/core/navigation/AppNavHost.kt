@@ -33,8 +33,8 @@ import com.webianks.filmy.feature.people.presentation.person.PersonScreen
 import tech.salroid.filmy.ui.movies.MoviesRoute
 import tech.salroid.filmy.ui.movies.details.MovieDetailsScreen
 import tech.salroid.filmy.ui.onboarding.OnboardingScreen
-import tech.salroid.filmy.data.model.SearchPreview
-import tech.salroid.filmy.ui.search.SearchScreenState
+import com.webianks.filmy.core.ui.model.SearchPreview
+import com.webianks.filmy.feature.search.presentation.SearchScreenState
 import com.webianks.filmy.feature.settings.presentation.about.AboutScreen
 import com.webianks.filmy.feature.settings.presentation.licenses.LicensesScreen
 import tech.salroid.filmy.ui.shows.ShowsRoute

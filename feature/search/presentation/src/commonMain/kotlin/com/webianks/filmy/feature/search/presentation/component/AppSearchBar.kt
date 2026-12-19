@@ -1,4 +1,4 @@
-package tech.salroid.filmy.ui.search.component
+package com.webianks.filmy.feature.search.presentation.component
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -23,9 +23,6 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.History
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -45,7 +42,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
@@ -54,12 +50,26 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.webianks.filmy.core.designsystem.component.ErrorWidget
+import com.webianks.filmy.core.designsystem.icon.Close
+import com.webianks.filmy.core.designsystem.icon.FilmyIcons
+import com.webianks.filmy.core.designsystem.icon.History
+import com.webianks.filmy.core.designsystem.theme.FilmyTheme
+import com.webianks.filmy.core.ui.model.SearchPreview
+import com.webianks.filmy.feature.search.presentation.SearchScreenState
+import com.webianks.filmy.feature.search.presentation.resources.Res
+import com.webianks.filmy.feature.search.presentation.resources.clear_all
+import com.webianks.filmy.feature.search.presentation.resources.clear_search
+import com.webianks.filmy.feature.search.presentation.resources.movies
+import com.webianks.filmy.feature.search.presentation.resources.no_results_for_query
+import com.webianks.filmy.feature.search.presentation.resources.people
+import com.webianks.filmy.feature.search.presentation.resources.recent_searches
+import com.webianks.filmy.feature.search.presentation.resources.remove
+import com.webianks.filmy.feature.search.presentation.resources.search_bar_hint
+import com.webianks.filmy.feature.search.presentation.resources.search_prefix
+import com.webianks.filmy.feature.search.presentation.resources.tv_shows
 import kotlinx.coroutines.delay
-import tech.salroid.filmy.R
-import tech.salroid.filmy.data.model.SearchPreview
-import tech.salroid.filmy.ui.common.components.ErrorWidget
-import tech.salroid.filmy.ui.search.SearchScreenState
-import tech.salroid.filmy.ui.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -111,7 +121,7 @@ fun AppSearchBar(
                                 style = MaterialTheme.typography.bodyMedium.copy(
                                     fontWeight = FontWeight.Medium
                                 ),
-                                text = stringResource(R.string.search_bar_hint)
+                                text = stringResource(Res.string.search_bar_hint)
                             )
                         } else {
                             RotatingSearchPlaceholder(modifier = Modifier.padding(start = 16.dp))
@@ -121,8 +131,8 @@ fun AppSearchBar(
                         if (textFieldState.text.isNotEmpty()) {
                             IconButton(onClick = { textFieldState.clearText() }) {
                                 Icon(
-                                    imageVector = Icons.Default.Close,
-                                    contentDescription = stringResource(R.string.clear_search)
+                                    imageVector = FilmyIcons.Close,
+                                    contentDescription = stringResource(Res.string.clear_search)
                                 )
                             }
                         }
@@ -161,7 +171,7 @@ fun AppSearchBar(
                 searchUiState is SearchScreenState.Error -> {
                     ErrorWidget(
                         modifier = Modifier.fillMaxSize(),
-                        message = stringResource(searchUiState.errorMessageRes),
+                        message = stringResource(searchUiState.message),
                         onRetryClick = { onSearch(query) }
                     )
                 }
@@ -183,7 +193,7 @@ fun AppSearchBar(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(32.dp),
-                        text = stringResource(R.string.no_results_for_query, query),
+                        text = stringResource(Res.string.no_results_for_query, query),
                         textAlign = TextAlign.Center,
                         style = MaterialTheme.typography.bodyMedium
                     )
@@ -204,9 +214,9 @@ fun AppSearchBar(
 @Composable
 private fun RotatingSearchPlaceholder(modifier: Modifier = Modifier) {
     val searchPlaceholderSubjects = listOf(
-        stringResource(R.string.movies),
-        stringResource(R.string.tv_shows),
-        stringResource(R.string.people)
+        stringResource(Res.string.movies),
+        stringResource(Res.string.tv_shows),
+        stringResource(Res.string.people)
     )
     var index by remember { mutableIntStateOf(0) }
 
@@ -222,7 +232,7 @@ private fun RotatingSearchPlaceholder(modifier: Modifier = Modifier) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = stringResource(R.string.search_prefix),
+            text = stringResource(Res.string.search_prefix),
             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium)
         )
         AnimatedContent(
@@ -261,12 +271,12 @@ private fun RecentSearchesList(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = stringResource(R.string.recent_searches),
+                text = stringResource(Res.string.recent_searches),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             TextButton(onClick = onClearAllClick) {
-                Text(text = stringResource(R.string.clear_all), style = MaterialTheme.typography.labelMedium)
+                Text(text = stringResource(Res.string.clear_all), style = MaterialTheme.typography.labelMedium)
             }
         }
         LazyColumn {
@@ -285,7 +295,7 @@ private fun RecentSearchesList(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            imageVector = Icons.Default.History,
+                            imageVector = FilmyIcons.History,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.height(18.dp)
@@ -298,8 +308,8 @@ private fun RecentSearchesList(
                     }
                     IconButton(onClick = { onRemoveClick(recent) }) {
                         Icon(
-                            imageVector = Icons.Default.Close,
-                            contentDescription = stringResource(R.string.remove),
+                            imageVector = FilmyIcons.Close,
+                            contentDescription = stringResource(Res.string.remove),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.height(16.dp)
                         )
@@ -312,8 +322,8 @@ private fun RecentSearchesList(
 
 @Preview(showBackground = true)
 @Composable
-internal fun AppSearchBarPreview() {
-    AppTheme {
+fun AppSearchBarPreview() {
+    FilmyTheme {
         AppSearchBar(
             textFieldState = rememberTextFieldState(),
             onSearch = {},
@@ -327,8 +337,8 @@ internal fun AppSearchBarPreview() {
 
 @Preview(showBackground = true)
 @Composable
-internal fun AppSearchBarExpandedPreview() {
-    AppTheme {
+fun AppSearchBarExpandedPreview() {
+    FilmyTheme {
         AppSearchBar(
             textFieldState = rememberTextFieldState("Inception"),
             onSearch = {},

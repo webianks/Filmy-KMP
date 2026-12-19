@@ -10,7 +10,6 @@
 
     <string name="app_name">Filmy</string>
     <string name="back">Back</string>
-    <string name="movies">Movies</string>
     <string name="tab_movies">Movies</string>
     <string name="tab_shows">Shows</string>
     <string name="tab_collection">Collection</string>
@@ -32,7 +31,6 @@
     <!-- New: TODO Finalise position -->
     <string name="movie_poster_url" formatted="false" translatable="false">https://image.tmdb.org/t/p/w500%1$s</string>
     <string name="member_profile_url" formatted="false" translatable="false">https://image.tmdb.org/t/p/w500%1$s</string>
-    <string name="remove">Remove</string>
     <string name="plus_more">+ More</string>
     <string name="discover_movies_title">Discover Movies</string>
     <string name="discover_filters">Filters</string>
@@ -53,7 +51,6 @@
     <string name="login_now">Login</string>
     <string name="logout_confirmation">Are you sure you want to logout?</string>
     <string name="yes">Yes</string>
-    <string name="tv_shows">Shows</string>
     <string name="add">Add</string>
 
     <string name="watched">Watched</string>
@@ -78,15 +75,6 @@
 
     <string name="where_to_watch">Where to Watch</string>
 
-    <string name="people">People</string>
-    <string name="search_bar_hint">Search Movies, Shows or People</string>
-    <string name="clear_search">Clear search</string>
-    <string name="no_results_for_query">No results for \"%1$s\"</string>
-    <string name="search_prefix">"Search "</string>
-    <string name="recent_searches">Recent searches</string>
-    <string name="clear_all">Clear all</string>
-    <string name="badge_show">SHOW</string>
-    <string name="badge_person">PERSON</string>
     <string name="widget_watchlist_title">Watchlist</string>
     <string name="widget_watchlist_empty">No items in watchlist</string>
     <string name="unknown_title">Unknown</string>

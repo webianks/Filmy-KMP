@@ -3,7 +3,7 @@
     <string name="popular_people_title">Popular People</string>
     <string name="no_people_found">No people found</string>
     <string name="no_cast_or_crew_found">No cast or crew found.</string>
-    <string name="couldnt_load_person">Couldn\'t load this person. Check your connection.</string>
+    <string name="couldnt_load_person">Couldn't load this person. Check your connection.</string>
     <string name="cd_read_full_biography">Read full biography</string>
     <string name="details">Details</string>
     <string name="known_for">Known For</string>

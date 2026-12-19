@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="photos">Foto\'s</string>
+    <string name="photos">Foto's</string>
     <string name="backdrops">Achtergronden</string>
     <string name="posters">Posters</string>
     <string name="cd_gallery_backdrop">Achtergrondafbeelding %1$d</string>

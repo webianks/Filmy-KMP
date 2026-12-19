@@ -13,6 +13,15 @@ import com.webianks.filmy.feature.search.domain.RecentSearchesRepository
 import com.webianks.filmy.feature.search.domain.SearchRepository
 import com.webianks.filmy.feature.search.presentation.SearchViewModel
 import com.webianks.filmy.core.model.MediaType
+import com.webianks.filmy.feature.account.domain.AccountSettingsRepository
+import com.webianks.filmy.feature.account.domain.AuthRepository
+import com.webianks.filmy.feature.account.domain.OnboardingRepository
+import com.webianks.filmy.feature.account.presentation.CollectionsViewModel
+import com.webianks.filmy.feature.account.presentation.ListDetailsViewModel
+import com.webianks.filmy.feature.account.presentation.LoginViewModel
+import com.webianks.filmy.feature.account.presentation.MyListsViewModel
+import com.webianks.filmy.feature.account.presentation.OnboardingViewModel
+import com.webianks.filmy.feature.account.presentation.SettingsViewModel
 import com.webianks.filmy.feature.browse.domain.BrowseRepository
 import com.webianks.filmy.feature.browse.presentation.DiscoverViewModel
 import com.webianks.filmy.feature.browse.presentation.MoviesViewModel
@@ -58,6 +67,14 @@ fun assertCoreGraphResolves(platform: KoinAppDeclaration = {}) {
             get<MoviesViewModel>()
             get<ShowsViewModel>()
             get<DiscoverViewModel> { parametersOf(MediaType.TV, null, null) }
+            get<AuthRepository>()
+            get<AccountSettingsRepository>()
+            get<OnboardingRepository>()
+            get<LoginViewModel>()
+            get<SettingsViewModel>()
+            get<CollectionsViewModel>()
+            get<MyListsViewModel>()
+            get<ListDetailsViewModel> { parametersOf(1) }
         }
     } finally {
         app.close()

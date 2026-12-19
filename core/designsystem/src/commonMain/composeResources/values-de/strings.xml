@@ -2,4 +2,6 @@
 <resources>
     <string name="back">Zurück</string>
     <string name="retry">Erneut versuchen</string>
+    <string name="close">Schließen</string>
+    <string name="list_empty">Diese Liste ist leer.</string>
 </resources>

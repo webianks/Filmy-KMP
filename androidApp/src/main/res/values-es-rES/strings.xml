@@ -135,7 +135,6 @@
     <string name="welcome_to_filmy">Bienvenido a Filmy</string>
     <string name="onboarding_country_subtitle">Configura tu país para obtener proveedores de streaming, valoraciones y fechas de estreno precisos.</string>
     <string name="continue_label">Continuar</string>
-    <string name="no_reviews_found">No se encontraron reseñas.</string>
     <string name="popular_people_title">Personas populares</string>
     <string name="no_movies_found">No se encontraron películas</string>
     <string name="no_people_found">No se encontraron personas</string>
@@ -144,8 +143,6 @@
     <string name="couldnt_load_person">No se pudo cargar esta persona. Comprueba tu conexión.</string>
     <string name="login_required_add_to_list_message">Inicia sesión en tu cuenta de TMDB para añadir esto a una lista.</string>
     <string name="photos">Fotos</string>
-    <string name="backdrops">Fondos</string>
-    <string name="posters">Pósters</string>
     <string name="close">Cerrar</string>
     <string name="lists_login_required_message">Inicia sesión en tu cuenta de TMDB para ver\n y gestionar tus listas</string>
     <plurals name="list_item_count">
@@ -161,8 +158,6 @@
     <string name="cd_show_poster">Póster de la serie %1$s</string>
     <string name="cd_play_trailer">Reproducir tráiler</string>
     <string name="cd_read_full_overview">Leer sinopsis completa</string>
-    <string name="cd_gallery_backdrop">Imagen de fondo %1$d</string>
-    <string name="cd_gallery_poster">Imagen de póster %1$d</string>
     <string name="cd_read_full_biography">Leer biografía completa</string>
     <string name="watchlist">Lista de seguimiento</string>
     <string name="tab_movies">Películas</string>

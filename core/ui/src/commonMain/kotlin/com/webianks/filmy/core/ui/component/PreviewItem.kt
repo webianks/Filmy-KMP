@@ -52,13 +52,14 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.webianks.filmy.core.designsystem.icon.Close
 import com.webianks.filmy.core.designsystem.icon.FilmyIcons
+import com.webianks.filmy.core.designsystem.resources.close
+import com.webianks.filmy.core.designsystem.resources.Res as DesignRes
 import com.webianks.filmy.core.ui.resources.Res
 import com.webianks.filmy.core.ui.resources.cd_add_to_watchlist
 import com.webianks.filmy.core.ui.resources.cd_mark_unwatched
 import com.webianks.filmy.core.ui.resources.cd_mark_watched
 import com.webianks.filmy.core.ui.resources.cd_open_details
 import com.webianks.filmy.core.ui.resources.cd_remove_from_watchlist
-import com.webianks.filmy.core.ui.resources.close
 import com.webianks.filmy.core.ui.resources.ic_check
 import com.webianks.filmy.core.ui.resources.ic_round_bookmark_add_24
 import com.webianks.filmy.core.ui.resources.ic_round_bookmark_added_24
@@ -183,7 +184,7 @@ fun PreviewItem(
                             ) {
                                 Icon(
                                     imageVector = FilmyIcons.Close,
-                                    contentDescription = stringResource(Res.string.close),
+                                    contentDescription = stringResource(DesignRes.string.close),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(14.dp)
                                 )

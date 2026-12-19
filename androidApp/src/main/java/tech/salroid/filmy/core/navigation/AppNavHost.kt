@@ -21,14 +21,15 @@ import tech.salroid.filmy.ui.collections.CollectionScreen
 import tech.salroid.filmy.ui.discover.DiscoverRoute
 import tech.salroid.filmy.ui.franchise.FranchiseScreen
 import tech.salroid.filmy.ui.full.AllMoviesScreen
-import tech.salroid.filmy.ui.gallery.GalleryScreen
+import com.webianks.filmy.core.model.MediaType
+import com.webianks.filmy.feature.details.presentation.gallery.GalleryScreen
+import com.webianks.filmy.feature.details.presentation.reviews.ReviewsScreen
 import tech.salroid.filmy.ui.lists.ListDetailsScreen
 import tech.salroid.filmy.ui.lists.MyListsScreen
 import tech.salroid.filmy.ui.movies.MoviesRoute
 import tech.salroid.filmy.ui.movies.details.MovieDetailsScreen
 import tech.salroid.filmy.ui.onboarding.OnboardingScreen
 import tech.salroid.filmy.ui.people.PeopleScreen
-import tech.salroid.filmy.ui.reviews.ReviewsListScreen
 import tech.salroid.filmy.data.model.SearchPreview
 import tech.salroid.filmy.ui.search.SearchScreenState
 import tech.salroid.filmy.ui.season.SeasonScreen
@@ -411,9 +412,9 @@ private fun NavGraphBuilder.commonScreens(navController: NavHostController) {
         val id = backStackEntry.arguments?.getInt("id") ?: 0
         val isTv = backStackEntry.arguments?.getBoolean("isTv") ?: false
         val title = backStackEntry.arguments?.getString("title") ?: ""
-        ReviewsListScreen(
-            id = id,
-            isTv = isTv,
+        ReviewsScreen(
+            mediaId = id,
+            type = if (isTv) MediaType.TV else MediaType.MOVIE,
             title = title,
             onBackClick = { navController.popBackStack() }
         )
@@ -531,7 +532,7 @@ private fun NavGraphBuilder.commonScreens(navController: NavHostController) {
         val isTv = backStackEntry.arguments?.getBoolean("isTv") ?: false
         GalleryScreen(
             mediaId = id,
-            isTv = isTv,
+            type = if (isTv) MediaType.TV else MediaType.MOVIE,
             onBackClick = { navController.popBackStack() }
         )
     }

@@ -100,6 +100,9 @@ kotlin {
 
 dependencies {
     implementation(project(":shared"))
+    // Screens already moved, called from AppNavHost until navigation moves into shared.
+    implementation(project(":core:model"))
+    implementation(project(":feature:details:presentation"))
     // androidContext() for initKoin's config.
     implementation(libs.koin.android)
 

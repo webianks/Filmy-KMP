@@ -134,7 +134,6 @@
     <string name="welcome_to_filmy">Welkom bij Filmy</string>
     <string name="onboarding_country_subtitle">Stel je land in voor nauwkeurige streamingaanbieders, beoordelingen en releasedata.</string>
     <string name="continue_label">Doorgaan</string>
-    <string name="no_reviews_found">Geen recensies gevonden.</string>
     <string name="popular_people_title">Populaire personen</string>
     <string name="no_movies_found">Geen films gevonden</string>
     <string name="no_people_found">Geen personen gevonden</string>
@@ -143,8 +142,6 @@
     <string name="couldnt_load_person">Deze persoon kon niet worden geladen. Controleer je verbinding.</string>
     <string name="login_required_add_to_list_message">Log in bij je TMDB-account om dit aan een lijst toe te voegen.</string>
     <string name="photos">Foto\'s</string>
-    <string name="backdrops">Achtergronden</string>
-    <string name="posters">Posters</string>
     <string name="close">Sluiten</string>
     <string name="lists_login_required_message">Log in bij je TMDB-account om je lijsten te bekijken\n en te beheren</string>
     <plurals name="list_item_count">
@@ -160,8 +157,6 @@
     <string name="cd_show_poster">Serieposter van %1$s</string>
     <string name="cd_play_trailer">Trailer afspelen</string>
     <string name="cd_read_full_overview">Volledige samenvatting lezen</string>
-    <string name="cd_gallery_backdrop">Achtergrondafbeelding %1$d</string>
-    <string name="cd_gallery_poster">Posterafbeelding %1$d</string>
     <string name="cd_read_full_biography">Volledige biografie lezen</string>
     <string name="watchlist">Kijklijst</string>
     <string name="tab_movies">Films</string>

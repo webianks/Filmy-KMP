@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="photos">Fotos</string>
+    <string name="backdrops">Hintergrundbilder</string>
+    <string name="posters">Poster</string>
+    <string name="cd_gallery_backdrop">Hintergrundbild %1$d</string>
+    <string name="cd_gallery_poster">Poster %1$d</string>
+    <string name="reviews">Rezensionen</string>
+    <string name="no_reviews_found">Keine Rezensionen gefunden.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="photos">फ़ोटो</string>
+    <string name="backdrops">बैकड्रॉप</string>
+    <string name="posters">पोस्टर</string>
+    <string name="cd_gallery_backdrop">बैकड्रॉप छवि %1$d</string>
+    <string name="cd_gallery_poster">पोस्टर छवि %1$d</string>
+    <string name="reviews">समीक्षाएं</string>
+    <string name="no_reviews_found">कोई समीक्षा नहीं मिली।</string>
+</resources>

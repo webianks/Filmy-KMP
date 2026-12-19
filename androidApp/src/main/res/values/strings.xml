@@ -179,7 +179,6 @@
     <string name="welcome_to_filmy">Welcome to Filmy</string>
     <string name="onboarding_country_subtitle">Set your country for accurate watch providers, ratings, and release dates.</string>
     <string name="continue_label">Continue</string>
-    <string name="no_reviews_found">No reviews found.</string>
     <string name="popular_people_title">Popular People</string>
     <string name="no_movies_found">No movies found</string>
     <string name="no_people_found">No people found</string>
@@ -188,8 +187,6 @@
     <string name="couldnt_load_person">Couldn\'t load this person. Check your connection.</string>
     <string name="login_required_add_to_list_message">Log in to your TMDB account to add this to a list.</string>
     <string name="photos">Photos</string>
-    <string name="backdrops">Backdrops</string>
-    <string name="posters">Posters</string>
     <string name="close">Close</string>
     <string name="lists_login_required_message">Log in to your TMDB account to view\n and manage your lists</string>
     <string name="lists_relogin_required_message">Lists can now hold shows as well as movies. Log in to TMDB once more to keep using your lists.</string>
@@ -208,8 +205,6 @@
     <string name="cd_show_poster">%1$s show poster</string>
     <string name="cd_play_trailer">Play trailer</string>
     <string name="cd_read_full_overview">Read full overview</string>
-    <string name="cd_gallery_backdrop">Backdrop image %1$d</string>
-    <string name="cd_gallery_poster">Poster image %1$d</string>
     <string name="cd_read_full_biography">Read full biography</string>
 
     <string name="person_born">Born</string>

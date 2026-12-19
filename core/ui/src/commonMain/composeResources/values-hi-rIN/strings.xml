@@ -2,7 +2,6 @@
 <resources>
     <string name="cd_open_details">विवरण खोलें</string>
     <string name="more_options">अधिक विकल्प</string>
-    <string name="close">बंद करें</string>
     <string name="cd_add_to_watchlist">वॉचलिस्ट में जोड़ें</string>
     <string name="cd_remove_from_watchlist">वॉचलिस्ट से हटाएं</string>
     <string name="cd_mark_watched">देखा गया के रूप में चिह्नित करें</string>

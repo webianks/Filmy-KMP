@@ -11,6 +11,7 @@ dependencies {
     // get them from there; here they are only needed to compile against their DSL.
     compileOnly(libs.android.gradle.plugin)
     compileOnly(libs.kotlin.gradle.plugin)
+    compileOnly(libs.compose.gradle.plugin)
 }
 
 gradlePlugin {

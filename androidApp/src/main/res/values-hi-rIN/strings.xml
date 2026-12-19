@@ -135,7 +135,6 @@
     <string name="welcome_to_filmy">फिल्मी में आपका स्वागत है</string>
     <string name="onboarding_country_subtitle">सटीक वॉच प्रोवाइडर, रेटिंग और रिलीज़ तिथियों के लिए अपना देश सेट करें।</string>
     <string name="continue_label">जारी रखें</string>
-    <string name="no_reviews_found">कोई समीक्षा नहीं मिली।</string>
     <string name="popular_people_title">लोकप्रिय व्यक्ति</string>
     <string name="no_movies_found">कोई फ़िल्म नहीं मिली</string>
     <string name="no_people_found">कोई व्यक्ति नहीं मिला</string>
@@ -144,8 +143,6 @@
     <string name="couldnt_load_person">यह व्यक्ति लोड नहीं हो सका। अपना कनेक्शन जांचें।</string>
     <string name="login_required_add_to_list_message">इसे किसी सूची में जोड़ने के लिए अपने TMDB खाते में लॉग इन करें।</string>
     <string name="photos">फ़ोटो</string>
-    <string name="backdrops">बैकड्रॉप</string>
-    <string name="posters">पोस्टर</string>
     <string name="close">बंद करें</string>
     <string name="lists_login_required_message">अपनी सूचियाँ देखने\n और प्रबंधित करने के लिए अपने TMDB खाते में लॉग इन करें</string>
     <plurals name="list_item_count">
@@ -161,8 +158,6 @@
     <string name="cd_show_poster">%1$s शो पोस्टर</string>
     <string name="cd_play_trailer">ट्रेलर चलाएं</string>
     <string name="cd_read_full_overview">पूरा विवरण पढ़ें</string>
-    <string name="cd_gallery_backdrop">बैकड्रॉप छवि %1$d</string>
-    <string name="cd_gallery_poster">पोस्टर छवि %1$d</string>
     <string name="cd_read_full_biography">पूरी जीवनी पढ़ें</string>
     <string name="watchlist">वॉचलिस्ट</string>
     <string name="tab_movies">फ़िल्में</string>

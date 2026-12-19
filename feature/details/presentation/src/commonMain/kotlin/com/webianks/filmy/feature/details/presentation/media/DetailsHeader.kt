@@ -204,7 +204,7 @@ private fun HeaderBackdrop(
                     // Only the first backdrop colours the page, so later ones don't shift it.
                     if (hasGeneratedPalette) return@AsyncImage
                     hasGeneratedPalette = true
-                    scope.launch { posterPalette(imageState.result.image)?.let(onPaletteGenerated) }
+                    scope.launch { onPaletteGenerated(posterPalette(imageState.result.image)) }
                 },
             )
         }

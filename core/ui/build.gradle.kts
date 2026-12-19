@@ -13,6 +13,7 @@ kotlin {
             implementation(libs.jetbrains.compose.material3.adaptive)
             implementation(libs.androidx.paging.compose)
             implementation(libs.coil.compose)
+            api(libs.kmpalette)
         }
     }
 }

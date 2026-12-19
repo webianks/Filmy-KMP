@@ -7,7 +7,6 @@ kotlin {
     sourceSets {
         androidMain.dependencies {
             implementation(libs.androidx.browser)
-            implementation(libs.androidx.palette.ktx)
         }
         commonTest.dependencies {
             implementation(libs.kotlinx.coroutines.test.kmp)

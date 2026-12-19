@@ -6,6 +6,7 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import coil3.Image
 import com.webianks.filmy.core.designsystem.shiftedUntil
+import com.webianks.filmy.core.ui.palette
 
 // The card is always a dark screen with light billing, whatever its hue.
 private const val MAX_BACKGROUND_LUMINANCE = 0.08f
@@ -38,5 +39,12 @@ internal fun titleCardColors(background: Color, accent: Color): TitleCardColors 
     )
 }
 
-// Colours drawn from the portrait, or null when the platform can't read them.
-internal expect suspend fun portraitColors(image: Image): TitleCardColors?
+// Colours drawn from the portrait, or null when it has none to give.
+internal suspend fun portraitColors(image: Image): TitleCardColors? {
+    val palette = image.palette()
+    val backgroundSwatch = palette.darkMutedSwatch ?: palette.darkVibrantSwatch ?: palette.mutedSwatch
+        ?: palette.dominantSwatch ?: return null
+    val accentSwatch = palette.lightVibrantSwatch ?: palette.vibrantSwatch ?: palette.lightMutedSwatch
+        ?: backgroundSwatch
+    return titleCardColors(Color(backgroundSwatch.rgb), Color(accentSwatch.rgb))
+}

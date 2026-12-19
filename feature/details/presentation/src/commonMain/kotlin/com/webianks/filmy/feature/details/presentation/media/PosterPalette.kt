@@ -7,6 +7,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import coil3.Image
+import com.webianks.filmy.core.ui.palette
 
 // The swatches the details page tints itself with, from the first backdrop.
 internal data class PosterPalette(
@@ -21,8 +22,22 @@ internal data class PosterPalette(
     val muted: Color? = null,
 )
 
-// Null when the platform can't read colours from an image.
-internal expect suspend fun posterPalette(image: Image): PosterPalette?
+internal suspend fun posterPalette(image: Image): PosterPalette {
+    val palette = image.palette()
+    val vibrant = palette.vibrantSwatch ?: palette.dominantSwatch
+    val darkVibrant = palette.darkVibrantSwatch ?: palette.vibrantSwatch ?: palette.dominantSwatch
+    return PosterPalette(
+        vibrant = vibrant?.rgb?.let(::Color),
+        vibrantTitleText = vibrant?.titleTextColor?.let(::Color),
+        vibrantBodyText = vibrant?.bodyTextColor?.let(::Color),
+        darkVibrant = darkVibrant?.rgb?.let(::Color),
+        darkVibrantBodyText = darkVibrant?.bodyTextColor?.let(::Color),
+        lightVibrant = palette.lightVibrantSwatch?.rgb?.let(::Color),
+        lightMuted = palette.lightMutedSwatch?.rgb?.let(::Color),
+        darkMuted = palette.darkMutedSwatch?.rgb?.let(::Color),
+        muted = palette.mutedSwatch?.rgb?.let(::Color),
+    )
+}
 
 internal fun PosterPalette?.cardTint(isDark: Boolean): Color? =
     if (isDark) this?.darkMuted ?: this?.darkVibrant else this?.lightMuted ?: this?.lightVibrant

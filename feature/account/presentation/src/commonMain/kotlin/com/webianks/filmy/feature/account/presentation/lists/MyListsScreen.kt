@@ -58,6 +58,7 @@ import com.webianks.filmy.core.ui.component.CreateListDialog
 import com.webianks.filmy.feature.account.presentation.LoginViewModel
 import com.webianks.filmy.feature.account.presentation.MyListsViewModel
 import com.webianks.filmy.feature.account.presentation.resources.Res
+import com.webianks.filmy.feature.account.presentation.signin.rememberSignInLauncher
 import com.webianks.filmy.feature.account.presentation.resources.cancel
 import com.webianks.filmy.feature.account.presentation.resources.cd_open_details
 import com.webianks.filmy.feature.account.presentation.resources.create_new_list
@@ -75,11 +76,9 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import com.webianks.filmy.core.designsystem.resources.Res as DesignRes
 
-// Signing in stays with the platform for now, through onLoginClick.
 @Composable
 fun MyListsScreen(
     onListClick: (id: Int, name: String) -> Unit,
-    onLoginClick: () -> Unit,
     onBackClick: () -> Unit,
     viewModel: MyListsViewModel = koinViewModel(),
     loginViewModel: LoginViewModel = koinViewModel(),
@@ -89,6 +88,7 @@ fun MyListsScreen(
     val itemPreviews by viewModel.itemPreviews.collectAsStateWithLifecycle()
     val profile by loginViewModel.profile.collectAsStateWithLifecycle()
     val canManageLists by loginViewModel.canManageLists.collectAsStateWithLifecycle()
+    val startSignIn = rememberSignInLauncher(loginViewModel)
 
     var showCreateDialog by remember { mutableStateOf(false) }
     var listToDelete by remember { mutableStateOf<UserList?>(null) }
@@ -106,7 +106,7 @@ fun MyListsScreen(
                 if (profile != null) Res.string.lists_relogin_required_message
                 else Res.string.lists_login_required_message
             ),
-            onLoginClick = onLoginClick,
+            onLoginClick = startSignIn,
             onBackClick = onBackClick
         )
     } else {

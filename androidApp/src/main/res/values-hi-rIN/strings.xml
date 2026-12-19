@@ -23,11 +23,7 @@
     <string name="widget_title">अभी ट्रेंडिंग में</string>
     <string name="view_all">सभी देखें</string>
     <string name="label_trending">ट्रेंडिंग</string>
-    <string name="login_message">अपने TMDB खाते में लॉग इन करें!</string>
-    <string name="login_message_benefit">कस्टम व्यक्तिगत सूचियाँ बनाएं, आपने जो देखा है उसे ट्रैक करें, फ़िल्मों को रेट करें और बहुत कुछ।</string>
     <string name="login_now">लॉग इन करें</string>
-    <string name="logout_confirmation">क्या आप वाकई लॉग आउट करना चाहते हैं?</string>
-    <string name="yes">हाँ</string>
     <string name="add">जोड़ें</string>
     <string name="watched">देखा गया</string>
     <string name="watched_question">देखा गया?</string>
@@ -69,7 +65,6 @@
         <item quantity="one">%1$d एपिसोड</item>
         <item quantity="other">%1$d एपिसोड</item>
     </plurals>
-    <string name="logout">लॉग आउट</string>
     <string name="popular_people_title">लोकप्रिय व्यक्ति</string>
     <string name="no_movies_found">कोई फ़िल्म नहीं मिली</string>
     <string name="no_shows_found">कोई शो नहीं मिला</string>

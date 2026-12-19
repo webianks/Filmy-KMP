@@ -5,6 +5,9 @@ plugins {
 
 kotlin {
     sourceSets {
+        androidMain.dependencies {
+            implementation(libs.androidx.browser)
+        }
         commonTest.dependencies {
             implementation(libs.kotlinx.coroutines.test.kmp)
         }

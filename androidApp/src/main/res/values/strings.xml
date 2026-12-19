@@ -46,11 +46,7 @@
     <!-- Pref Keys -->
 
     <!-- Pref Values -->
-    <string name="login_message">Log in to your TMDB account!</string>
-    <string name="login_message_benefit">Create custom personal lists, track what you\'ve seen, rate movies etc.</string>
     <string name="login_now">Login</string>
-    <string name="logout_confirmation">Are you sure you want to logout?</string>
-    <string name="yes">Yes</string>
     <string name="add">Add</string>
 
     <string name="watched">Watched</string>
@@ -97,7 +93,6 @@
         <item quantity="one">%1$d Episode</item>
         <item quantity="other">%1$d Episodes</item>
     </plurals>
-    <string name="logout">Logout</string>
     <string name="popular_people_title">Popular People</string>
     <string name="no_movies_found">No movies found</string>
     <string name="no_shows_found">No shows found</string>

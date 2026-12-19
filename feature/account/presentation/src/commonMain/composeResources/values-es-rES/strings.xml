@@ -27,4 +27,9 @@
     <string name="welcome_to_filmy">Bienvenido a Filmy</string>
     <string name="onboarding_country_subtitle">Configura tu país para obtener proveedores de streaming, valoraciones y fechas de estreno precisos.</string>
     <string name="continue_label">Continuar</string>
+    <string name="login_message">¡Inicia sesión en tu cuenta de TMDB!</string>
+    <string name="login_message_benefit">Crea listas personalizadas, registra lo que has visto, valora películas y mucho más.</string>
+    <string name="logout">Cerrar sesión</string>
+    <string name="logout_confirmation">¿Seguro que quieres cerrar sesión?</string>
+    <string name="yes">Sí</string>
 </resources>

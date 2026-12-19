@@ -22,11 +22,7 @@
     <string name="widget_title">Nu trending</string>
     <string name="view_all">Alles bekijken</string>
     <string name="label_trending">Trending</string>
-    <string name="login_message">Log in bij je TMDB-account!</string>
-    <string name="login_message_benefit">Maak persoonlijke lijsten, houd bij wat je hebt gezien, beoordeel films en meer.</string>
     <string name="login_now">Inloggen</string>
-    <string name="logout_confirmation">Weet je zeker dat je wilt uitloggen?</string>
-    <string name="yes">Ja</string>
     <string name="add">Toevoegen</string>
     <string name="watched">Bekeken</string>
     <string name="watched_question">Bekeken?</string>
@@ -68,7 +64,6 @@
         <item quantity="one">%1$d aflevering</item>
         <item quantity="other">%1$d afleveringen</item>
     </plurals>
-    <string name="logout">Uitloggen</string>
     <string name="popular_people_title">Populaire personen</string>
     <string name="no_movies_found">Geen films gevonden</string>
     <string name="no_shows_found">Geen series gevonden</string>

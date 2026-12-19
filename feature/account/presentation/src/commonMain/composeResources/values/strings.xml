@@ -27,4 +27,9 @@
     <string name="welcome_to_filmy">Welcome to Filmy</string>
     <string name="onboarding_country_subtitle">Set your country for accurate watch providers, ratings, and release dates.</string>
     <string name="continue_label">Continue</string>
+    <string name="login_message">Log in to your TMDB account!</string>
+    <string name="login_message_benefit">Create custom personal lists, track what you've seen, rate movies etc.</string>
+    <string name="logout">Logout</string>
+    <string name="logout_confirmation">Are you sure you want to logout?</string>
+    <string name="yes">Yes</string>
 </resources>

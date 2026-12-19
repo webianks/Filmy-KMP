@@ -27,4 +27,9 @@
     <string name="welcome_to_filmy">फिल्मी में आपका स्वागत है</string>
     <string name="onboarding_country_subtitle">सटीक वॉच प्रोवाइडर, रेटिंग और रिलीज़ तिथियों के लिए अपना देश सेट करें।</string>
     <string name="continue_label">जारी रखें</string>
+    <string name="login_message">अपने TMDB खाते में लॉग इन करें!</string>
+    <string name="login_message_benefit">कस्टम व्यक्तिगत सूचियाँ बनाएं, आपने जो देखा है उसे ट्रैक करें, फ़िल्मों को रेट करें और बहुत कुछ।</string>
+    <string name="logout">लॉग आउट</string>
+    <string name="logout_confirmation">क्या आप वाकई लॉग आउट करना चाहते हैं?</string>
+    <string name="yes">हाँ</string>
 </resources>

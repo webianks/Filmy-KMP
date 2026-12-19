@@ -105,6 +105,7 @@ dependencies {
     implementation(project(":core:datastore"))
     implementation(project(":core:domain"))
     implementation(project(":core:ui"))
+    implementation(project(":feature:account:domain"))
     implementation(project(":feature:account:presentation"))
     implementation(project(":feature:browse:presentation"))
     implementation(project(":feature:details:presentation"))

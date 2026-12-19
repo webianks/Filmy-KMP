@@ -27,4 +27,9 @@
     <string name="welcome_to_filmy">Welkom bij Filmy</string>
     <string name="onboarding_country_subtitle">Stel je land in voor nauwkeurige streamingaanbieders, beoordelingen en releasedata.</string>
     <string name="continue_label">Doorgaan</string>
+    <string name="login_message">Log in bij je TMDB-account!</string>
+    <string name="login_message_benefit">Maak persoonlijke lijsten, houd bij wat je hebt gezien, beoordeel films en meer.</string>
+    <string name="logout">Uitloggen</string>
+    <string name="logout_confirmation">Weet je zeker dat je wilt uitloggen?</string>
+    <string name="yes">Ja</string>
 </resources>

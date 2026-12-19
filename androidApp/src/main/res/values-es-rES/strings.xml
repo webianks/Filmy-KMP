@@ -23,11 +23,7 @@
     <string name="widget_title">Tendencias ahora</string>
     <string name="view_all">Ver todo</string>
     <string name="label_trending">Tendencias</string>
-    <string name="login_message">¡Inicia sesión en tu cuenta de TMDB!</string>
-    <string name="login_message_benefit">Crea listas personalizadas, registra lo que has visto, valora películas y mucho más.</string>
     <string name="login_now">Iniciar sesión</string>
-    <string name="logout_confirmation">¿Seguro que quieres cerrar sesión?</string>
-    <string name="yes">Sí</string>
     <string name="add">Añadir</string>
     <string name="watched">Vista</string>
     <string name="watched_question">¿Vista?</string>
@@ -69,7 +65,6 @@
         <item quantity="one">%1$d episodio</item>
         <item quantity="other">%1$d episodios</item>
     </plurals>
-    <string name="logout">Cerrar sesión</string>
     <string name="popular_people_title">Personas populares</string>
     <string name="no_movies_found">No se encontraron películas</string>
     <string name="no_shows_found">No se encontraron series</string>

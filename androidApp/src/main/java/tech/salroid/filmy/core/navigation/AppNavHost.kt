@@ -6,7 +6,6 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -16,7 +15,6 @@ import androidx.navigation.compose.navigation
 import androidx.navigation.navArgument
 import androidx.navigation.navDeepLink
 import tech.salroid.filmy.ui.account.AccountScreen
-import tech.salroid.filmy.ui.home.rememberLoginLauncher
 import com.webianks.filmy.core.model.MediaType
 import com.webianks.filmy.feature.account.presentation.collections.CollectionScreen
 import com.webianks.filmy.feature.browse.presentation.discover.DiscoverScreen
@@ -323,7 +321,6 @@ private fun NavGraphBuilder.accountGraph(navController: NavHostController, botto
                 onListClick = { listId, listName ->
                     navController.navigate(AppRoute.ListDetails.create(listId, listName))
                 },
-                onLoginClick = rememberLoginLauncher(hiltViewModel()),
                 onBackClick = { navController.popBackStack() }
             )
         }

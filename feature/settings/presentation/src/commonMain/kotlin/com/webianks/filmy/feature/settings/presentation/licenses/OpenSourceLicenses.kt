@@ -1,12 +1,12 @@
-package tech.salroid.filmy.utility
+package com.webianks.filmy.feature.settings.presentation.licenses
 
-data class OpenSourceLicense(
+internal data class OpenSourceLicense(
     val name: String,
     val license: String,
     val url: String
 )
 
-val OPEN_SOURCE_LICENSES = listOf(
+internal val OpenSourceLicenses = listOf(
     OpenSourceLicense(
         name = "Kotlin",
         license = "Apache License 2.0",

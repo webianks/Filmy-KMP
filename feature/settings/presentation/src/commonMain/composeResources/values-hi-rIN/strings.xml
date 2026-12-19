@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_screen_title">फ़िल्म प्रेमियों के लिए बनाया गया</string>
+    <string name="name_webianks">रामांकित सिंह</string>
+    <string name="bio_webianks">मुझे एंड्रॉयड, डिज़ाइन और संगीत से प्यार है।</string>
+    <string name="name_salroid">सजल गुप्ता</string>
+    <string name="bio_salroid">वह, जिसके आईने के दूसरी ओर शैतान है।</string>
+    <string name="email">ईमेल</string>
+    <string name="github">गिटहब</string>
+    <string name="website">वेबसाइट</string>
+    <string name="license">लाइसेंस</string>
+    <string name="powered_by_tmdb">TMDB द्वारा संचालित</string>
+    <string name="open_source_libraries">ओपन सोर्स लाइब्रेरी</string>
+    <string name="theme">थीम</string>
+    <string name="language">भाषा</string>
+    <string name="region">क्षेत्र</string>
+    <string name="my_lists">मेरी सूचियाँ</string>
+    <string name="privacy_policy">गोपनीयता नीति</string>
+    <string name="version">संस्करण</string>
+    <string name="shareappdetails">इस ऐप को शेयर करें</string>
+    <string name="about">ऐप के बारे में</string>
+    <string name="summary_light">हल्का</string>
+    <string name="summary_dark">गहरा</string>
+    <string name="summary_system_default">सिस्टम डिफ़ॉल्ट</string>
+    <string name="cancel">रद्द करें</string>
+</resources>

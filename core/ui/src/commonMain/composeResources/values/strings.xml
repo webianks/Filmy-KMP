@@ -11,4 +11,7 @@
     <string name="error_server">Something went wrong on our end. Please try again later.</string>
     <string name="error_generic">Something went wrong. Please try again.</string>
     <string name="website">Website</string>
+    <string name="region">Region</string>
+    <string name="search_country">Search country</string>
+    <string name="cancel">Cancel</string>
 </resources>

@@ -11,4 +11,7 @@
     <string name="error_server">Er ging iets mis aan onze kant. Probeer het later opnieuw.</string>
     <string name="error_generic">Er ging iets mis. Probeer het opnieuw.</string>
     <string name="website">Website</string>
+    <string name="region">Regio</string>
+    <string name="search_country">Land zoeken</string>
+    <string name="cancel">Annuleren</string>
 </resources>

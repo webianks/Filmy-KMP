@@ -11,4 +11,7 @@
     <string name="error_server">हमारी ओर से कुछ गड़बड़ी हुई। कृपया बाद में फिर से कोशिश करें।</string>
     <string name="error_generic">कुछ गड़बड़ी हुई। कृपया फिर से कोशिश करें।</string>
     <string name="website">वेबसाइट</string>
+    <string name="region">क्षेत्र</string>
+    <string name="search_country">देश खोजें</string>
+    <string name="cancel">रद्द करें</string>
 </resources>

@@ -16,22 +16,11 @@
     <string name="tab_collection">Collection</string>
     <string name="tab_account">Account</string>
     <string name="cast">Cast</string>
-    <string name="license">License</string>
-    <string name="privacy_policy">Privacy policy</string>
-    <string name="privacy_policy_url" translatable="false">https://salroid.github.io/Filmy/privacy-policy/</string>
-    <string name="version">Version</string>
-    <string name="about">About</string>
-    <string name="about_screen_tittle">Made for Cinephiles</string>
 
 
 
 
     <string name="app_share_link" translatable="false">https://play.google.com/store/apps/details?id=tech.salroid.filmy</string>
-    <string name="website_webianks" translatable="false">http://webianks.in</string>
-    <string name="website_salroid" translatable="false">https://www.salroid.me</string>
-    <string name="git_webianks" translatable="false">https://github.com/webianks</string>
-    <string name="git_salroid" translatable="false">https://github.com/salroid</string>
-    <string name="shareappdetails">Share this App</string>
 
     <string name="crew">Crew</string>
     <string name="watchlist">Watch List</string>
@@ -41,21 +30,9 @@
     <string name="syncing_tmdb_account">Syncing with your TMDB account…</string>
 
     <!-- About activity -->
-    <string name="name_webianks">Ramankit Singh</string>
-    <string name="profile_webianks" translatable="false">https://d1s4mfv15j0tj6.cloudfront.net/android/profile_webianks.jpeg</string>
-    <string name="banner_webianks" translatable="false">https://d1s4mfv15j0tj6.cloudfront.net/android/banner_webianks.jpg</string>
-    <string name="bio_webianks">I love Android, designing and music.</string>
 
-    <string name="name_salroid">Sajal Gupta</string>
-    <string name="profile_salroid" translatable="false">https://d1s4mfv15j0tj6.cloudfront.net/android/profile_salroid.jpeg</string>
-    <string name="banner_salroid" translatable="false">https://d1s4mfv15j0tj6.cloudfront.net/android/banner_salroid.jpg</string>
-    <string name="bio_salroid">The one with devil on the other side of mirror.</string>
 
-    <string name="email">Email</string>
     <string name="website">Website</string>
-    <string name="github">GitHub</string>
-    <string name="powered_by_tmdb">Powered by TMDB</string>
-    <string name="send_feedback">Send feedback</string>
 
     <!-- New: TODO Finalise position -->
     <string name="movie_poster_url" formatted="false" translatable="false">https://image.tmdb.org/t/p/w500%1$s</string>
@@ -85,10 +62,6 @@
     <string name="label_trending">Trending</string>
 
     <!-- TODO Add Translations of these -->
-    <string name="theme">Theme</string>
-    <string name="summary_light">Light</string>
-    <string name="summary_dark">Dark</string>
-    <string name="summary_system_default">System Default</string>
 
     <!-- Pref Keys -->
     <string name="theme_key" translatable="false">themeKey</string>
@@ -150,7 +123,6 @@
     <string name="media_type_show">Show</string>
     <string name="widget_to_rate_title">To Rate</string>
     <string name="widget_to_rate_empty">You\'re all caught up</string>
-    <string name="search_country">Search country</string>
     <string name="login_required_title">Log in required</string>
     <string name="share">Share</string>
     <string name="more_options">More options</string>
@@ -166,9 +138,6 @@
         <item quantity="one">%1$d Episode</item>
         <item quantity="other">%1$d Episodes</item>
     </plurals>
-    <string name="region">Region</string>
-    <string name="language">Language</string>
-    <string name="open_source_libraries">Open Source Libraries</string>
     <string name="logout">Logout</string>
     <string name="welcome_to_filmy">Welcome to Filmy</string>
     <string name="onboarding_country_subtitle">Set your country for accurate watch providers, ratings, and release dates.</string>

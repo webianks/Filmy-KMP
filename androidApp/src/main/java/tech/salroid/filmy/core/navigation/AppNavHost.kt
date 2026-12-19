@@ -33,8 +33,8 @@ import tech.salroid.filmy.ui.movies.details.MovieDetailsScreen
 import tech.salroid.filmy.ui.onboarding.OnboardingScreen
 import tech.salroid.filmy.data.model.SearchPreview
 import tech.salroid.filmy.ui.search.SearchScreenState
-import tech.salroid.filmy.ui.settings.AboutScreen
-import tech.salroid.filmy.ui.settings.LicenseScreen
+import com.webianks.filmy.feature.settings.presentation.about.AboutScreen
+import com.webianks.filmy.feature.settings.presentation.licenses.LicensesScreen
 import tech.salroid.filmy.ui.shows.ShowsRoute
 import tech.salroid.filmy.ui.shows.details.ShowDetailsScreen
 
@@ -313,7 +313,7 @@ private fun NavGraphBuilder.accountGraph(navController: NavHostController, botto
             AboutScreen { navController.popBackStack() }
         }
         composable(AppRoute.License.route) {
-            LicenseScreen { navController.popBackStack() }
+            LicensesScreen { navController.popBackStack() }
         }
         composable(AppRoute.MyLists.route) {
             MyListsScreen(

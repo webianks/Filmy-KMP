@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_screen_title">Hecho para cinéfilos</string>
+    <string name="name_webianks">Ramankit Singh</string>
+    <string name="bio_webianks">Me encantan Android, el diseño y la música.</string>
+    <string name="name_salroid">Sajal Gupta</string>
+    <string name="bio_salroid">El que tiene al diablo al otro lado del espejo.</string>
+    <string name="email">Correo electrónico</string>
+    <string name="github">GitHub</string>
+    <string name="website">Sitio web</string>
+    <string name="license">Licencia</string>
+    <string name="powered_by_tmdb">Con la tecnología de TMDB</string>
+    <string name="open_source_libraries">Bibliotecas de código abierto</string>
+    <string name="theme">Tema</string>
+    <string name="language">Idioma</string>
+    <string name="region">Región</string>
+    <string name="my_lists">Mis listas</string>
+    <string name="privacy_policy">Política de privacidad</string>
+    <string name="version">Versión</string>
+    <string name="shareappdetails">Comparte esta aplicación</string>
+    <string name="about">Acerca de</string>
+    <string name="summary_light">Claro</string>
+    <string name="summary_dark">Oscuro</string>
+    <string name="summary_system_default">Predeterminado del sistema</string>
+    <string name="cancel">Cancelar</string>
+</resources>

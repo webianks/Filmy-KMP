@@ -5,23 +5,11 @@
     <string name="app_name">फिल्मी</string>
     <string name="movies">फ़िल्में</string>
     <string name="cast">कलाकार</string>
-    <string name="license">लाइसेंस</string>
-    <string name="privacy_policy">गोपनीयता नीति</string>
-    <string name="version">संस्करण</string>
-    <string name="about">ऐप के बारे में</string>
-    <string name="about_screen_tittle">फ़िल्म प्रेमियों के लिए बनाया गया</string>
 
 
-    <string name="name_webianks">रामांकित सिंह</string>
-    <string name="name_salroid">सजल गुप्ता</string>
-    <string name="email">ईमेल</string>
     <string name="website">वेबसाइट</string>
-    <string name="github">गिटहब</string>
 
-    <string name="bio_webianks">मुझे एंड्रॉयड, डिज़ाइन और संगीत से प्यार है।</string>
-    <string name="bio_salroid">वह, जिसके आईने के दूसरी ओर शैतान है।</string>
 
-    <string name="shareappdetails">इस ऐप को शेयर करें</string>
 
     <string name="crew">क्रू</string>
     <string name="favourite">देखा गया</string>
@@ -31,8 +19,6 @@
     <!-- Added by translation pass -->
     <string name="back">वापस</string>
     <string name="syncing_tmdb_account">आपके TMDB खाते से समन्वयित हो रहा है…</string>
-    <string name="powered_by_tmdb">TMDB द्वारा संचालित</string>
-    <string name="send_feedback">प्रतिक्रिया भेजें</string>
     <string name="plus_more">+ अधिक</string>
     <string name="discover_movies_title">फ़िल्में खोजें</string>
     <string name="discover_shows_title">शो खोजें</string>
@@ -55,10 +41,6 @@
     <string name="widget_title">अभी ट्रेंडिंग में</string>
     <string name="view_all">सभी देखें</string>
     <string name="label_trending">ट्रेंडिंग</string>
-    <string name="theme">थीम</string>
-    <string name="summary_light">हल्का</string>
-    <string name="summary_dark">गहरा</string>
-    <string name="summary_system_default">सिस्टम डिफ़ॉल्ट</string>
     <string name="login_message">अपने TMDB खाते में लॉग इन करें!</string>
     <string name="login_message_benefit">कस्टम व्यक्तिगत सूचियाँ बनाएं, आपने जो देखा है उसे ट्रैक करें, फ़िल्मों को रेट करें और बहुत कुछ।</string>
     <string name="login_now">लॉग इन करें</string>
@@ -107,7 +89,6 @@
     <string name="media_type_show">शो</string>
     <string name="widget_to_rate_title">रेट करने के लिए</string>
     <string name="widget_to_rate_empty">आप सब कुछ पूरा कर चुके हैं</string>
-    <string name="search_country">देश खोजें</string>
     <string name="login_required_title">लॉग इन आवश्यक है</string>
     <string name="share">साझा करें</string>
     <string name="more_options">अधिक विकल्प</string>
@@ -123,9 +104,6 @@
         <item quantity="one">%1$d एपिसोड</item>
         <item quantity="other">%1$d एपिसोड</item>
     </plurals>
-    <string name="region">क्षेत्र</string>
-    <string name="language">भाषा</string>
-    <string name="open_source_libraries">ओपन सोर्स लाइब्रेरी</string>
     <string name="logout">लॉग आउट</string>
     <string name="welcome_to_filmy">फिल्मी में आपका स्वागत है</string>
     <string name="onboarding_country_subtitle">सटीक वॉच प्रोवाइडर, रेटिंग और रिलीज़ तिथियों के लिए अपना देश सेट करें।</string>

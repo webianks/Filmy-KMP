@@ -4,23 +4,11 @@
     <string name="app_name">Filmy</string>
     <string name="movies">Films</string>
     <string name="cast">Cast</string>
-    <string name="license">Licentie</string>
-    <string name="privacy_policy">Privacybeleid</string>
-    <string name="version">Versie</string>
-    <string name="about">Over</string>
-    <string name="about_screen_tittle">Gemaakt voor filmliefhebbers</string>
 
 
-    <string name="name_webianks">Ramankit Singh</string>
-    <string name="name_salroid">Sajal Gupta</string>
-    <string name="email">E-mail</string>
     <string name="website">Website</string>
-    <string name="github">GitHub</string>
 
-    <string name="bio_webianks">Ik hou van Android, ontwerpen en muziek.</string>
-    <string name="bio_salroid">Degene met de duivel aan de andere kant van de spiegel.</string>
 
-    <string name="shareappdetails">Deel deze app</string>
 
     <string name="crew">Crew</string>
     <string name="favourite">Bekeken</string>
@@ -30,8 +18,6 @@
     <!-- Added by translation pass -->
     <string name="back">Terug</string>
     <string name="syncing_tmdb_account">Synchroniseren met je TMDB-account…</string>
-    <string name="powered_by_tmdb">Mogelijk gemaakt door TMDB</string>
-    <string name="send_feedback">Feedback versturen</string>
     <string name="plus_more">+ Meer</string>
     <string name="discover_movies_title">Films ontdekken</string>
     <string name="discover_shows_title">Series ontdekken</string>
@@ -54,10 +40,6 @@
     <string name="widget_title">Nu trending</string>
     <string name="view_all">Alles bekijken</string>
     <string name="label_trending">Trending</string>
-    <string name="theme">Thema</string>
-    <string name="summary_light">Licht</string>
-    <string name="summary_dark">Donker</string>
-    <string name="summary_system_default">Systeeminstelling</string>
     <string name="login_message">Log in bij je TMDB-account!</string>
     <string name="login_message_benefit">Maak persoonlijke lijsten, houd bij wat je hebt gezien, beoordeel films en meer.</string>
     <string name="login_now">Inloggen</string>
@@ -106,7 +88,6 @@
     <string name="media_type_show">Serie</string>
     <string name="widget_to_rate_title">Te beoordelen</string>
     <string name="widget_to_rate_empty">Je bent helemaal bij</string>
-    <string name="search_country">Land zoeken</string>
     <string name="login_required_title">Inloggen vereist</string>
     <string name="share">Delen</string>
     <string name="more_options">Meer opties</string>
@@ -122,9 +103,6 @@
         <item quantity="one">%1$d aflevering</item>
         <item quantity="other">%1$d afleveringen</item>
     </plurals>
-    <string name="region">Regio</string>
-    <string name="language">Taal</string>
-    <string name="open_source_libraries">Opensourcebibliotheken</string>
     <string name="logout">Uitloggen</string>
     <string name="welcome_to_filmy">Welkom bij Filmy</string>
     <string name="onboarding_country_subtitle">Stel je land in voor nauwkeurige streamingaanbieders, beoordelingen en releasedata.</string>

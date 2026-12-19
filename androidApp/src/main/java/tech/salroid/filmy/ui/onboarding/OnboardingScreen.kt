@@ -40,7 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import tech.salroid.filmy.R
-import tech.salroid.filmy.ui.account.RegionSelectionDialog
+import com.webianks.filmy.core.ui.component.RegionPickerDialog
 import tech.salroid.filmy.utility.PreferenceHelper
 import java.util.Locale
 
@@ -162,7 +162,7 @@ fun OnboardingScreen(
     }
 
     if (showCountryDialog) {
-        RegionSelectionDialog(
+        RegionPickerDialog(
             selectedCountry = selectedCountry,
             onDismiss = { showCountryDialog = false },
             onCountrySelected = { code ->

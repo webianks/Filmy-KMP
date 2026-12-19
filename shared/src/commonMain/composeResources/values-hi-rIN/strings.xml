@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="starter_title">Filmy, Compose Multiplatform के साथ साझा</string>
-    <string name="starter_running_on">%1$s पर चल रहा है</string>
+    <string name="tab_movies">फ़िल्में</string>
+    <string name="tab_shows">शो</string>
+    <string name="tab_collection">संग्रह</string>
+    <string name="tab_account">खाता</string>
+    <string name="share_app_message">इस शानदार मूवी ऐप को देखें।</string>
+    <string name="share_with">इसके साथ शेयर करें</string>
 </resources>

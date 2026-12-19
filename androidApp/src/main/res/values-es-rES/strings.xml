@@ -10,7 +10,6 @@
 
 
     <!-- Added by translation pass -->
-    <string name="back">Atrás</string>
     <string name="widget_title">Tendencias ahora</string>
     <string name="add">Añadir</string>
     <string name="widget_watchlist_title">Lista de seguimiento</string>
@@ -27,13 +26,6 @@
     <string name="cd_remove_from_watchlist">Quitar de la lista de seguimiento</string>
     <string name="cd_mark_watched">Marcar como vista</string>
     <string name="cd_mark_unwatched">Marcar como no vista</string>
-    <string name="tab_movies">Películas</string>
-    <string name="tab_shows">Series</string>
-    <string name="tab_collection">Colección</string>
-    <string name="tab_account">Cuenta</string>
-    <string name="retry">Reintentar</string>
-    <string name="share_with">Compartir con</string>
-    <string name="share_app_message">Echa un vistazo a esta increíble app de películas.</string>
     <string name="error_timeout">Se agotó el tiempo de espera. Inténtalo de nuevo.</string>
     <string name="error_no_internet">Sin conexión a Internet. Comprueba tu red e inténtalo de nuevo.</string>
     <string name="error_server">Algo ha fallado por nuestra parte. Inténtalo de nuevo más tarde.</string>

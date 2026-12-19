@@ -22,6 +22,6 @@ fun LoadingWidget(modifier: Modifier) {
 
 @Preview(showBackground = true)
 @Composable
-private fun LoadingWidgetPreview() {
+fun LoadingWidgetPreview() {
     LoadingWidget(modifier = Modifier)
 }

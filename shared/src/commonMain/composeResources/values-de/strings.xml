@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="starter_title">Filmy, geteilt mit Compose Multiplatform</string>
-    <string name="starter_running_on">Läuft auf %1$s</string>
+    <string name="tab_movies">Filme</string>
+    <string name="tab_shows">Serien</string>
+    <string name="tab_collection">Sammlung</string>
+    <string name="tab_account">Konto</string>
+    <string name="share_app_message">Schauen Sie sich diese großartige Film-App an.</string>
+    <string name="share_with">Teilen mit</string>
 </resources>

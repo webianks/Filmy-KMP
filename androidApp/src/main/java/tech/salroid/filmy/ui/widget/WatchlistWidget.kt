@@ -53,7 +53,8 @@ import dagger.hilt.components.SingletonComponent
 import tech.salroid.filmy.R
 import tech.salroid.filmy.data.local.db.entity.MovieDetails
 import tech.salroid.filmy.ui.home.MoviesRepository
-import tech.salroid.filmy.ui.theme.*
+import com.webianks.filmy.core.designsystem.theme.darkScheme
+import com.webianks.filmy.core.designsystem.theme.lightScheme
 
 class WatchlistWidget : GlanceAppWidget() {
 

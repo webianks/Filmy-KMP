@@ -10,7 +10,6 @@
 
 
     <!-- Added by translation pass -->
-    <string name="back">Zurück</string>
     <string name="widget_title">Gerade im Trend</string>
     <string name="add">Hinzufügen</string>
     <string name="widget_watchlist_title">Merkliste</string>
@@ -27,13 +26,6 @@
     <string name="cd_remove_from_watchlist">Von der Merkliste entfernen</string>
     <string name="cd_mark_watched">Als gesehen markieren</string>
     <string name="cd_mark_unwatched">Als ungesehen markieren</string>
-    <string name="tab_movies">Filme</string>
-    <string name="tab_shows">Serien</string>
-    <string name="tab_collection">Sammlung</string>
-    <string name="tab_account">Konto</string>
-    <string name="retry">Erneut versuchen</string>
-    <string name="share_with">Teilen mit</string>
-    <string name="share_app_message">Schauen Sie sich diese großartige Film-App an.</string>
     <string name="error_timeout">Zeitüberschreitung der Anfrage. Bitte versuchen Sie es erneut.</string>
     <string name="error_no_internet">Keine Internetverbindung. Überprüfen Sie Ihr Netzwerk und versuchen Sie es erneut.</string>
     <string name="error_server">Bei uns ist etwas schiefgelaufen. Bitte versuchen Sie es später erneut.</string>

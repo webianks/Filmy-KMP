@@ -6,24 +6,19 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.webianks.filmy.core.datastore.FilmyPreferences
-import com.webianks.filmy.core.model.ThemeMode
+import com.webianks.filmy.shared.App
+import com.webianks.filmy.shared.rememberDarkTheme
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
-import tech.salroid.filmy.ui.FilmyApp
-import tech.salroid.filmy.ui.theme.AppTheme
 import tech.salroid.filmy.ui.theme.nightMode
-import tech.salroid.filmy.utility.ApiLanguage
 
 @AndroidEntryPoint
 class MainActivityCompose : AppCompatActivity() {
@@ -34,8 +29,6 @@ class MainActivityCompose : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen().setKeepOnScreenCondition { false }
         super.onCreate(savedInstanceState)
-
-        ApiLanguage.refresh()
 
         val throughShortcut = intent.getBooleanExtra("throughShortcut", false)
         // Read before the first frame, so it has the right theme and start screen.
@@ -48,13 +41,7 @@ class MainActivityCompose : AppCompatActivity() {
         }
 
         setContent {
-            val systemDark = isSystemInDarkTheme()
-            val themeMode by preferences.themeMode.collectAsStateWithLifecycle(startThemeMode)
-            val darkTheme = when (themeMode) {
-                ThemeMode.Light -> false
-                ThemeMode.Dark -> true
-                ThemeMode.FollowSystem -> systemDark
-            }
+            val darkTheme = rememberDarkTheme(startThemeMode)
 
             val statusBarStyle =
                 if (darkTheme) {
@@ -73,9 +60,11 @@ class MainActivityCompose : AppCompatActivity() {
                     Color.Transparent.toArgb(),
                 ) { !darkTheme },
             )
-            AppTheme(darkTheme = darkTheme) {
-                FilmyApp(showOnboarding = showOnboarding, throughShortcut = throughShortcut)
-            }
+            App(
+                showOnboarding = showOnboarding,
+                darkTheme = darkTheme,
+                startOnCollection = throughShortcut
+            )
         }
     }
 }

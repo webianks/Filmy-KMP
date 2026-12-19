@@ -10,7 +10,6 @@
 
 
     <!-- Added by translation pass -->
-    <string name="back">वापस</string>
     <string name="widget_title">अभी ट्रेंडिंग में</string>
     <string name="add">जोड़ें</string>
     <string name="widget_watchlist_title">वॉचलिस्ट</string>
@@ -27,13 +26,6 @@
     <string name="cd_remove_from_watchlist">वॉचलिस्ट से हटाएं</string>
     <string name="cd_mark_watched">देखा गया के रूप में चिह्नित करें</string>
     <string name="cd_mark_unwatched">न देखा गया के रूप में चिह्नित करें</string>
-    <string name="tab_movies">फ़िल्में</string>
-    <string name="tab_shows">शो</string>
-    <string name="tab_collection">संग्रह</string>
-    <string name="tab_account">खाता</string>
-    <string name="retry">फिर से कोशिश करें</string>
-    <string name="share_with">इसके साथ शेयर करें</string>
-    <string name="share_app_message">इस शानदार मूवी ऐप को देखें।</string>
     <string name="error_timeout">अनुरोध का समय समाप्त हो गया। कृपया फिर से कोशिश करें।</string>
     <string name="error_no_internet">इंटरनेट कनेक्शन नहीं है। अपना नेटवर्क जांचें और फिर से कोशिश करें।</string>
     <string name="error_server">हमारी ओर से कुछ गड़बड़ी हुई। कृपया बाद में फिर से कोशिश करें।</string>

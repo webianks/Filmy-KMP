@@ -1,6 +1,10 @@
 package com.webianks.filmy.shared
 
 import androidx.compose.ui.window.ComposeUIViewController
+import com.webianks.filmy.core.datastore.FilmyPreferences
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.koin.mp.KoinPlatform
 import platform.UIKit.UIViewController
 
 /**
@@ -8,4 +12,15 @@ import platform.UIKit.UIViewController
  * `MainViewControllerKt.MainViewController()` (file name + "Kt"), and iosApp's
  * ContentView.swift wraps the returned UIViewController for SwiftUI.
  */
-fun MainViewController(): UIViewController = ComposeUIViewController { App() }
+fun MainViewController(): UIViewController {
+    val preferences = KoinPlatform.getKoin().get<FilmyPreferences>()
+    val (startThemeMode, showOnboarding) = runBlocking {
+        preferences.themeMode.first() to preferences.isColdStart.first()
+    }
+    return ComposeUIViewController {
+        App(
+            showOnboarding = showOnboarding,
+            darkTheme = rememberDarkTheme(startThemeMode)
+        )
+    }
+}

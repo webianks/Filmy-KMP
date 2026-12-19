@@ -78,7 +78,7 @@ fun ErrorWidget(
 
 @Preview(showBackground = true)
 @Composable
-private fun ErrorWidgetPreview() {
+fun ErrorWidgetPreview() {
     ErrorWidget(
         modifier = Modifier,
         message = "Something went wrong! Check your internet connection also.",

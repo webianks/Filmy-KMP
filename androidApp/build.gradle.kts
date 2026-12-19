@@ -100,21 +100,12 @@ kotlin {
 
 dependencies {
     implementation(project(":shared"))
-    // Screens already moved, called from AppNavHost until navigation moves into shared.
     implementation(project(":core:model"))
     implementation(project(":core:datastore"))
     implementation(project(":core:domain"))
-    implementation(project(":core:ui"))
-    implementation(project(":feature:account:domain"))
-    implementation(project(":feature:account:presentation"))
-    implementation(project(":feature:browse:presentation"))
-    implementation(project(":feature:details:presentation"))
-    implementation(project(":feature:people:presentation"))
-    implementation(project(":feature:search:presentation"))
-    implementation(project(":feature:settings:presentation"))
+    implementation(project(":core:designsystem"))
     // androidContext() for initKoin's config.
     implementation(libs.koin.android)
-    implementation(libs.koin.compose.viewmodel)
 
     implementation(libs.kotlin.stdlib.jdk7)
     implementation(libs.material)
@@ -146,7 +137,6 @@ dependencies {
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
 
-    implementation(libs.androidx.navigation.compose)
 
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.analytics)
@@ -158,8 +148,6 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.activity.compose)
-    implementation(libs.androidx.compose.material3.adaptive)
-    implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
     implementation(libs.androidx.compose.ui.tooling.preview)
@@ -188,4 +176,10 @@ dependencies {
     "screenshotTestImplementation"(platform(libs.androidx.compose.bom))
     "screenshotTestImplementation"(libs.androidx.compose.ui.tooling)
     "screenshotTestImplementation"(libs.screenshot.validation.api)
+    "screenshotTestImplementation"(project(":core:ui"))
+    "screenshotTestImplementation"(project(":feature:account:presentation"))
+    "screenshotTestImplementation"(project(":feature:browse:presentation"))
+    "screenshotTestImplementation"(project(":feature:people:presentation"))
+    "screenshotTestImplementation"(project(":feature:search:presentation"))
+    "screenshotTestImplementation"(project(":feature:settings:presentation"))
 }

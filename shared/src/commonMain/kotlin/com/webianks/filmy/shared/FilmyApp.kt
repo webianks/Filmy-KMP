@@ -1,4 +1,4 @@
-package tech.salroid.filmy.ui
+package com.webianks.filmy.shared
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -16,9 +16,7 @@ import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,7 +24,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.IntOffset
@@ -35,24 +32,20 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import androidx.window.core.layout.WindowSizeClass
-import kotlinx.coroutines.flow.distinctUntilChanged
-import org.koin.compose.viewmodel.koinViewModel
-import tech.salroid.filmy.core.navigation.AppNavHost
-import tech.salroid.filmy.core.navigation.AppNavigationBar
-import tech.salroid.filmy.core.navigation.AppRoute
-import tech.salroid.filmy.core.navigation.TopLevelDestinations
+import com.webianks.filmy.core.navigation.AppRoute
 import com.webianks.filmy.feature.search.presentation.SearchViewModel
 import com.webianks.filmy.feature.search.presentation.component.AppSearchBar
+import com.webianks.filmy.shared.navigation.AppNavHost
+import com.webianks.filmy.shared.navigation.AppNavigationBar
+import com.webianks.filmy.shared.navigation.TopLevelDestinations
+import kotlinx.coroutines.flow.distinctUntilChanged
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun FilmyApp(
-    windowSizeClass: WindowSizeClass = currentWindowAdaptiveInfo(
-        supportLargeAndXLargeWidth = true
-    ).windowSizeClass,
+internal fun FilmyApp(
     showOnboarding: Boolean,
+    startOnCollection: Boolean,
     searchViewModel: SearchViewModel = koinViewModel(),
-    throughShortcut: Boolean = false
 ) {
     val navController = rememberNavController()
     val snackBarHostState = remember { SnackbarHostState() }
@@ -62,7 +55,7 @@ fun FilmyApp(
     val startDestination = rememberSaveable {
         when {
             showOnboarding -> AppRoute.Onboarding.route
-            throughShortcut -> AppRoute.CollectionGraph.route
+            startOnCollection -> AppRoute.CollectionGraph.route
             else -> AppRoute.MoviesGraph.route
         }
     }
@@ -80,76 +73,70 @@ fun FilmyApp(
 
     var isSearchExpanded by rememberSaveable { mutableStateOf(false) }
 
-    // VM - UI
     LaunchedEffect(searchQuery) {
         if (textFieldState.text.toString() != searchQuery) {
             textFieldState.setTextAndPlaceCursorAtEnd(searchQuery)
         }
     }
 
-    // TextFieldState → VM
     LaunchedEffect(textFieldState) {
         snapshotFlow { textFieldState.text.toString() }
             .distinctUntilChanged()
             .collect(searchViewModel::onSearchQueryChange)
     }
 
-    CompositionLocalProvider(
-        LocalWindowSizeClass provides windowSizeClass
-    ) {
-        Scaffold(
-            contentWindowInsets = WindowInsets(0, 0, 0, 0),
-            snackbarHost = { SnackbarHost(snackBarHostState) }
-        ) { paddingValues ->
-            Box(modifier = Modifier
-                .fillMaxSize()
-                .padding(top = paddingValues.calculateTopPadding())
-            ) {
-                AppNavHost(
-                    navController = navController,
-                    isSearchExpanded = isSearchExpanded,
-                    searchBar = {
-                        AppSearchBar(
-                            textFieldState = textFieldState,
-                            onSearch = {
-                                searchViewModel.onSearchQueryChange(it)
-                                searchViewModel.commitSearch(it)
-                            },
-                            searchUiState = searchUiState,
-                            expanded = isSearchExpanded,
-                            onExpandedChange = { isSearchExpanded = it },
-                            onSearchResultClick = { item ->
-                                when (item.mediaType) {
-                                    "tv" -> navController.navigate(AppRoute.ShowDetails.create(item.id))
-                                    "person" -> navController.navigate(AppRoute.CastCrewDetails.create(item.id, isTv = false))
-                                    else -> navController.navigate(AppRoute.MovieDetails.create(item.id))
-                                }
-                            },
-                            recentSearches = recentSearches,
-                            onRecentSearchClick = { searchViewModel.onSearchQueryChange(it) },
-                            onRemoveRecentSearch = { searchViewModel.removeRecentSearch(it) },
-                            onClearRecentSearches = { searchViewModel.clearRecentSearches() },
-                        )
-                    },
-                    bottomPadding = 80.dp, // Height of NavigationBar
-                    modifier = Modifier.fillMaxSize(),
-                    startDestination = startDestination
-                )
+    Scaffold(
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
+        snackbarHost = { SnackbarHost(snackBarHostState) }
+    ) { paddingValues ->
+        Box(modifier = Modifier
+            .fillMaxSize()
+            .padding(top = paddingValues.calculateTopPadding())
+        ) {
+            AppNavHost(
+                navController = navController,
+                isSearchExpanded = isSearchExpanded,
+                searchBar = {
+                    AppSearchBar(
+                        textFieldState = textFieldState,
+                        onSearch = {
+                            searchViewModel.onSearchQueryChange(it)
+                            searchViewModel.commitSearch(it)
+                        },
+                        searchUiState = searchUiState,
+                        expanded = isSearchExpanded,
+                        onExpandedChange = { isSearchExpanded = it },
+                        onSearchResultClick = { item ->
+                            when (item.mediaType) {
+                                "tv" -> navController.navigate(AppRoute.ShowDetails.create(item.id))
+                                "person" -> navController.navigate(AppRoute.CastCrewDetails.create(item.id, isTv = false))
+                                else -> navController.navigate(AppRoute.MovieDetails.create(item.id))
+                            }
+                        },
+                        recentSearches = recentSearches,
+                        onRecentSearchClick = { searchViewModel.onSearchQueryChange(it) },
+                        onRemoveRecentSearch = { searchViewModel.removeRecentSearch(it) },
+                        onClearRecentSearches = { searchViewModel.clearRecentSearches() },
+                    )
+                },
+                bottomPadding = 80.dp, // Height of NavigationBar
+                modifier = Modifier.fillMaxSize(),
+                startDestination = startDestination
+            )
 
-                AnimatedVisibility(
-                    visible = shouldShowNavigationBar(navController),
-                    enter = fadeIn(animationSpec = ChromeMotionSpec) + slideInVertically(
-                        animationSpec = ChromeOffsetMotionSpec,
-                        initialOffsetY = { it }
-                    ),
-                    exit = fadeOut(animationSpec = ChromeMotionSpec) + slideOutVertically(
-                        animationSpec = ChromeOffsetMotionSpec,
-                        targetOffsetY = { it }
-                    ),
-                    modifier = Modifier.align(Alignment.BottomCenter)
-                ) {
-                    AppNavigationBar(navController, tabRootRoute)
-                }
+            AnimatedVisibility(
+                visible = shouldShowNavigationBar(navController),
+                enter = fadeIn(animationSpec = ChromeMotionSpec) + slideInVertically(
+                    animationSpec = ChromeOffsetMotionSpec,
+                    initialOffsetY = { it }
+                ),
+                exit = fadeOut(animationSpec = ChromeMotionSpec) + slideOutVertically(
+                    animationSpec = ChromeOffsetMotionSpec,
+                    targetOffsetY = { it }
+                ),
+                modifier = Modifier.align(Alignment.BottomCenter)
+            ) {
+                AppNavigationBar(navController, tabRootRoute)
             }
         }
     }
@@ -162,10 +149,6 @@ private fun shouldShowNavigationBar(navController: NavController): Boolean {
 
     return TopLevelDestinations
         .any { it.startDestinationRoute == destinationRoute }
-}
-
-val LocalWindowSizeClass = staticCompositionLocalOf<WindowSizeClass> {
-    error("WindowSizeClass not provided")
 }
 
 private val ChromeMotionSpec = tween<Float>(

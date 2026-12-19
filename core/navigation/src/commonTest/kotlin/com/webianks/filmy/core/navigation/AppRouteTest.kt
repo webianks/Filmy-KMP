@@ -39,4 +39,19 @@ class AppRouteTest {
             AppRoute.Discover.create(isTv = false, keywordId = 9715, keywordName = "superhero"),
         )
     }
+
+    @Test
+    fun `title section routes fill their pattern`() {
+        assertEquals(
+            AppRoute.ReviewsList.fill("id" to 27205, "isTv" to false, "title" to "Inception"),
+            AppRoute.ReviewsList.create(27205, false, "Inception"),
+        )
+        assertEquals(
+            AppRoute.SeasonDetails.fill("tvId" to 1396, "seasonNumber" to 2, "showTitle" to "Breaking Bad"),
+            AppRoute.SeasonDetails.create(1396, 2, "Breaking Bad"),
+        )
+        assertEquals(AppRoute.Gallery.fill("id" to 1396, "isTv" to true), AppRoute.Gallery.create(1396, true))
+        assertEquals(AppRoute.Franchise.fill("id" to 10, "name" to "Star Wars"), AppRoute.Franchise.create(10, "Star Wars"))
+        assertEquals(AppRoute.ListDetails.fill("listId" to 7, "listName" to "Faves"), AppRoute.ListDetails.create(7, "Faves"))
+    }
 }

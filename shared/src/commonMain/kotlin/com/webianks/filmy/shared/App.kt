@@ -1,57 +1,32 @@
 package com.webianks.filmy.shared
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import com.webianks.filmy.shared.resources.Res
-import com.webianks.filmy.shared.resources.starter_running_on
-import com.webianks.filmy.shared.resources.starter_title
-import org.jetbrains.compose.resources.stringResource
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.webianks.filmy.core.datastore.FilmyPreferences
+import com.webianks.filmy.core.designsystem.theme.FilmyTheme
+import com.webianks.filmy.core.model.ThemeMode
+import org.koin.compose.koinInject
 
-/**
- * Root composable of the shared UI. Today only iosApp shows it (via MainViewController);
- * androidApp keeps its own UI until the screens move into commonMain.
- *
- * Note the imports: Compose Multiplatform keeps the `androidx.compose.*` package names,
- * so most composables move here unchanged. Resources are the visible difference:
- * `Res.string.x` from composeResources instead of `R.string.x`.
- */
 @Composable
-fun App() {
-    MaterialTheme {
-        Surface(modifier = Modifier.fillMaxSize()) {
-            Column(
-                modifier = Modifier.safeDrawingPadding().padding(24.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Text(
-                    text = stringResource(Res.string.starter_title),
-                    style = MaterialTheme.typography.headlineSmall,
-                    textAlign = TextAlign.Center,
-                )
-                Text(
-                    text = stringResource(Res.string.starter_running_on, platformName),
-                    style = MaterialTheme.typography.bodyLarge,
-                )
-            }
-        }
+fun App(
+    showOnboarding: Boolean,
+    darkTheme: Boolean,
+    startOnCollection: Boolean = false,
+) {
+    FilmyTheme(darkTheme = darkTheme) {
+        FilmyApp(showOnboarding = showOnboarding, startOnCollection = startOnCollection)
     }
 }
 
-@Preview
 @Composable
-private fun AppPreview() {
-    App()
+fun rememberDarkTheme(initial: ThemeMode): Boolean {
+    val preferences = koinInject<FilmyPreferences>()
+    val themeMode by preferences.themeMode.collectAsStateWithLifecycle(initial)
+    return when (themeMode) {
+        ThemeMode.Light -> false
+        ThemeMode.Dark -> true
+        ThemeMode.FollowSystem -> isSystemInDarkTheme()
+    }
 }

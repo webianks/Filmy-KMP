@@ -1,10 +1,11 @@
-package tech.salroid.filmy.core.navigation
+package com.webianks.filmy.shared.navigation
 
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -13,32 +14,34 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.navArgument
 import androidx.navigation.navDeepLink
-import tech.salroid.filmy.ui.account.AccountScreen
+import androidx.savedstate.read
 import com.webianks.filmy.core.model.MediaType
+import com.webianks.filmy.core.navigation.AppRoute
 import com.webianks.filmy.feature.account.presentation.collections.CollectionScreen
-import com.webianks.filmy.feature.browse.presentation.discover.DiscoverScreen
 import com.webianks.filmy.feature.account.presentation.lists.ListDetailsScreen
 import com.webianks.filmy.feature.account.presentation.lists.MyListsScreen
+import com.webianks.filmy.feature.account.presentation.onboarding.OnboardingScreen
+import com.webianks.filmy.feature.account.presentation.signin.rememberSignInLauncher
+import com.webianks.filmy.feature.browse.presentation.discover.DiscoverScreen
+import com.webianks.filmy.feature.browse.presentation.movies.MoviesScreen
+import com.webianks.filmy.feature.browse.presentation.shows.ShowsScreen
 import com.webianks.filmy.feature.details.presentation.franchise.FranchiseScreen
 import com.webianks.filmy.feature.details.presentation.gallery.GalleryScreen
+import com.webianks.filmy.feature.details.presentation.media.MediaDetailsScreen
 import com.webianks.filmy.feature.details.presentation.reviews.ReviewsScreen
 import com.webianks.filmy.feature.details.presentation.season.SeasonScreen
 import com.webianks.filmy.feature.people.presentation.castcrew.CastCrewScreen
 import com.webianks.filmy.feature.people.presentation.filmography.FilmographyScreen
 import com.webianks.filmy.feature.people.presentation.people.PeopleScreen
 import com.webianks.filmy.feature.people.presentation.person.PersonScreen
-import com.webianks.filmy.feature.browse.presentation.movies.MoviesScreen
-import com.webianks.filmy.feature.details.presentation.media.MediaDetailsScreen
-import com.webianks.filmy.feature.account.presentation.signin.rememberSignInLauncher
-import com.webianks.filmy.feature.account.presentation.onboarding.OnboardingScreen
 import com.webianks.filmy.feature.settings.presentation.about.AboutScreen
 import com.webianks.filmy.feature.settings.presentation.licenses.LicensesScreen
-import com.webianks.filmy.feature.browse.presentation.shows.ShowsScreen
+import com.webianks.filmy.shared.account.AccountTab
 
 private const val DEEP_LINK_URI = "http://tech.salroid.com"
 
 @Composable
-fun AppNavHost(
+internal fun AppNavHost(
     navController: NavHostController,
     isSearchExpanded: Boolean,
     searchBar: @Composable () -> Unit,
@@ -116,7 +119,7 @@ private fun NavGraphBuilder.moviesGraph(
             })
         ) {
             MediaDetailsScreen(
-                id = it.arguments?.getInt("movieId") ?: 0,
+                id = it.int("movieId"),
                 type = MediaType.MOVIE,
                 onSignInClick = rememberSignInLauncher(),
                 onCastCrewClick = { id, type, title ->
@@ -182,7 +185,7 @@ private fun NavGraphBuilder.showsGraph(
             })
         ) {
             MediaDetailsScreen(
-                id = it.arguments?.getInt("showId") ?: 0,
+                id = it.int("showId"),
                 type = MediaType.TV,
                 onSignInClick = rememberSignInLauncher(),
                 onCastCrewClick = { id, type, title ->
@@ -241,7 +244,7 @@ private fun NavGraphBuilder.accountGraph(navController: NavHostController, botto
         startDestination = AppRoute.Account.route
     ) {
         composable(AppRoute.Account.route) {
-            AccountScreen(
+            AccountTab(
                 modifier = Modifier
                     .navigationBarsPadding()
                     .padding(bottom = bottomPadding),
@@ -276,9 +279,9 @@ private fun NavGraphBuilder.commonScreens(navController: NavHostController) {
             navArgument("title") { type = NavType.StringType }
         )
     ) { backStackEntry ->
-        val id = backStackEntry.arguments?.getInt("id") ?: 0
-        val isTv = backStackEntry.arguments?.getBoolean("isTv") ?: false
-        val title = backStackEntry.arguments?.getString("title") ?: ""
+        val id = backStackEntry.int("id")
+        val isTv = backStackEntry.bool("isTv")
+        val title = backStackEntry.string("title").orEmpty()
         CastCrewScreen(
             mediaId = id,
             type = if (isTv) MediaType.TV else MediaType.MOVIE,
@@ -297,7 +300,7 @@ private fun NavGraphBuilder.commonScreens(navController: NavHostController) {
             navArgument("isTv") { type = NavType.BoolType }
         )
     ) { backStackEntry ->
-        val memberId = backStackEntry.arguments?.getInt("memberId") ?: 0
+        val memberId = backStackEntry.int("memberId")
         PersonScreen(
             personId = memberId,
             onTitleClick = { id, type ->
@@ -322,9 +325,9 @@ private fun NavGraphBuilder.commonScreens(navController: NavHostController) {
             navArgument("title") { type = NavType.StringType }
         )
     ) { backStackEntry ->
-        val memberId = backStackEntry.arguments?.getInt("memberId") ?: 0
-        val isTv = backStackEntry.arguments?.getBoolean("isTv") ?: false
-        val title = backStackEntry.arguments?.getString("title") ?: ""
+        val memberId = backStackEntry.int("memberId")
+        val isTv = backStackEntry.bool("isTv")
+        val title = backStackEntry.string("title").orEmpty()
         FilmographyScreen(
             personId = memberId,
             type = if (isTv) MediaType.TV else MediaType.MOVIE,
@@ -348,9 +351,9 @@ private fun NavGraphBuilder.commonScreens(navController: NavHostController) {
             navArgument("title") { type = NavType.StringType }
         )
     ) { backStackEntry ->
-        val id = backStackEntry.arguments?.getInt("id") ?: 0
-        val isTv = backStackEntry.arguments?.getBoolean("isTv") ?: false
-        val title = backStackEntry.arguments?.getString("title") ?: ""
+        val id = backStackEntry.int("id")
+        val isTv = backStackEntry.bool("isTv")
+        val title = backStackEntry.string("title").orEmpty()
         ReviewsScreen(
             mediaId = id,
             type = if (isTv) MediaType.TV else MediaType.MOVIE,
@@ -374,9 +377,9 @@ private fun NavGraphBuilder.commonScreens(navController: NavHostController) {
             }
         )
     ) { backStackEntry ->
-        val isTv = backStackEntry.arguments?.getBoolean("isTv") ?: false
-        val keywordId = backStackEntry.arguments?.getInt("keywordId")?.takeIf { it != -1 }
-        val keywordName = backStackEntry.arguments?.getString("keywordName")
+        val isTv = backStackEntry.bool("isTv")
+        val keywordId = backStackEntry.int("keywordId").takeIf { it != -1 }
+        val keywordName = backStackEntry.string("keywordName")
         DiscoverScreen(
             type = if (isTv) MediaType.TV else MediaType.MOVIE,
             keywordId = keywordId,
@@ -408,8 +411,8 @@ private fun NavGraphBuilder.commonScreens(navController: NavHostController) {
             navArgument("listName") { type = NavType.StringType }
         )
     ) { backStackEntry ->
-        val listId = backStackEntry.arguments?.getInt("listId") ?: 0
-        val listName = backStackEntry.arguments?.getString("listName") ?: ""
+        val listId = backStackEntry.int("listId")
+        val listName = backStackEntry.string("listName").orEmpty()
         ListDetailsScreen(
             listId = listId,
             title = listName,
@@ -431,8 +434,8 @@ private fun NavGraphBuilder.commonScreens(navController: NavHostController) {
             navArgument("name") { type = NavType.StringType }
         )
     ) { backStackEntry ->
-        val id = backStackEntry.arguments?.getInt("id") ?: 0
-        val name = backStackEntry.arguments?.getString("name") ?: ""
+        val id = backStackEntry.int("id")
+        val name = backStackEntry.string("name").orEmpty()
         FranchiseScreen(
             franchiseId = id,
             title = name,
@@ -451,9 +454,9 @@ private fun NavGraphBuilder.commonScreens(navController: NavHostController) {
             navArgument("showTitle") { type = NavType.StringType }
         )
     ) { backStackEntry ->
-        val tvId = backStackEntry.arguments?.getInt("tvId") ?: 0
-        val seasonNumber = backStackEntry.arguments?.getInt("seasonNumber") ?: 0
-        val showTitle = backStackEntry.arguments?.getString("showTitle") ?: ""
+        val tvId = backStackEntry.int("tvId")
+        val seasonNumber = backStackEntry.int("seasonNumber")
+        val showTitle = backStackEntry.string("showTitle").orEmpty()
         SeasonScreen(
             showId = tvId,
             seasonNumber = seasonNumber,
@@ -469,8 +472,8 @@ private fun NavGraphBuilder.commonScreens(navController: NavHostController) {
             navArgument("isTv") { type = NavType.BoolType }
         )
     ) { backStackEntry ->
-        val id = backStackEntry.arguments?.getInt("id") ?: 0
-        val isTv = backStackEntry.arguments?.getBoolean("isTv") ?: false
+        val id = backStackEntry.int("id")
+        val isTv = backStackEntry.bool("isTv")
         GalleryScreen(
             mediaId = id,
             type = if (isTv) MediaType.TV else MediaType.MOVIE,
@@ -482,3 +485,9 @@ private fun NavGraphBuilder.commonScreens(navController: NavHostController) {
 private fun NavHostController.navigateToTitle(id: Int, type: MediaType) {
     navigate(if (type == MediaType.TV) AppRoute.ShowDetails.create(id) else AppRoute.MovieDetails.create(id))
 }
+
+private fun NavBackStackEntry.int(key: String): Int = arguments?.read { getIntOrNull(key) } ?: 0
+
+private fun NavBackStackEntry.bool(key: String): Boolean = arguments?.read { getBooleanOrNull(key) } ?: false
+
+private fun NavBackStackEntry.string(key: String): String? = arguments?.read { getStringOrNull(key) }

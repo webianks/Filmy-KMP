@@ -43,6 +43,7 @@ import com.webianks.filmy.core.designsystem.resources.ic_language_24dp
 import com.webianks.filmy.core.designsystem.theme.FilmyTheme
 import com.webianks.filmy.core.model.SupportedLanguages
 import com.webianks.filmy.core.model.ThemeMode
+import com.webianks.filmy.core.ui.LocalBottomBarInset
 import com.webianks.filmy.core.ui.component.RegionPickerDialog
 import com.webianks.filmy.core.ui.countryName
 import com.webianks.filmy.feature.settings.presentation.resources.Res
@@ -162,6 +163,7 @@ fun SettingsScreen(
                 onClick = onAboutClick,
             )
         }
+        Spacer(modifier = Modifier.height(LocalBottomBarInset.current))
     }
 
     if (showThemeDialog) {

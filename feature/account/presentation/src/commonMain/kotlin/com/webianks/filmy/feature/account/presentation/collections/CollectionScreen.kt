@@ -47,6 +47,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.webianks.filmy.core.designsystem.theme.FilmyTheme
 import com.webianks.filmy.core.model.MediaDetails
 import com.webianks.filmy.core.model.MediaType
+import com.webianks.filmy.core.ui.LocalBottomBarInset
 import com.webianks.filmy.feature.account.presentation.CollectionsViewModel
 import com.webianks.filmy.feature.account.presentation.collections.component.CollectionItem
 import com.webianks.filmy.feature.account.presentation.resources.Res
@@ -235,7 +236,7 @@ fun CollectionScreenContent(
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(bottom = 16.dp),
+                    contentPadding = PaddingValues(bottom = 16.dp + LocalBottomBarInset.current),
                 ) {
                     items(newestFirst, key = { "${it.id}_${it.type}" }) { item ->
                         CollectionItem(

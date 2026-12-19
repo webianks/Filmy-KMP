@@ -41,10 +41,18 @@ import com.webianks.filmy.shared.navigation.TopLevelDestinations
 import kotlinx.coroutines.flow.distinctUntilChanged
 import org.koin.compose.viewmodel.koinViewModel
 
+// On iOS 26 a native tab bar replaces the Compose one: each tab is its own composition, starting
+// on its graph and telling the native bar when to show.
+internal class NativeTab(
+    val graphRoute: String,
+    val onTabBarVisibleChange: (Boolean) -> Unit,
+)
+
 @Composable
 internal fun FilmyApp(
     showOnboarding: Boolean,
     startOnCollection: Boolean,
+    nativeTab: NativeTab? = null,
     searchViewModel: SearchViewModel = koinViewModel(),
 ) {
     val navController = rememberNavController()
@@ -54,6 +62,7 @@ internal fun FilmyApp(
     // (e.g. on a theme change) and the restored back stack still matches it.
     val startDestination = rememberSaveable {
         when {
+            nativeTab != null -> nativeTab.graphRoute
             showOnboarding -> AppRoute.Onboarding.route
             startOnCollection -> AppRoute.CollectionGraph.route
             else -> AppRoute.MoviesGraph.route
@@ -121,22 +130,28 @@ internal fun FilmyApp(
                 },
                 bottomPadding = 80.dp, // Height of NavigationBar
                 modifier = Modifier.fillMaxSize(),
-                startDestination = startDestination
+                startDestination = startDestination,
+                nativeTabBar = nativeTab != null,
             )
 
-            AnimatedVisibility(
-                visible = shouldShowNavigationBar(navController),
-                enter = fadeIn(animationSpec = ChromeMotionSpec) + slideInVertically(
-                    animationSpec = ChromeOffsetMotionSpec,
-                    initialOffsetY = { it }
-                ),
-                exit = fadeOut(animationSpec = ChromeMotionSpec) + slideOutVertically(
-                    animationSpec = ChromeOffsetMotionSpec,
-                    targetOffsetY = { it }
-                ),
-                modifier = Modifier.align(Alignment.BottomCenter)
-            ) {
-                AppNavigationBar(navController, tabRootRoute)
+            val showNavigationBar = shouldShowNavigationBar(navController)
+            if (nativeTab != null) {
+                LaunchedEffect(showNavigationBar) { nativeTab.onTabBarVisibleChange(showNavigationBar) }
+            } else {
+                AnimatedVisibility(
+                    visible = showNavigationBar,
+                    enter = fadeIn(animationSpec = ChromeMotionSpec) + slideInVertically(
+                        animationSpec = ChromeOffsetMotionSpec,
+                        initialOffsetY = { it }
+                    ),
+                    exit = fadeOut(animationSpec = ChromeMotionSpec) + slideOutVertically(
+                        animationSpec = ChromeOffsetMotionSpec,
+                        targetOffsetY = { it }
+                    ),
+                    modifier = Modifier.align(Alignment.BottomCenter)
+                ) {
+                    AppNavigationBar(navController, tabRootRoute)
+                }
             }
         }
     }

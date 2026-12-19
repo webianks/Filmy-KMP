@@ -1,6 +1,5 @@
 package com.webianks.filmy.shared.navigation
 
-import androidx.compose.animation.AnimatedContentScope
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -10,9 +9,13 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.navigation.NavBackStackEntry
@@ -27,6 +30,7 @@ import androidx.navigation.navDeepLink
 import androidx.savedstate.read
 import com.webianks.filmy.core.model.MediaType
 import com.webianks.filmy.core.navigation.AppRoute
+import com.webianks.filmy.core.ui.LocalBottomBarInset
 import com.webianks.filmy.feature.account.presentation.collections.CollectionScreen
 import com.webianks.filmy.feature.account.presentation.lists.ListDetailsScreen
 import com.webianks.filmy.feature.account.presentation.lists.MyListsScreen
@@ -63,17 +67,27 @@ private fun AnimatedContentTransitionScope<NavBackStackEntry>.isTabSwitch(): Boo
     initialState.destination.route in TabRoutes && targetState.destination.route in TabRoutes
 
 // A tab's root screen. Null leaves any other navigation to the NavHost's own transitions.
+// The Compose tab bar takes [bottomPadding] under the screen. iOS 26's native bar floats in the
+// safe area instead, so its height goes inside the screen's list, which then scrolls under the glass.
 private fun NavGraphBuilder.tabComposable(
     route: String,
-    content: @Composable AnimatedContentScope.(NavBackStackEntry) -> Unit,
+    bottomPadding: Dp,
+    nativeTabBar: Boolean,
+    content: @Composable (tabModifier: Modifier) -> Unit,
 ) = composable(
     route = route,
     enterTransition = { if (isTabSwitch()) TabEnter else null },
     exitTransition = { if (isTabSwitch()) TabExit else null },
     popEnterTransition = { if (isTabSwitch()) TabEnter else null },
     popExitTransition = { if (isTabSwitch()) TabExit else null },
-    content = content,
-)
+) {
+    if (nativeTabBar) {
+        val barInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+        CompositionLocalProvider(LocalBottomBarInset provides barInset) { content(Modifier) }
+    } else {
+        content(Modifier.navigationBarsPadding().padding(bottom = bottomPadding))
+    }
+}
 
 @Composable
 internal fun AppNavHost(
@@ -82,7 +96,8 @@ internal fun AppNavHost(
     searchBar: @Composable () -> Unit,
     bottomPadding: Dp,
     modifier: Modifier = Modifier,
-    startDestination: String = AppRoute.MoviesGraph.route
+    startDestination: String = AppRoute.MoviesGraph.route,
+    nativeTabBar: Boolean = false,
 ) {
     NavHost(
         modifier = modifier,
@@ -102,16 +117,18 @@ internal fun AppNavHost(
             navController,
             isSearchExpanded,
             searchBar,
-            bottomPadding
+            bottomPadding,
+            nativeTabBar,
         )
         showsGraph(
             navController,
             isSearchExpanded,
             searchBar,
-            bottomPadding
+            bottomPadding,
+            nativeTabBar,
         )
-        collectionGraph(navController, bottomPadding)
-        accountGraph(navController, bottomPadding)
+        collectionGraph(navController, bottomPadding, nativeTabBar)
+        accountGraph(navController, bottomPadding, nativeTabBar)
         commonScreens(navController)
     }
 }
@@ -120,17 +137,16 @@ private fun NavGraphBuilder.moviesGraph(
     navController: NavHostController,
     isSearchExpanded: Boolean,
     searchBar: @Composable () -> Unit,
-    bottomPadding: Dp
+    bottomPadding: Dp,
+    nativeTabBar: Boolean,
 ) {
     navigation(
         startDestination = AppRoute.Movies.route,
         route = AppRoute.MoviesGraph.route
     ) {
-        tabComposable(AppRoute.Movies.route) {
+        tabComposable(AppRoute.Movies.route, bottomPadding, nativeTabBar) { tabModifier ->
             MoviesScreen(
-                modifier = Modifier
-                    .navigationBarsPadding()
-                    .padding(bottom = bottomPadding),
+                modifier = tabModifier,
                 isSearchExpanded = isSearchExpanded,
                 searchBar = searchBar,
                 onMovieClick = { id ->
@@ -189,17 +205,16 @@ private fun NavGraphBuilder.showsGraph(
     navController: NavHostController,
     isSearchExpanded: Boolean,
     searchBar: @Composable () -> Unit,
-    bottomPadding: Dp
+    bottomPadding: Dp,
+    nativeTabBar: Boolean,
 ) {
     navigation(
         route = AppRoute.ShowsGraph.route,
         startDestination = AppRoute.Shows.route
     ) {
-        tabComposable(AppRoute.Shows.route) {
+        tabComposable(AppRoute.Shows.route, bottomPadding, nativeTabBar) { tabModifier ->
             ShowsScreen(
-                modifier = Modifier
-                    .navigationBarsPadding()
-                    .padding(bottom = bottomPadding),
+                modifier = tabModifier,
                 isSearchExpanded = isSearchExpanded,
                 searchBar = searchBar,
                 onShowClick = { id ->
@@ -251,12 +266,16 @@ private fun NavGraphBuilder.showsGraph(
     }
 }
 
-private fun NavGraphBuilder.collectionGraph(navController: NavHostController, bottomPadding: Dp) {
+private fun NavGraphBuilder.collectionGraph(
+    navController: NavHostController,
+    bottomPadding: Dp,
+    nativeTabBar: Boolean,
+) {
     navigation(
         route = AppRoute.CollectionGraph.route,
         startDestination = AppRoute.Collection.route
     ) {
-        tabComposable(AppRoute.Collection.route) {
+        tabComposable(AppRoute.Collection.route, bottomPadding, nativeTabBar) { tabModifier ->
             CollectionScreen(
                 onItemClick = { id, type ->
                     if (type == MediaType.TV) {
@@ -265,24 +284,24 @@ private fun NavGraphBuilder.collectionGraph(navController: NavHostController, bo
                         navController.navigate(AppRoute.MovieDetails.create(id))
                     }
                 },
-                modifier = Modifier
-                    .navigationBarsPadding()
-                    .padding(bottom = bottomPadding),
+                modifier = tabModifier,
             )
         }
     }
 }
 
-private fun NavGraphBuilder.accountGraph(navController: NavHostController, bottomPadding: Dp) {
+private fun NavGraphBuilder.accountGraph(
+    navController: NavHostController,
+    bottomPadding: Dp,
+    nativeTabBar: Boolean,
+) {
     navigation(
         route = AppRoute.AccountGraph.route,
         startDestination = AppRoute.Account.route
     ) {
-        tabComposable(AppRoute.Account.route) {
+        tabComposable(AppRoute.Account.route, bottomPadding, nativeTabBar) { tabModifier ->
             AccountTab(
-                modifier = Modifier
-                    .navigationBarsPadding()
-                    .padding(bottom = bottomPadding),
+                modifier = tabModifier,
                 onAboutClick = { navController.navigate(AppRoute.About.route) },
                 onLicenseClick = { navController.navigate(AppRoute.License.route) },
                 onMyListsClick = { navController.navigate(AppRoute.MyLists.route) }

@@ -12,6 +12,7 @@ import androidx.paging.compose.LazyPagingItems
 import androidx.window.core.layout.WindowSizeClass
 import com.webianks.filmy.core.designsystem.component.ErrorWidget
 import com.webianks.filmy.core.designsystem.component.LoadingWidget
+import com.webianks.filmy.core.ui.LocalBottomBarInset
 import com.webianks.filmy.core.ui.toUserMessage
 import org.jetbrains.compose.resources.stringResource
 
@@ -94,7 +95,7 @@ fun <T : Any> PaginatedPreviewList(
 
     LazyColumn(
         modifier = modifier,
-        contentPadding = PaddingValues(bottom = 12.dp),
+        contentPadding = PaddingValues(bottom = 12.dp + LocalBottomBarInset.current),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         if (header != null) {

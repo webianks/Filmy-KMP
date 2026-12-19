@@ -12,7 +12,14 @@ import com.webianks.filmy.core.network.TmdbConfig
 import com.webianks.filmy.feature.search.domain.RecentSearchesRepository
 import com.webianks.filmy.feature.search.domain.SearchRepository
 import com.webianks.filmy.feature.search.presentation.SearchViewModel
+import com.webianks.filmy.core.model.MediaType
+import com.webianks.filmy.feature.people.domain.PeopleRepository
+import com.webianks.filmy.feature.people.presentation.CastCrewViewModel
+import com.webianks.filmy.feature.people.presentation.FilmographyViewModel
+import com.webianks.filmy.feature.people.presentation.PeopleViewModel
+import com.webianks.filmy.feature.people.presentation.PersonDetailsViewModel
 import io.ktor.client.HttpClient
+import org.koin.core.parameter.parametersOf
 import org.koin.dsl.KoinAppDeclaration
 import org.koin.dsl.koinApplication
 
@@ -38,6 +45,11 @@ fun assertCoreGraphResolves(platform: KoinAppDeclaration = {}) {
             get<SearchRepository>()
             get<RecentSearchesRepository>()
             get<SearchViewModel>()
+            get<PeopleRepository>()
+            get<PeopleViewModel>()
+            get<CastCrewViewModel> { parametersOf(1399, MediaType.TV) }
+            get<PersonDetailsViewModel> { parametersOf(287) }
+            get<FilmographyViewModel> { parametersOf(287, MediaType.MOVIE) }
         }
     } finally {
         app.close()

@@ -17,7 +17,6 @@
 
 
     <!-- New: TODO Finalise position -->
-    <string name="member_profile_url" formatted="false" translatable="false">https://image.tmdb.org/t/p/w500%1$s</string>
     <string name="widget_title">Trending Right Now</string>
 
     <!-- TODO Add Translations of these -->
@@ -48,8 +47,4 @@
     <string name="cd_mark_watched">Mark as Watched</string>
     <string name="cd_mark_unwatched">Mark as Unwatched</string>
 
-    <string name="error_timeout">Request timed out. Please try again.</string>
-    <string name="error_no_internet">No internet connection. Check your network and try again.</string>
-    <string name="error_server">Something went wrong on our end. Please try again later.</string>
-    <string name="error_generic">Something went wrong. Please try again.</string>
 </resources>

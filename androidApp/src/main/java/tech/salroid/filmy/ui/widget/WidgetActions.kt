@@ -4,12 +4,10 @@ import android.content.Context
 import androidx.glance.GlanceId
 import androidx.glance.action.ActionParameters
 import androidx.glance.appwidget.action.ActionCallback
-import dagger.hilt.EntryPoint
-import dagger.hilt.InstallIn
-import dagger.hilt.android.EntryPointAccessors
-import dagger.hilt.components.SingletonComponent
-import tech.salroid.filmy.ui.home.AccountSyncRepository
-import tech.salroid.filmy.ui.home.MoviesRepository
+import com.webianks.filmy.core.domain.library.LibraryRepository
+import com.webianks.filmy.core.domain.sync.AccountSyncRepository
+import com.webianks.filmy.core.model.MediaType
+import org.koin.mp.KoinPlatform
 
 val movieIdKey = ActionParameters.Key<Int>("movie_id")
 val movieTypeKey = ActionParameters.Key<Int>("movie_type")
@@ -21,13 +19,6 @@ val movieTypeKey = ActionParameters.Key<Int>("movie_type")
  */
 class MarkWatchedAction : ActionCallback {
 
-    @EntryPoint
-    @InstallIn(SingletonComponent::class)
-    interface MarkWatchedActionEntryPoint {
-        fun moviesRepository(): MoviesRepository
-        fun accountSyncRepository(): AccountSyncRepository
-    }
-
     override suspend fun onAction(
         context: Context,
         glanceId: GlanceId,
@@ -36,20 +27,17 @@ class MarkWatchedAction : ActionCallback {
         val id = parameters[movieIdKey] ?: return
         val type = parameters[movieTypeKey] ?: return
 
-        val entryPoint = EntryPointAccessors.fromApplication(
-            context.applicationContext,
-            MarkWatchedActionEntryPoint::class.java
-        )
-        val moviesRepository = entryPoint.moviesRepository()
-        val accountSyncRepository = entryPoint.accountSyncRepository()
+        val koin = KoinPlatform.getKoin()
+        val library = koin.get<LibraryRepository>()
+        val accountSync = koin.get<AccountSyncRepository>()
 
-        val existing = moviesRepository.getMovieDetailsFromLocal(id, type) ?: return
+        val existing = library.getItem(id, if (type == 1) MediaType.TV else MediaType.MOVIE) ?: return
         val updated = existing.copy(watched = true, watchlist = false)
-        moviesRepository.addMovieDetailsToLocal(updated)
+        library.save(updated)
 
-        val pushed = accountSyncRepository.pushItemState(updated, previous = existing)
+        val pushed = accountSync.pushItemState(updated, previous = existing)
         if (!pushed) {
-            moviesRepository.addMovieDetailsToLocal(existing)
+            library.save(existing)
         }
     }
 }

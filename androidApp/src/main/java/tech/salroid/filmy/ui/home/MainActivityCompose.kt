@@ -13,18 +13,15 @@ import androidx.lifecycle.lifecycleScope
 import com.webianks.filmy.core.datastore.FilmyPreferences
 import com.webianks.filmy.shared.App
 import com.webianks.filmy.shared.rememberDarkTheme
-import dagger.hilt.android.AndroidEntryPoint
-import javax.inject.Inject
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import org.koin.android.ext.android.inject
 import tech.salroid.filmy.ui.theme.nightMode
 
-@AndroidEntryPoint
 class MainActivityCompose : AppCompatActivity() {
 
-    @Inject
-    lateinit var preferences: FilmyPreferences
+    private val preferences: FilmyPreferences by inject()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen().setKeepOnScreenCondition { false }

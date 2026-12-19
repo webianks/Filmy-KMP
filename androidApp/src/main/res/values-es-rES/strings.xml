@@ -26,10 +26,6 @@
     <string name="cd_remove_from_watchlist">Quitar de la lista de seguimiento</string>
     <string name="cd_mark_watched">Marcar como vista</string>
     <string name="cd_mark_unwatched">Marcar como no vista</string>
-    <string name="error_timeout">Se agotó el tiempo de espera. Inténtalo de nuevo.</string>
-    <string name="error_no_internet">Sin conexión a Internet. Comprueba tu red e inténtalo de nuevo.</string>
-    <string name="error_server">Algo ha fallado por nuestra parte. Inténtalo de nuevo más tarde.</string>
-    <string name="error_generic">Algo ha salido mal. Inténtalo de nuevo.</string>
     <string name="collection_short_label">Colección</string>
     <string name="collection_long_label">Abre tu colección.</string>
 </resources>

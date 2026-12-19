@@ -36,7 +36,7 @@ kotlin {
     }
 }
 
-// TMDB's token from the gitignored secrets.properties at the repo root, as androidApp reads it.
+// TMDB's token from the gitignored secrets.properties at the repo root.
 val secrets = Properties().apply {
     load(
         StringReader(

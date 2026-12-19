@@ -26,10 +26,6 @@
     <string name="cd_remove_from_watchlist">Von der Merkliste entfernen</string>
     <string name="cd_mark_watched">Als gesehen markieren</string>
     <string name="cd_mark_unwatched">Als ungesehen markieren</string>
-    <string name="error_timeout">Zeitüberschreitung der Anfrage. Bitte versuchen Sie es erneut.</string>
-    <string name="error_no_internet">Keine Internetverbindung. Überprüfen Sie Ihr Netzwerk und versuchen Sie es erneut.</string>
-    <string name="error_server">Bei uns ist etwas schiefgelaufen. Bitte versuchen Sie es später erneut.</string>
-    <string name="error_generic">Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.</string>
     <string name="collection_short_label">Sammlung</string>
     <string name="collection_long_label">Ihre Sammlung öffnen.</string>
 </resources>

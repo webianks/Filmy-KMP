@@ -14,7 +14,7 @@ import com.webianks.filmy.core.database.entity.ProfileEntity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 
-/** Same file name as androidApp's, so Android installs upgrade in place. */
+/** The file name earlier Android versions used, so installs upgrade in place. */
 internal const val DATABASE_NAME = "filmy"
 
 @Database(

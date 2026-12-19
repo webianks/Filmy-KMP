@@ -46,36 +46,24 @@ import androidx.glance.material3.ColorProviders
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
-import dagger.hilt.EntryPoint
-import dagger.hilt.InstallIn
-import dagger.hilt.android.EntryPointAccessors
-import dagger.hilt.components.SingletonComponent
 import tech.salroid.filmy.R
-import tech.salroid.filmy.data.local.db.entity.MovieDetails
-import tech.salroid.filmy.ui.home.MoviesRepository
+import com.webianks.filmy.core.domain.library.LibraryRepository
+import com.webianks.filmy.core.model.MediaDetails
+import com.webianks.filmy.core.model.MediaType
+import org.koin.mp.KoinPlatform
 import com.webianks.filmy.core.designsystem.theme.darkScheme
 import com.webianks.filmy.core.designsystem.theme.lightScheme
 
 class WatchlistWidget : GlanceAppWidget() {
 
-    @EntryPoint
-    @InstallIn(SingletonComponent::class)
-    interface WatchlistWidgetEntryPoint {
-        fun moviesRepository(): MoviesRepository
-    }
-
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val entryPoint = EntryPointAccessors.fromApplication(
-            context.applicationContext,
-            WatchlistWidgetEntryPoint::class.java
-        )
-        val repository = entryPoint.moviesRepository()
+        val library = KoinPlatform.getKoin().get<LibraryRepository>()
 
         provideContent {
             var watchlistWithBitmaps by remember { mutableStateOf<List<WatchlistItemData>>(emptyList()) }
 
             LaunchedEffect(Unit) {
-                repository.getWatchlist().collect { list ->
+                library.observeWatchlist().collect { list ->
                     val topItems = list.reversed().take(5)
                     val itemsWithBitmaps = topItems.map { item ->
                         val posterUrl = "https://image.tmdb.org/t/p/w185${item.posterPath}"
@@ -91,7 +79,7 @@ class WatchlistWidget : GlanceAppWidget() {
                     watchlist = watchlistWithBitmaps,
                     onItemClick = { data ->
                         val item = data.movie
-                        val uri = if (item.type == 1) {
+                        val uri = if (item.type == MediaType.TV) {
                             "http://tech.salroid.com/shows/${item.id}"
                         } else {
                             "http://tech.salroid.com/movies/${item.id}"
@@ -108,7 +96,7 @@ class WatchlistWidget : GlanceAppWidget() {
     }
 }
 
-data class WatchlistItemData(val movie: MovieDetails, val bitmap: Bitmap?)
+data class WatchlistItemData(val movie: MediaDetails, val bitmap: Bitmap?)
 
 @Composable
 fun WatchlistWidgetContent(
@@ -214,7 +202,7 @@ private fun WatchlistItem(
                 maxLines = 1
             )
             Text(
-                text = if (item.type == 1) context.getString(R.string.media_type_show) else context.getString(R.string.media_type_movie),
+                text = if (item.type == MediaType.TV) context.getString(R.string.media_type_show) else context.getString(R.string.media_type_movie),
                 style = TextStyle(
                     color = GlanceTheme.colors.onSecondaryContainer,
                     fontSize = 12.sp
@@ -232,7 +220,7 @@ private fun WatchlistItem(
                     actionRunCallback<MarkWatchedAction>(
                         actionParametersOf(
                             movieIdKey to item.id,
-                            movieTypeKey to item.type
+                            movieTypeKey to if (item.type == MediaType.TV) 1 else 0
                         )
                     )
                 )

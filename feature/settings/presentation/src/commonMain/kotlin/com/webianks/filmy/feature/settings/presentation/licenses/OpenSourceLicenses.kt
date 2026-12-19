@@ -33,14 +33,14 @@ internal val OpenSourceLicenses = listOf(
         url = "https://github.com/material-components/material-components-android/blob/master/LICENSE"
     ),
     OpenSourceLicense(
-        name = "Dagger Hilt",
+        name = "Koin",
         license = "Apache License 2.0",
-        url = "https://github.com/google/dagger/blob/master/LICENSE.txt"
+        url = "https://github.com/InsertKoinIO/koin/blob/main/LICENSE"
     ),
     OpenSourceLicense(
-        name = "Retrofit",
+        name = "Ktor",
         license = "Apache License 2.0",
-        url = "https://github.com/square/retrofit/blob/master/LICENSE.txt"
+        url = "https://github.com/ktorio/ktor/blob/main/LICENSE"
     ),
     OpenSourceLicense(
         name = "OkHttp",

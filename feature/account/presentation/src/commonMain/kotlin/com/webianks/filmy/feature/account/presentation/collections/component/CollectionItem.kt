@@ -1,6 +1,5 @@
-package tech.salroid.filmy.ui.collections.components
+package com.webianks.filmy.feature.account.presentation.collections.component
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,41 +8,48 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.dropShadow
-import androidx.compose.ui.graphics.shadow.Shadow
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.dropShadow
+import androidx.compose.ui.graphics.shadow.Shadow
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import tech.salroid.filmy.utility.toReadableDate
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import tech.salroid.filmy.R
-import tech.salroid.filmy.data.local.db.entity.MovieDetails
-import androidx.compose.ui.tooling.preview.Preview
-import tech.salroid.filmy.ui.theme.AppTheme
+import com.webianks.filmy.core.designsystem.resources.poster_error_placeholder
+import com.webianks.filmy.core.designsystem.theme.FilmyTheme
+import com.webianks.filmy.core.model.MediaDetails
+import com.webianks.filmy.core.model.MediaType
+import com.webianks.filmy.core.ui.ImageConfig
+import com.webianks.filmy.core.ui.formatReleaseDate
+import com.webianks.filmy.feature.account.presentation.resources.Res
+import com.webianks.filmy.feature.account.presentation.resources.badge_show
+import com.webianks.filmy.feature.account.presentation.resources.cd_open_details
+import com.webianks.filmy.feature.account.presentation.resources.movie_skeleton
+import com.webianks.filmy.feature.account.presentation.resources.remove_from_collection
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import com.webianks.filmy.core.designsystem.resources.Res as DesignRes
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun CollectionItem(
-    movie: MovieDetails,
+    item: MediaDetails,
     onClick: () -> Unit,
-    onLongClick: () -> Unit = {}
+    onLongClick: () -> Unit = {},
 ) {
     ElevatedCard(
         modifier = Modifier
@@ -62,9 +68,9 @@ fun CollectionItem(
             .clip(RoundedCornerShape(12.dp))
             .combinedClickable(
                 onClick = onClick,
-                onClickLabel = stringResource(R.string.cd_open_details),
+                onClickLabel = stringResource(Res.string.cd_open_details),
                 onLongClick = onLongClick,
-                onLongClickLabel = stringResource(R.string.remove_from_collection),
+                onLongClickLabel = stringResource(Res.string.remove_from_collection),
                 role = Role.Button
             )
             .semantics(mergeDescendants = true) {},
@@ -79,15 +85,15 @@ fun CollectionItem(
                 .fillMaxWidth()
         ) {
             AsyncImage(
-                model = stringResource(R.string.movie_poster_url, movie.posterPath ?: ""),
+                model = ImageConfig.BASE_URL + item.posterPath.orEmpty(),
                 contentDescription = null,
                 modifier = Modifier
                     .width(105.dp)
                     .height(150.dp)
                     .clip(RoundedCornerShape(8.dp)),
                 contentScale = ContentScale.Crop,
-                placeholder = painterResource(R.drawable.movie_skeleton),
-                error = painterResource(R.drawable.poster_error_placeholder)
+                placeholder = painterResource(Res.drawable.movie_skeleton),
+                error = painterResource(DesignRes.drawable.poster_error_placeholder)
             )
             Column(
                 modifier = Modifier
@@ -100,21 +106,21 @@ fun CollectionItem(
                 ) {
                     Text(
                         modifier = Modifier.weight(1f, fill = false),
-                        text = movie.title ?: "",
+                        text = item.title.orEmpty(),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
 
-                    if (movie.type == 1) {
+                    if (item.type == MediaType.TV) {
                         Spacer(modifier = Modifier.width(8.dp))
                         Surface(
                             color = MaterialTheme.colorScheme.secondaryContainer,
                             shape = RoundedCornerShape(4.dp)
                         ) {
                             Text(
-                                text = stringResource(R.string.badge_show),
+                                text = stringResource(Res.string.badge_show),
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
@@ -123,12 +129,12 @@ fun CollectionItem(
                     }
                 }
                 Text(
-                    text = movie.releaseDate?.toReadableDate() ?: "",
+                    text = item.releaseDate?.let(::formatReleaseDate).orEmpty(),
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.padding(top = 2.dp)
                 )
                 Text(
-                    text = movie.overview ?: "",
+                    text = item.overview.orEmpty(),
                     style = MaterialTheme.typography.bodyMedium,
                     maxLines = 4,
                     overflow = TextOverflow.Ellipsis,
@@ -144,10 +150,11 @@ fun CollectionItem(
 @Preview(showBackground = true)
 @Composable
 fun CollectionItemPreview() {
-    AppTheme {
+    FilmyTheme {
         CollectionItem(
-            movie = MovieDetails(
+            item = MediaDetails(
                 id = 1,
+                type = MediaType.MOVIE,
                 title = "SpiderMan: India?",
                 posterPath = "",
                 releaseDate = "2023-01-22",
@@ -161,15 +168,15 @@ fun CollectionItemPreview() {
 @Preview(showBackground = true)
 @Composable
 fun CollectionItemTvPreview() {
-    AppTheme {
+    FilmyTheme {
         CollectionItem(
-            movie = MovieDetails(
+            item = MediaDetails(
                 id = 1,
+                type = MediaType.TV,
                 title = "Breaking Bad",
                 posterPath = "",
                 releaseDate = "2008-01-20",
-                overview = "High school chemistry teacher Walter White is diagnosed with inoperable lung cancer. He turns to manufacturing and selling methamphetamine in order to secure his family's financial future.",
-                type = 1
+                overview = "High school chemistry teacher Walter White is diagnosed with inoperable lung cancer. He turns to manufacturing and selling methamphetamine in order to secure his family's financial future."
             ),
             onClick = {}
         )

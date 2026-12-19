@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favourite">देखा गया</string>
+    <string name="watchlist">वॉचलिस्ट</string>
+    <string name="syncing_tmdb_account">आपके TMDB खाते से समन्वयित हो रहा है…</string>
+    <string name="your_fav_movies_appear_here">आपकी देखी गई फ़िल्में/शो यहाँ दिखाई देंगे।</string>
+    <string name="your_watchlist_movies_appear_here">आपकी वॉचलिस्ट यहाँ दिखाई देगी।</string>
+    <string name="remove_from_collection">संग्रह से हटाएं</string>
+    <string name="remove_fav_message">क्या आप वाकई इस फ़िल्म को अपनी देखी गई सूची से हटाना चाहते हैं?</string>
+    <string name="remove_watchlist_message">क्या आप वाकई इस फ़िल्म को अपनी वॉचलिस्ट से हटाना चाहते हैं?</string>
+    <string name="remove">हटाएं</string>
+    <string name="badge_show">शो</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="cd_open_details">विवरण खोलें</string>
+</resources>

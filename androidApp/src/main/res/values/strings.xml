@@ -23,11 +23,6 @@
     <string name="app_share_link" translatable="false">https://play.google.com/store/apps/details?id=tech.salroid.filmy</string>
 
     <string name="crew">Crew</string>
-    <string name="watchlist">Watch List</string>
-    <string name="favourite">Watched</string>
-    <string name="your_fav_movies_appear_here">Your watched movies/shows will appear here.</string>
-    <string name="your_watchlist_movies_appear_here">Your watchlist appears here.</string>
-    <string name="syncing_tmdb_account">Syncing with your TMDB account…</string>
 
     <!-- About activity -->
 
@@ -96,9 +91,6 @@
     <string name="tv_label_top_rated">Top Rated</string>
     <string name="label_top_rated">Top Rated</string>
 
-    <string name="remove_from_collection">Remove from collection</string>
-    <string name="remove_fav_message">Are you sure you want to remove this movie from your watched list?</string>
-    <string name="remove_watchlist_message">Are you sure you want to remove this movie from your watchlist?</string>
     <string name="cancel">Cancel</string>
 
     <string name="where_to_watch">Where to Watch</string>

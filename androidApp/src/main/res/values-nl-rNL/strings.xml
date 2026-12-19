@@ -11,13 +11,9 @@
 
 
     <string name="crew">Crew</string>
-    <string name="favourite">Bekeken</string>
-    <string name="your_fav_movies_appear_here">Je bekeken films/series verschijnen hier.</string>
-    <string name="your_watchlist_movies_appear_here">Je kijklijst verschijnt hier.</string>
 
     <!-- Added by translation pass -->
     <string name="back">Terug</string>
-    <string name="syncing_tmdb_account">Synchroniseren met je TMDB-account…</string>
     <string name="plus_more">+ Meer</string>
     <string name="discover_movies_title">Films ontdekken</string>
     <string name="discover_shows_title">Series ontdekken</string>
@@ -67,9 +63,6 @@
     <string name="tv_label_on_tv">Op tv</string>
     <string name="tv_label_top_rated">Best beoordeeld</string>
     <string name="label_top_rated">Best beoordeeld</string>
-    <string name="remove_from_collection">Verwijderen uit collectie</string>
-    <string name="remove_fav_message">Weet je zeker dat je deze film wilt verwijderen uit je bekeken lijst?</string>
-    <string name="remove_watchlist_message">Weet je zeker dat je deze film wilt verwijderen uit je kijklijst?</string>
     <string name="cancel">Annuleren</string>
     <string name="where_to_watch">Waar te kijken</string>
     <string name="people">Personen</string>
@@ -128,7 +121,6 @@
     <string name="cd_show_poster">Serieposter van %1$s</string>
     <string name="cd_play_trailer">Trailer afspelen</string>
     <string name="cd_read_full_overview">Volledige samenvatting lezen</string>
-    <string name="watchlist">Kijklijst</string>
     <string name="tab_movies">Films</string>
     <string name="tab_shows">Series</string>
     <string name="tab_collection">Collectie</string>

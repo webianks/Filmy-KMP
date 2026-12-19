@@ -12,13 +12,9 @@
 
 
     <string name="crew">Equipo</string>
-    <string name="favourite">Vistas</string>
-    <string name="your_fav_movies_appear_here">Tus películas/series vistas aparecerán aquí.</string>
-    <string name="your_watchlist_movies_appear_here">Tu lista de seguimiento aparece aquí.</string>
 
     <!-- Added by translation pass -->
     <string name="back">Atrás</string>
-    <string name="syncing_tmdb_account">Sincronizando con tu cuenta de TMDB…</string>
     <string name="plus_more">+ Más</string>
     <string name="discover_movies_title">Descubrir películas</string>
     <string name="discover_shows_title">Descubrir series</string>
@@ -68,9 +64,6 @@
     <string name="tv_label_on_tv">En TV</string>
     <string name="tv_label_top_rated">Mejor valoradas</string>
     <string name="label_top_rated">Mejor valoradas</string>
-    <string name="remove_from_collection">Quitar de la colección</string>
-    <string name="remove_fav_message">¿Seguro que quieres quitar esta película de tu lista de vistas?</string>
-    <string name="remove_watchlist_message">¿Seguro que quieres quitar esta película de tu lista de seguimiento?</string>
     <string name="cancel">Cancelar</string>
     <string name="where_to_watch">Dónde ver</string>
     <string name="people">Personas</string>
@@ -129,7 +122,6 @@
     <string name="cd_show_poster">Póster de la serie %1$s</string>
     <string name="cd_play_trailer">Reproducir tráiler</string>
     <string name="cd_read_full_overview">Leer sinopsis completa</string>
-    <string name="watchlist">Lista de seguimiento</string>
     <string name="tab_movies">Películas</string>
     <string name="tab_shows">Series</string>
     <string name="tab_collection">Colección</string>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favourite">Gesehen</string>
+    <string name="watchlist">Merkliste</string>
+    <string name="syncing_tmdb_account">Synchronisiere mit Ihrem TMDB-Konto…</string>
+    <string name="your_fav_movies_appear_here">Ihre gesehenen Filme/Serien werden hier angezeigt.</string>
+    <string name="your_watchlist_movies_appear_here">Ihre Merkliste erscheint hier.</string>
+    <string name="remove_from_collection">Aus der Sammlung entfernen</string>
+    <string name="remove_fav_message">Möchten Sie diesen Film wirklich aus Ihrer Liste gesehener Filme entfernen?</string>
+    <string name="remove_watchlist_message">Möchten Sie diesen Film wirklich aus Ihrer Merkliste entfernen?</string>
+    <string name="remove">Entfernen</string>
+    <string name="badge_show">SERIE</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="cd_open_details">Details öffnen</string>
+</resources>

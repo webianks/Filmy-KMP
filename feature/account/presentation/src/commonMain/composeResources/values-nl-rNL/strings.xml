@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favourite">Bekeken</string>
+    <string name="watchlist">Kijklijst</string>
+    <string name="syncing_tmdb_account">Synchroniseren met je TMDB-account…</string>
+    <string name="your_fav_movies_appear_here">Je bekeken films/series verschijnen hier.</string>
+    <string name="your_watchlist_movies_appear_here">Je kijklijst verschijnt hier.</string>
+    <string name="remove_from_collection">Verwijderen uit collectie</string>
+    <string name="remove_fav_message">Weet je zeker dat je deze film wilt verwijderen uit je bekeken lijst?</string>
+    <string name="remove_watchlist_message">Weet je zeker dat je deze film wilt verwijderen uit je kijklijst?</string>
+    <string name="remove">Verwijderen</string>
+    <string name="badge_show">SERIE</string>
+    <string name="cancel">Annuleren</string>
+    <string name="cd_open_details">Details openen</string>
+</resources>

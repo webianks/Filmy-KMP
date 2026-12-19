@@ -137,12 +137,14 @@ object AppModule {
     @Provides
     @Singleton
     fun provideMoviesDatabase(@ApplicationContext appContext: Context): FilmyDatabase {
+        // The same name core:database opens it under, so multi-instance invalidation pairs them.
         return Room.databaseBuilder(
             appContext,
             FilmyDatabase::class.java,
-            "filmy"
+            appContext.getDatabasePath("filmy").absolutePath
         )
             .addMigrations(MIGRATION_2_4, MIGRATION_4_5)
+            .enableMultiInstanceInvalidation()
             .build()
     }
 

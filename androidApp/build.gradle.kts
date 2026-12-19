@@ -103,6 +103,7 @@ dependencies {
     // Screens already moved, called from AppNavHost until navigation moves into shared.
     implementation(project(":core:model"))
     implementation(project(":core:datastore"))
+    implementation(project(":core:domain"))
     implementation(project(":core:ui"))
     implementation(project(":feature:account:presentation"))
     implementation(project(":feature:details:presentation"))

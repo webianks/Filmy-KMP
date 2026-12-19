@@ -12,13 +12,9 @@
 
 
     <string name="crew">क्रू</string>
-    <string name="favourite">देखा गया</string>
-    <string name="your_fav_movies_appear_here">आपकी देखी गई फ़िल्में/शो यहाँ दिखाई देंगे।</string>
-    <string name="your_watchlist_movies_appear_here">आपकी वॉचलिस्ट यहाँ दिखाई देगी।</string>
 
     <!-- Added by translation pass -->
     <string name="back">वापस</string>
-    <string name="syncing_tmdb_account">आपके TMDB खाते से समन्वयित हो रहा है…</string>
     <string name="plus_more">+ अधिक</string>
     <string name="discover_movies_title">फ़िल्में खोजें</string>
     <string name="discover_shows_title">शो खोजें</string>
@@ -68,9 +64,6 @@
     <string name="tv_label_on_tv">टीवी पर</string>
     <string name="tv_label_top_rated">शीर्ष रेटेड</string>
     <string name="label_top_rated">शीर्ष रेटेड</string>
-    <string name="remove_from_collection">संग्रह से हटाएं</string>
-    <string name="remove_fav_message">क्या आप वाकई इस फ़िल्म को अपनी देखी गई सूची से हटाना चाहते हैं?</string>
-    <string name="remove_watchlist_message">क्या आप वाकई इस फ़िल्म को अपनी वॉचलिस्ट से हटाना चाहते हैं?</string>
     <string name="cancel">रद्द करें</string>
     <string name="where_to_watch">कहाँ देखें</string>
     <string name="people">लोग</string>
@@ -129,7 +122,6 @@
     <string name="cd_show_poster">%1$s शो पोस्टर</string>
     <string name="cd_play_trailer">ट्रेलर चलाएं</string>
     <string name="cd_read_full_overview">पूरा विवरण पढ़ें</string>
-    <string name="watchlist">वॉचलिस्ट</string>
     <string name="tab_movies">फ़िल्में</string>
     <string name="tab_shows">शो</string>
     <string name="tab_collection">संग्रह</string>

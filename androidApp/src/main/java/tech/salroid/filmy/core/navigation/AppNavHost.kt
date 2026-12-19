@@ -15,9 +15,9 @@ import androidx.navigation.compose.navigation
 import androidx.navigation.navArgument
 import androidx.navigation.navDeepLink
 import tech.salroid.filmy.ui.account.AccountScreen
-import tech.salroid.filmy.ui.collections.CollectionScreen
 import tech.salroid.filmy.ui.discover.DiscoverRoute
 import com.webianks.filmy.core.model.MediaType
+import com.webianks.filmy.feature.account.presentation.collections.CollectionScreen
 import com.webianks.filmy.feature.details.presentation.franchise.FranchiseScreen
 import com.webianks.filmy.feature.details.presentation.gallery.GalleryScreen
 import com.webianks.filmy.feature.details.presentation.reviews.ReviewsScreen
@@ -280,16 +280,17 @@ private fun NavGraphBuilder.collectionGraph(navController: NavHostController, bo
     ) {
         composable(AppRoute.Collection.route) {
             CollectionScreen(
+                onItemClick = { id, type ->
+                    if (type == MediaType.TV) {
+                        navController.navigate(AppRoute.ShowDetails.create(id))
+                    } else {
+                        navController.navigate(AppRoute.MovieDetails.create(id))
+                    }
+                },
                 modifier = Modifier
                     .navigationBarsPadding()
-                    .padding(bottom = bottomPadding)
-            ) { id, type ->
-                if (type == 1) {
-                    navController.navigate(AppRoute.ShowDetails.create(id))
-                } else {
-                    navController.navigate(AppRoute.MovieDetails.create(id))
-                }
-            }
+                    .padding(bottom = bottomPadding),
+            )
         }
     }
 }

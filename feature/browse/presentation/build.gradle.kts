@@ -5,6 +5,10 @@ plugins {
 
 kotlin {
     sourceSets {
+        commonMain.dependencies {
+            implementation(libs.androidx.paging.compose)
+            implementation(libs.kotlinx.datetime)
+        }
         commonTest.dependencies {
             implementation(libs.kotlinx.coroutines.test.kmp)
         }

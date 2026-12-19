@@ -106,6 +106,7 @@ dependencies {
     implementation(project(":core:domain"))
     implementation(project(":core:ui"))
     implementation(project(":feature:account:presentation"))
+    implementation(project(":feature:browse:presentation"))
     implementation(project(":feature:details:presentation"))
     implementation(project(":feature:people:presentation"))
     implementation(project(":feature:settings:presentation"))

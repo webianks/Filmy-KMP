@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discover_movies_title">Films ontdekken</string>
+    <string name="discover_shows_title">Series ontdekken</string>
+    <string name="discover_filters">Filters</string>
+    <string name="discover_genre_label">Genre</string>
+    <string name="discover_year_label">Jaar</string>
+    <string name="discover_any_year">Elk jaar</string>
+    <string name="discover_sort_label">Sorteren op</string>
+    <string name="discover_min_rating_label">Minimale beoordeling</string>
+    <string name="discover_reset">Resetten</string>
+    <string name="discover_apply">Toepassen</string>
+    <string name="discover_no_results">Geen resultaten gevonden</string>
+    <string name="discover_sort_popularity">Meest populair</string>
+    <string name="discover_sort_rating">Best beoordeeld</string>
+    <string name="discover_sort_newest">Nieuwste</string>
+    <string name="discover_sort_oldest">Oudste</string>
+    <string name="cd_movie_poster">Filmposter van %1$s</string>
+    <string name="cd_show_poster">Serieposter van %1$s</string>
+</resources>

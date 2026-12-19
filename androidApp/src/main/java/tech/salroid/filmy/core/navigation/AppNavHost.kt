@@ -17,9 +17,9 @@ import androidx.navigation.navArgument
 import androidx.navigation.navDeepLink
 import tech.salroid.filmy.ui.account.AccountScreen
 import tech.salroid.filmy.ui.home.rememberLoginLauncher
-import tech.salroid.filmy.ui.discover.DiscoverRoute
 import com.webianks.filmy.core.model.MediaType
 import com.webianks.filmy.feature.account.presentation.collections.CollectionScreen
+import com.webianks.filmy.feature.browse.presentation.discover.DiscoverScreen
 import com.webianks.filmy.feature.account.presentation.lists.ListDetailsScreen
 import com.webianks.filmy.feature.account.presentation.lists.MyListsScreen
 import com.webianks.filmy.feature.details.presentation.franchise.FranchiseScreen
@@ -440,17 +440,18 @@ private fun NavGraphBuilder.commonScreens(navController: NavHostController) {
         val isTv = backStackEntry.arguments?.getBoolean("isTv") ?: false
         val keywordId = backStackEntry.arguments?.getInt("keywordId")?.takeIf { it != -1 }
         val keywordName = backStackEntry.arguments?.getString("keywordName")
-        DiscoverRoute(
-            isTv = isTv,
+        DiscoverScreen(
+            type = if (isTv) MediaType.TV else MediaType.MOVIE,
             keywordId = keywordId,
             keywordName = keywordName,
-            onBackClick = { navController.popBackStack() },
-            onMovieClick = { id ->
-                navController.navigate(AppRoute.MovieDetails.create(id))
+            onItemClick = { id, type ->
+                if (type == MediaType.TV) {
+                    navController.navigate(AppRoute.ShowDetails.create(id))
+                } else {
+                    navController.navigate(AppRoute.MovieDetails.create(id))
+                }
             },
-            onShowClick = { id ->
-                navController.navigate(AppRoute.ShowDetails.create(id))
-            }
+            onBackClick = { navController.popBackStack() }
         )
     }
 

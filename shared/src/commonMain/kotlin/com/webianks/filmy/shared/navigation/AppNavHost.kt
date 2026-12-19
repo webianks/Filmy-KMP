@@ -1,5 +1,15 @@
 package com.webianks.filmy.shared.navigation
 
+import androidx.compose.animation.AnimatedContentScope
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.FastOutLinearInEasing
+import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -39,6 +49,31 @@ import com.webianks.filmy.feature.settings.presentation.licenses.LicensesScreen
 import com.webianks.filmy.shared.account.AccountTab
 
 private const val DEEP_LINK_URI = "http://tech.salroid.com"
+
+private val TabRoutes = TopLevelDestinations.map { it.startDestinationRoute }.toSet()
+
+// Tabs fade through each other: the old one is gone before the new one fades in, so their
+// content never shows through one another, as the default crossfade (Android) and push (iOS) do.
+private val TabExit: ExitTransition = fadeOut(tween(durationMillis = 90, easing = FastOutLinearInEasing))
+private val TabEnter: EnterTransition =
+    fadeIn(tween(durationMillis = 210, delayMillis = 90, easing = LinearOutSlowInEasing)) +
+        scaleIn(tween(durationMillis = 210, delayMillis = 90, easing = LinearOutSlowInEasing), initialScale = 0.92f)
+
+private fun AnimatedContentTransitionScope<NavBackStackEntry>.isTabSwitch(): Boolean =
+    initialState.destination.route in TabRoutes && targetState.destination.route in TabRoutes
+
+// A tab's root screen. Null leaves any other navigation to the NavHost's own transitions.
+private fun NavGraphBuilder.tabComposable(
+    route: String,
+    content: @Composable AnimatedContentScope.(NavBackStackEntry) -> Unit,
+) = composable(
+    route = route,
+    enterTransition = { if (isTabSwitch()) TabEnter else null },
+    exitTransition = { if (isTabSwitch()) TabExit else null },
+    popEnterTransition = { if (isTabSwitch()) TabEnter else null },
+    popExitTransition = { if (isTabSwitch()) TabExit else null },
+    content = content,
+)
 
 @Composable
 internal fun AppNavHost(
@@ -91,7 +126,7 @@ private fun NavGraphBuilder.moviesGraph(
         startDestination = AppRoute.Movies.route,
         route = AppRoute.MoviesGraph.route
     ) {
-        composable(AppRoute.Movies.route) {
+        tabComposable(AppRoute.Movies.route) {
             MoviesScreen(
                 modifier = Modifier
                     .navigationBarsPadding()
@@ -160,7 +195,7 @@ private fun NavGraphBuilder.showsGraph(
         route = AppRoute.ShowsGraph.route,
         startDestination = AppRoute.Shows.route
     ) {
-        composable(AppRoute.Shows.route) {
+        tabComposable(AppRoute.Shows.route) {
             ShowsScreen(
                 modifier = Modifier
                     .navigationBarsPadding()
@@ -221,7 +256,7 @@ private fun NavGraphBuilder.collectionGraph(navController: NavHostController, bo
         route = AppRoute.CollectionGraph.route,
         startDestination = AppRoute.Collection.route
     ) {
-        composable(AppRoute.Collection.route) {
+        tabComposable(AppRoute.Collection.route) {
             CollectionScreen(
                 onItemClick = { id, type ->
                     if (type == MediaType.TV) {
@@ -243,7 +278,7 @@ private fun NavGraphBuilder.accountGraph(navController: NavHostController, botto
         route = AppRoute.AccountGraph.route,
         startDestination = AppRoute.Account.route
     ) {
-        composable(AppRoute.Account.route) {
+        tabComposable(AppRoute.Account.route) {
             AccountTab(
                 modifier = Modifier
                     .navigationBarsPadding()

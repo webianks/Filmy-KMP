@@ -10,4 +10,5 @@
     <string name="error_no_internet">इंटरनेट कनेक्शन नहीं है। अपना नेटवर्क जांचें और फिर से कोशिश करें।</string>
     <string name="error_server">हमारी ओर से कुछ गड़बड़ी हुई। कृपया बाद में फिर से कोशिश करें।</string>
     <string name="error_generic">कुछ गड़बड़ी हुई। कृपया फिर से कोशिश करें।</string>
+    <string name="website">वेबसाइट</string>
 </resources>

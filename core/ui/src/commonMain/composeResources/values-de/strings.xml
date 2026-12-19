@@ -10,4 +10,5 @@
     <string name="error_no_internet">Keine Internetverbindung. Überprüfen Sie Ihr Netzwerk und versuchen Sie es erneut.</string>
     <string name="error_server">Bei uns ist etwas schiefgelaufen. Bitte versuchen Sie es später erneut.</string>
     <string name="error_generic">Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.</string>
+    <string name="website">Webseite</string>
 </resources>

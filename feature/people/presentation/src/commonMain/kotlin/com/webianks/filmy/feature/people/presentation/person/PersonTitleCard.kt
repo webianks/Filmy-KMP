@@ -1,6 +1,5 @@
-package tech.salroid.filmy.ui.cast_crew
+package com.webianks.filmy.feature.people.presentation.person
 
-import android.graphics.drawable.BitmapDrawable
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -23,9 +22,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -35,6 +31,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
@@ -49,139 +46,85 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.palette.graphics.Palette
-import coil3.asDrawable
 import coil3.compose.AsyncImage
-import coil3.request.ImageRequest
-import coil3.request.allowHardware
-import tech.salroid.filmy.R
-import tech.salroid.filmy.data.local.model.CastCrewDetailsResponse
-import tech.salroid.filmy.ui.common.shiftedUntil
-import tech.salroid.filmy.ui.theme.AppTheme
-import tech.salroid.filmy.ui.theme.titleFontFamily
-import tech.salroid.filmy.ui.common.personRoleLabel
-import tech.salroid.filmy.utility.toReadableDate
-import java.util.Calendar
-import java.util.GregorianCalendar
+import com.webianks.filmy.core.designsystem.icon.FilmyIcons
+import com.webianks.filmy.core.designsystem.icon.Person
+import com.webianks.filmy.core.designsystem.theme.FilmyTheme
+import com.webianks.filmy.core.ui.formatReleaseDate
+import com.webianks.filmy.feature.people.domain.PersonDetails
+import com.webianks.filmy.feature.people.presentation.component.personRoleLabel
+import com.webianks.filmy.feature.people.presentation.resources.Res
+import com.webianks.filmy.feature.people.presentation.resources.person_age
+import com.webianks.filmy.feature.people.presentation.resources.person_birthplace
+import com.webianks.filmy.feature.people.presentation.resources.person_born
+import com.webianks.filmy.feature.people.presentation.resources.person_credits
+import com.webianks.filmy.feature.people.presentation.resources.person_died
+import kotlinx.coroutines.launch
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.todayIn
+import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
+import kotlin.time.Clock
 
-// The card is always a dark screen with light billing, whatever its hue.
-private const val MAX_BACKGROUND_LUMINANCE = 0.08f
-private const val MIN_ACCENT_LUMINANCE = 0.45f
 private const val COLOR_SHIFT_DURATION_MS = 400
 private val RULE_STROKE_WIDTH = 1.dp
 private val RULE_DASH_LENGTH = 4.dp
 private val RULE_DASH_GAP = 4.dp
 
-/**
- * The day ages are counted up to; null means today. Previews pin it to
- * [PreviewAgeReferenceDate] so their screenshots don't change on a birthday.
- */
-internal val LocalAgeReferenceDate = staticCompositionLocalOf<Calendar?> { null }
+// The day ages are counted up to; null means today. Previews pin it so their screenshots
+// don't change on a birthday.
+internal val LocalAgeReferenceDate = staticCompositionLocalOf<LocalDate?> { null }
 
-/** A fixed "today" for previews: 1 June 2026. */
-internal val PreviewAgeReferenceDate: Calendar
-    get() = GregorianCalendar(2026, Calendar.JUNE, 1)
-
-internal data class TitleCardColors(
-    val background: Color,
-    val text: Color,
-    val accent: Color
-) {
-    val mutedText: Color get() = text.copy(alpha = 0.65f)
-
-    // The backdrop deepens towards the bottom edge, like light falling off a screen.
-    val backgroundEdge: Color get() = lerp(background, Color.Black, 0.35f)
-}
-
-/**
- * The fallback look, in the app's blue, for when the portrait can't supply
- * colours of its own (no photo, failed load). The scheme's primary container pair is
- * the same deep blue / pale blue in light and dark, just with the roles
- * swapped, so the darker one is always the backdrop and the lighter one the
- * text. Same idea for the accent.
- */
-internal fun ColorScheme.titleCardColors() = TitleCardColors(
-    background = minOf(primaryContainer, onPrimaryContainer, compareBy { it.luminance() }),
-    text = maxOf(primaryContainer, onPrimaryContainer, compareBy { it.luminance() }),
-    accent = maxOf(primary, inversePrimary, compareBy { it.luminance() })
-)
-
-/**
- * Colours drawn from the portrait itself, the way the details screen tints
- * itself from its banner. Null when the palette has nothing to offer.
- */
-internal fun Palette.titleCardColors(): TitleCardColors? {
-    val backgroundSwatch = darkMutedSwatch ?: darkVibrantSwatch ?: mutedSwatch ?: dominantSwatch
-        ?: return null
-    val accentSwatch = lightVibrantSwatch ?: vibrantSwatch ?: lightMutedSwatch ?: backgroundSwatch
-
-    val accent = Color(accentSwatch.rgb).shiftedUntil(Color.White) { it.luminance() >= MIN_ACCENT_LUMINANCE }
-    return TitleCardColors(
-        background = Color(backgroundSwatch.rgb).shiftedUntil(Color.Black) { it.luminance() <= MAX_BACKGROUND_LUMINANCE },
-        text = lerp(Color.White, accent, 0.2f),
-        accent = accent
-    )
-}
+internal val PreviewAgeReferenceDate = LocalDate(2026, 6, 1)
 
 internal val PersonTitleCardShape = RoundedCornerShape(24.dp)
-// Widescreen, like the frame the title card would be projected on.
+
+// Widescreen, like the frame a title card is projected on.
 internal const val PersonTitleCardAspectRatio = 16f / 9f
 internal val PersonTitleCardMaxWidth = 560.dp
 
-/**
- * The person's header, laid out like a film title card: their portrait on one
- * side fading into black, and their name and vital details billed beside it.
- */
+// The person's header, laid out like a film title card: their portrait fading into black on
+// one side, their name and vital details billed beside it.
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun PersonTitleCard(
-    member: CastCrewDetailsResponse,
+internal fun PersonTitleCard(
+    person: PersonDetails,
     creditCount: Int,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
-    val context = LocalContext.current
     val scheme = MaterialTheme.colorScheme
+    val scope = rememberCoroutineScope()
     val fallbackColors = remember(scheme) { scheme.titleCardColors() }
-    // Previews and screenshot tests render a single frame and never load the
-    // portrait, so they start settled on the fallback.
+    // Previews never load the portrait, so they start settled on the fallback.
     val startSettled = LocalInspectionMode.current
 
-    // Null until the portrait has either supplied its palette or failed to
-    // load. Until then the card is a plain placeholder in the theme's surface
-    // colour, so it never flashes one set of colours before another.
-    var resolvedColors by remember(member.profilePath, fallbackColors) {
+    // Null until the portrait has given its colours or failed to load, so the card never
+    // flashes one set of colours before another.
+    var resolvedColors by remember(person.profilePath, fallbackColors) {
         mutableStateOf(if (startSettled) fallbackColors else null)
     }
     val colors = resolvedColors ?: fallbackColors
-    // No photo to show: the portrait side becomes a tinted panel with a
-    // silhouette, in the card's own colours.
-    var portraitMissing by remember(member.profilePath) { mutableStateOf(startSettled) }
+    var portraitMissing by remember(person.profilePath) { mutableStateOf(startSettled) }
     val placeholderColor = scheme.surfaceContainerHigh
     val colorShift = tween<Color>(COLOR_SHIFT_DURATION_MS)
     val backdropTop by animateColorAsState(
-        if (resolvedColors == null) placeholderColor else colors.background, colorShift, label = "card_backdrop_top"
+        if (resolvedColors == null) placeholderColor else colors.background, colorShift, label = "card_backdrop_top",
     )
     val backdropBottom by animateColorAsState(
-        if (resolvedColors == null) placeholderColor else colors.backgroundEdge, colorShift, label = "card_backdrop_bottom"
+        if (resolvedColors == null) placeholderColor else colors.backgroundEdge, colorShift, label = "card_backdrop_bottom",
     )
 
-    // Plays once the colours are known: the portrait settles from a slight
-    // zoom while the billing slides in.
-    val reveal = remember(member.profilePath) { Animatable(if (startSettled) 1f else 0f) }
+    val reveal = remember(person.profilePath) { Animatable(if (startSettled) 1f else 0f) }
     val isResolved = resolvedColors != null
     LaunchedEffect(isResolved) {
         if (isResolved) {
@@ -189,20 +132,11 @@ fun PersonTitleCard(
         }
     }
 
-    val portraitRequest = remember(member.profilePath) {
-        ImageRequest.Builder(context)
-            .data("https://image.tmdb.org/t/p/w500${member.profilePath}")
-            // Palette needs to read the pixels, which a hardware bitmap doesn't allow.
-            .allowHardware(false)
-            .build()
-    }
-
     Row(
         modifier = modifier
             .widthIn(max = PersonTitleCardMaxWidth)
             .fillMaxWidth()
-            // At least 16:9, growing taller only if the billing needs it (long
-            // names, large font sizes) rather than clipping it.
+            // At least 16:9, taller only when the billing needs it.
             .layout { measurable, constraints ->
                 val minHeight = (constraints.maxWidth / PersonTitleCardAspectRatio).roundToInt()
                 val placeable = measurable.measure(constraints.copy(minHeight = minHeight))
@@ -211,26 +145,24 @@ fun PersonTitleCard(
             .height(IntrinsicSize.Min)
             .clip(PersonTitleCardShape)
             .background(Brush.verticalGradient(listOf(backdropTop, backdropBottom)))
-            .semantics(mergeDescendants = true) {}
+            .semantics(mergeDescendants = true) {},
     ) {
         Box(
             modifier = Modifier
                 .weight(0.36f)
                 .fillMaxHeight()
                 .clipToBounds()
-                // Fades the portrait itself out towards the billing, so the
-                // card's backdrop shows through without a seam.
                 .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
                 .drawWithContent {
                     drawContent()
                     drawRect(
                         brush = Brush.horizontalGradient(0.5f to Color.Black, 1f to Color.Transparent),
-                        blendMode = BlendMode.DstIn
+                        blendMode = BlendMode.DstIn,
                     )
-                }
+                },
         ) {
             AsyncImage(
-                model = portraitRequest,
+                model = "https://image.tmdb.org/t/p/w500${person.profilePath}",
                 contentDescription = null,
                 modifier = Modifier
                     .fillMaxSize()
@@ -246,16 +178,11 @@ fun PersonTitleCard(
                     portraitMissing = true
                     resolvedColors = fallbackColors
                 },
-                onSuccess = { imageState ->
-                    val drawable = imageState.result.image.asDrawable(context.resources)
-                    if (drawable is BitmapDrawable) {
-                        Palette.from(drawable.bitmap).generate { palette ->
-                            resolvedColors = palette?.titleCardColors() ?: fallbackColors
-                        }
-                    } else {
-                        resolvedColors = fallbackColors
+                onSuccess = { state ->
+                    scope.launch {
+                        resolvedColors = portraitColors(state.result.image) ?: fallbackColors
                     }
-                }
+                },
             )
             if (portraitMissing) {
                 Box(
@@ -263,13 +190,13 @@ fun PersonTitleCard(
                         .fillMaxSize()
                         .graphicsLayer { alpha = reveal.value }
                         .background(colors.accent.copy(alpha = 0.12f)),
-                    contentAlignment = Alignment.Center
+                    contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Person,
+                        imageVector = FilmyIcons.Person,
                         contentDescription = null,
                         modifier = Modifier.fillMaxWidth(0.5f).aspectRatio(1f),
-                        tint = colors.accent.copy(alpha = 0.6f)
+                        tint = colors.accent.copy(alpha = 0.6f),
                     )
                 }
             }
@@ -284,30 +211,30 @@ fun PersonTitleCard(
                     alpha = reveal.value
                     translationX = (1f - reveal.value) * 24.dp.toPx()
                 },
-            verticalArrangement = Arrangement.Center
+            verticalArrangement = Arrangement.Center,
         ) {
-            member.knownForDepartment?.takeIf { it.isNotBlank() }?.let { department ->
+            person.knownForDepartment?.takeIf { it.isNotBlank() }?.let { department ->
                 Text(
                     text = personRoleLabel(department).uppercase(),
                     style = MaterialTheme.typography.labelSmall,
                     letterSpacing = 3.sp,
                     color = colors.accent,
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
                 )
                 Spacer(modifier = Modifier.height(4.dp))
             }
 
             Text(
-                text = member.name.orEmpty().uppercase(),
-                fontFamily = titleFontFamily,
+                text = person.name.uppercase(),
+                fontFamily = MaterialTheme.typography.titleLarge.fontFamily,
                 fontWeight = FontWeight.Bold,
                 fontSize = 24.sp,
                 lineHeight = 26.sp,
                 letterSpacing = 1.sp,
                 color = colors.text,
                 maxLines = 2,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
             )
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -315,7 +242,7 @@ fun PersonTitleCard(
             Canvas(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(RULE_STROKE_WIDTH)
+                    .height(RULE_STROKE_WIDTH),
             ) {
                 drawLine(
                     color = ruleColor,
@@ -323,40 +250,40 @@ fun PersonTitleCard(
                     end = Offset(size.width, size.height / 2),
                     strokeWidth = size.height,
                     pathEffect = PathEffect.dashPathEffect(
-                        floatArrayOf(RULE_DASH_LENGTH.toPx(), RULE_DASH_GAP.toPx())
-                    )
+                        floatArrayOf(RULE_DASH_LENGTH.toPx(), RULE_DASH_GAP.toPx()),
+                    ),
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
 
-            val birthday = member.birthday?.takeIf { it.isNotBlank() }
-            val deathday = member.deathday?.takeIf { it.isNotBlank() }
+            val birthday = person.birthday?.takeIf { it.isNotBlank() }
+            val deathday = person.deathday?.takeIf { it.isNotBlank() }
             val ageReferenceDate = LocalAgeReferenceDate.current
             val age = remember(birthday, deathday, ageReferenceDate) {
-                ageInYears(birthday, deathday, ageReferenceDate ?: Calendar.getInstance())
+                ageInYears(birthday, deathday, ageReferenceDate ?: Clock.System.todayIn(TimeZone.currentSystemDefault()))
             }
 
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
+                verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 birthday?.let {
-                    BillingFact(stringResource(R.string.person_born), it.toReadableDate(), colors)
+                    BillingFact(stringResource(Res.string.person_born), it.readableDate(), colors)
                 }
                 deathday?.let {
-                    BillingFact(stringResource(R.string.person_died), it.toReadableDate(), colors)
+                    BillingFact(stringResource(Res.string.person_died), it.readableDate(), colors)
                 }
                 age?.let {
-                    BillingFact(stringResource(R.string.person_age), it.toString(), colors)
+                    BillingFact(stringResource(Res.string.person_age), it.toString(), colors)
                 }
                 if (creditCount > 0) {
-                    BillingFact(stringResource(R.string.person_credits), creditCount.toString(), colors)
+                    BillingFact(stringResource(Res.string.person_credits), creditCount.toString(), colors)
                 }
             }
 
-            member.placeOfBirth?.takeIf { it.isNotBlank() }?.let { place ->
+            person.placeOfBirth?.takeIf { it.isNotBlank() }?.let { place ->
                 Spacer(modifier = Modifier.height(6.dp))
-                BillingFact(stringResource(R.string.person_birthplace), place, colors)
+                BillingFact(stringResource(Res.string.person_birthplace), place, colors)
             }
         }
     }
@@ -371,7 +298,7 @@ private fun BillingFact(label: String, value: String, colors: TitleCardColors) {
             fontSize = 9.sp,
             letterSpacing = 1.5.sp,
             color = colors.mutedText,
-            maxLines = 1
+            maxLines = 1,
         )
         Text(
             text = value,
@@ -381,47 +308,43 @@ private fun BillingFact(label: String, value: String, colors: TitleCardColors) {
             fontWeight = FontWeight.Medium,
             color = colors.text,
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }
 
-/**
- * Whole years between [birthday] and [deathday] (or [today] while alive), both
- * "yyyy-MM-dd". Null when the birthday is missing or malformed.
- */
-internal fun ageInYears(
-    birthday: String?,
-    deathday: String?,
-    today: Calendar = Calendar.getInstance()
-): Int? {
-    val (birthYear, birthMonth, birthDay) = birthday.toYearMonthDay() ?: return null
-    val (endYear, endMonth, endDay) = deathday.toYearMonthDay()
-        ?: Triple(today[Calendar.YEAR], today[Calendar.MONTH] + 1, today[Calendar.DAY_OF_MONTH])
+private fun String.readableDate(): String = formatReleaseDate(this).ifEmpty { this }
 
-    val hadBirthdayThisYear = endMonth > birthMonth || (endMonth == birthMonth && endDay >= birthDay)
-    val age = endYear - birthYear - if (hadBirthdayThisYear) 0 else 1
+// Whole years from birthday to deathday, or to today while alive. Null without a usable birthday.
+internal fun ageInYears(birthday: String?, deathday: String?, today: LocalDate): Int? {
+    val born = birthday.toLocalDateOrNull() ?: return null
+    val end = deathday.toLocalDateOrNull() ?: today
+    val hadBirthdayThisYear = end.month > born.month || (end.month == born.month && end.day >= born.day)
+    val age = end.year - born.year - if (hadBirthdayThisYear) 0 else 1
     return age.takeIf { it >= 0 }
 }
 
-private fun String?.toYearMonthDay(): Triple<Int, Int, Int>? {
-    val parts = this?.split("-")?.mapNotNull { it.toIntOrNull() } ?: return null
-    return if (parts.size == 3) Triple(parts[0], parts[1], parts[2]) else null
-}
+private fun String?.toLocalDateOrNull(): LocalDate? = this?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
 
 @Preview
 @Composable
-internal fun PersonTitleCardPreview() {
-    AppTheme {
+fun PersonTitleCardPreview() {
+    FilmyTheme {
         CompositionLocalProvider(LocalAgeReferenceDate provides PreviewAgeReferenceDate) {
             PersonTitleCard(
-                member = CastCrewDetailsResponse(
+                person = PersonDetails(
+                    id = 287,
                     name = "Brad Pitt",
-                    knownForDepartment = "Acting",
+                    biography = null,
                     birthday = "1963-12-18",
-                    placeOfBirth = "Shawnee, Oklahoma, USA"
+                    deathday = null,
+                    placeOfBirth = "Shawnee, Oklahoma, USA",
+                    profilePath = null,
+                    knownForDepartment = "Acting",
+                    homepage = null,
+                    imdbId = null,
                 ),
-                creditCount = 87
+                creditCount = 87,
             )
         }
     }

@@ -15,21 +15,21 @@ import androidx.navigation.compose.navigation
 import androidx.navigation.navArgument
 import androidx.navigation.navDeepLink
 import tech.salroid.filmy.ui.account.AccountScreen
-import tech.salroid.filmy.ui.cast_crew.AllCastCrewScreen
-import tech.salroid.filmy.ui.cast_crew.CastCrewDetailsScreen
 import tech.salroid.filmy.ui.collections.CollectionScreen
 import tech.salroid.filmy.ui.discover.DiscoverRoute
 import tech.salroid.filmy.ui.franchise.FranchiseScreen
-import tech.salroid.filmy.ui.full.AllMoviesScreen
 import com.webianks.filmy.core.model.MediaType
 import com.webianks.filmy.feature.details.presentation.gallery.GalleryScreen
 import com.webianks.filmy.feature.details.presentation.reviews.ReviewsScreen
+import com.webianks.filmy.feature.people.presentation.castcrew.CastCrewScreen
+import com.webianks.filmy.feature.people.presentation.filmography.FilmographyScreen
+import com.webianks.filmy.feature.people.presentation.people.PeopleScreen
+import com.webianks.filmy.feature.people.presentation.person.PersonScreen
 import tech.salroid.filmy.ui.lists.ListDetailsScreen
 import tech.salroid.filmy.ui.lists.MyListsScreen
 import tech.salroid.filmy.ui.movies.MoviesRoute
 import tech.salroid.filmy.ui.movies.details.MovieDetailsScreen
 import tech.salroid.filmy.ui.onboarding.OnboardingScreen
-import tech.salroid.filmy.ui.people.PeopleScreen
 import tech.salroid.filmy.data.model.SearchPreview
 import tech.salroid.filmy.ui.search.SearchScreenState
 import tech.salroid.filmy.ui.season.SeasonScreen
@@ -338,11 +338,11 @@ private fun NavGraphBuilder.commonScreens(navController: NavHostController) {
         val id = backStackEntry.arguments?.getInt("id") ?: 0
         val isTv = backStackEntry.arguments?.getBoolean("isTv") ?: false
         val title = backStackEntry.arguments?.getString("title") ?: ""
-        AllCastCrewScreen(
-            id = id,
-            isTv = isTv,
+        CastCrewScreen(
+            mediaId = id,
+            type = if (isTv) MediaType.TV else MediaType.MOVIE,
             title = title,
-            onMemberClick = { memberId ->
+            onPersonClick = { memberId ->
                 navController.navigate(AppRoute.CastCrewDetails.create(memberId, isTv))
             },
             onBackClick = { navController.popBackStack() }
@@ -357,19 +357,17 @@ private fun NavGraphBuilder.commonScreens(navController: NavHostController) {
         )
     ) { backStackEntry ->
         val memberId = backStackEntry.arguments?.getInt("memberId") ?: 0
-        val isTv = backStackEntry.arguments?.getBoolean("isTv") ?: false
-        CastCrewDetailsScreen(
-            memberId = memberId,
-            isTv = isTv,
-            onMovieClick = { id, creditIsTv, _ ->
-                if (creditIsTv) {
+        PersonScreen(
+            personId = memberId,
+            onTitleClick = { id, type ->
+                if (type == MediaType.TV) {
                     navController.navigate(AppRoute.ShowDetails.create(id))
                 } else {
                     navController.navigate(AppRoute.MovieDetails.create(id))
                 }
             },
-            onViewAllMoviesClick = { id, tv, title ->
-                navController.navigate(AppRoute.AllMovies.create(id, tv, title))
+            onFilmographyClick = { id, type, name ->
+                navController.navigate(AppRoute.AllMovies.create(id, type == MediaType.TV, name))
             },
             onBackClick = { navController.popBackStack() }
         )
@@ -386,11 +384,11 @@ private fun NavGraphBuilder.commonScreens(navController: NavHostController) {
         val memberId = backStackEntry.arguments?.getInt("memberId") ?: 0
         val isTv = backStackEntry.arguments?.getBoolean("isTv") ?: false
         val title = backStackEntry.arguments?.getString("title") ?: ""
-        AllMoviesScreen(
-            memberId = memberId,
-            isTv = isTv,
+        FilmographyScreen(
+            personId = memberId,
+            type = if (isTv) MediaType.TV else MediaType.MOVIE,
             title = title,
-            onMovieClick = { id, _ ->
+            onTitleClick = { id ->
                 if (isTv) {
                     navController.navigate(AppRoute.ShowDetails.create(id))
                 } else {

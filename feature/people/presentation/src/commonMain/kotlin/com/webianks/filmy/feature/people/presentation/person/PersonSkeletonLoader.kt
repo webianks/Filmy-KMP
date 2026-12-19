@@ -1,4 +1,4 @@
-package tech.salroid.filmy.ui.cast_crew
+package com.webianks.filmy.feature.people.presentation.person
 
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -27,19 +26,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import tech.salroid.filmy.ui.theme.AppTheme
+import com.webianks.filmy.core.designsystem.theme.FilmyTheme
 
 @Composable
-fun PersonSkeletonLoader(modifier: Modifier = Modifier) {
+internal fun PersonSkeletonLoader(modifier: Modifier = Modifier) {
     val transition = rememberInfiniteTransition(label = "person_shimmer")
     val alpha by transition.animateFloat(
         initialValue = 0.04f,
         targetValue = 0.12f,
         animationSpec = infiniteRepeatable(
             animation = tween(800, easing = FastOutSlowInEasing),
-            repeatMode = RepeatMode.Reverse
+            repeatMode = RepeatMode.Reverse,
         ),
-        label = "alpha"
+        label = "alpha",
     )
     val shimmerColor = MaterialTheme.colorScheme.onSurface.copy(alpha = alpha)
 
@@ -47,7 +46,7 @@ fun PersonSkeletonLoader(modifier: Modifier = Modifier) {
         modifier = modifier
             .fillMaxSize()
             .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Spacer(
             modifier = Modifier
@@ -55,7 +54,7 @@ fun PersonSkeletonLoader(modifier: Modifier = Modifier) {
                 .fillMaxWidth()
                 .aspectRatio(PersonTitleCardAspectRatio)
                 .clip(PersonTitleCardShape)
-                .background(shimmerColor)
+                .background(shimmerColor),
         )
         Spacer(modifier = Modifier.height(24.dp))
         repeat(3) {
@@ -64,14 +63,14 @@ fun PersonSkeletonLoader(modifier: Modifier = Modifier) {
                     .fillMaxWidth()
                     .height(14.dp)
                     .clip(RoundedCornerShape(4.dp))
-                    .background(shimmerColor)
+                    .background(shimmerColor),
             )
             Spacer(modifier = Modifier.height(8.dp))
         }
         Spacer(modifier = Modifier.height(16.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             repeat(3) {
                 Spacer(
@@ -79,7 +78,7 @@ fun PersonSkeletonLoader(modifier: Modifier = Modifier) {
                         .weight(1f)
                         .height(170.dp)
                         .clip(RoundedCornerShape(8.dp))
-                        .background(shimmerColor)
+                        .background(shimmerColor),
                 )
             }
         }
@@ -88,8 +87,8 @@ fun PersonSkeletonLoader(modifier: Modifier = Modifier) {
 
 @Preview(showBackground = true)
 @Composable
-internal fun PersonSkeletonLoaderPreview() {
-    AppTheme {
+fun PersonSkeletonLoaderPreview() {
+    FilmyTheme {
         PersonSkeletonLoader()
     }
 }

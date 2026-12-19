@@ -1,10 +1,8 @@
 package tech.salroid.filmy.di
 
 import android.content.Context
-import android.content.SharedPreferences
 import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.preference.PreferenceManager
 import androidx.room.Room
 import dagger.Module
 import dagger.Provides
@@ -12,6 +10,11 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
+import com.webianks.filmy.core.datastore.FilmyPreferences
+import com.webianks.filmy.core.datastore.SessionStore
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.koin.core.context.GlobalContext
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -23,7 +26,6 @@ import tech.salroid.filmy.data.local.db.FilmyDatabase
 import tech.salroid.filmy.data.local.db.MIGRATION_2_4
 import tech.salroid.filmy.data.local.db.MIGRATION_4_5
 import tech.salroid.filmy.data.network.*
-import tech.salroid.filmy.utility.PreferenceHelper
 import tech.salroid.filmy.utility.resolveApiLanguageTag
 import tech.salroid.filmy.utility.resolveImageLanguages
 
@@ -32,7 +34,7 @@ import tech.salroid.filmy.utility.resolveImageLanguages
 object AppModule {
 
     @Provides
-    fun provideOkhttpClient(appPref: SharedPreferences): OkHttpClient = OkHttpClient.Builder()
+    fun provideOkhttpClient(preferences: FilmyPreferences): OkHttpClient = OkHttpClient.Builder()
         .addInterceptor {
             val original = it.request()
             val originalUrl = original.url
@@ -61,7 +63,7 @@ object AppModule {
         }.addInterceptor { chain ->
             val original = chain.request()
             val request = if (original.url.host == "api.themoviedb.org") {
-                val country = appPref.getString(PreferenceHelper.COUNTRY_KEY, null) ?: "US"
+                val country = runBlocking { preferences.region.first() }
                 val language = resolveApiLanguageTag(AppCompatDelegate.getApplicationLocales())
                 original.newBuilder()
                     .url(
@@ -144,14 +146,10 @@ object AppModule {
             .build()
     }
 
+    // Koin owns these until androidApp moves off Hilt.
     @Provides
-    fun provideAppPreference(@ApplicationContext appContext: Context): SharedPreferences {
-        return PreferenceManager.getDefaultSharedPreferences(appContext)
-    }
+    fun provideFilmyPreferences(): FilmyPreferences = GlobalContext.get().get()
 
     @Provides
-    @AccountPrefs
-    fun provideAccountPreference(@ApplicationContext appContext: Context): SharedPreferences {
-        return PreferenceHelper.accountPreferences(appContext)
-    }
+    fun provideSessionStore(): SessionStore = GlobalContext.get().get()
 }

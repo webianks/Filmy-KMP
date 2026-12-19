@@ -2,10 +2,11 @@ package tech.salroid.filmy.ui.home
 
 import app.cash.turbine.test
 import io.mockk.coEvery
+import io.mockk.coVerify
+import io.mockk.coVerifyOrder
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
-import io.mockk.verifyOrder
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CompletableDeferred
@@ -35,7 +36,7 @@ class LoginViewModelTest {
     // repairStaleLocalProfile() runs from init{}, always calling isLoggedIn(),
     // so every test must stub it before constructing the ViewModel.
     private fun viewModel(loggedInAtStart: Boolean = false): LoginViewModel {
-        every { accountRepository.isLoggedIn() } returns loggedInAtStart
+        coEvery { accountRepository.isLoggedIn() } returns loggedInAtStart
         if (!loggedInAtStart) {
             every { accountRepository.clearProfile() } returns 0
         }
@@ -44,9 +45,7 @@ class LoginViewModelTest {
         return LoginViewModel(accountRepository).also { createdViewModel = it }
     }
 
-    // canManageLists is built at construction from both of these.
     private fun stubListAccess() {
-        every { accountRepository.canManageLists() } returns false
         every { accountRepository.canManageListsFlow() } returns flowOf(false)
     }
 
@@ -71,13 +70,13 @@ class LoginViewModelTest {
     @Test
     fun `init does not touch the local profile when already logged in`() {
         accountRepository = mockk()
-        every { accountRepository.isLoggedIn() } returns true
+        coEvery { accountRepository.isLoggedIn() } returns true
         every { accountRepository.getProfileFlow() } returns flowOf(null)
         stubListAccess()
 
         LoginViewModel(accountRepository).also { createdViewModel = it }
 
-        verify(timeout = 1000) { accountRepository.isLoggedIn() }
+        coVerify(timeout = 1000) { accountRepository.isLoggedIn() }
         verify(exactly = 0) { accountRepository.clearProfile() }
     }
 
@@ -125,13 +124,13 @@ class LoginViewModelTest {
 
         coEvery { accountRepository.getAccessToken(any()) } returns
             flowOf(RequestTokenResponse(accessToken = "access-token", accountId = "account-object-id", success = true))
-        every { accountRepository.getSessionIdFromPref() } returns null
-        every { accountRepository.storeUserAccessToken("access-token", "account-object-id") } returns Unit
+        coEvery { accountRepository.getSessionIdFromPref() } returns null
+        coEvery { accountRepository.storeUserAccessToken("access-token", "account-object-id") } returns Unit
         coEvery { accountRepository.getSession(any()) } returns
             flowOf(SessionDataResponse(sessionId = "session-id", success = true))
         val profile = Profile(id = 1, name = "Someone")
         coEvery { accountRepository.getProfile("session-id") } returns flowOf(profile)
-        every { accountRepository.storeSessionId("session-id") } returns Unit
+        coEvery { accountRepository.storeSessionId("session-id") } returns Unit
         every { accountRepository.saveProfileToLocal(profile) } returns Unit
 
         viewModel.getAccessToken()
@@ -140,10 +139,10 @@ class LoginViewModelTest {
         // true on the success path (only getRequestToken does, and only error
         // paths flip it), so there's no state-flow transition to await here -
         // verify(timeout=...) on the terminal side effects is the sync point.
-        verify(timeout = 1000) { accountRepository.storeUserAccessToken("access-token", "account-object-id") }
+        coVerify(timeout = 1000) { accountRepository.storeUserAccessToken("access-token", "account-object-id") }
         assertEquals("access-token", viewModel.accessToken)
         assertEquals("session-id", viewModel.sessionId)
-        verifyOrder {
+        coVerifyOrder {
             accountRepository.storeSessionId("session-id")
             accountRepository.saveProfileToLocal(profile)
             accountRepository.storeUserAccessToken("access-token", "account-object-id")
@@ -159,20 +158,20 @@ class LoginViewModelTest {
 
         coEvery { accountRepository.getAccessToken(any()) } returns
             flowOf(RequestTokenResponse(accessToken = "access-token", accountId = "account-object-id", success = true))
-        every { accountRepository.getSessionIdFromPref() } returns "old-session"
+        coEvery { accountRepository.getSessionIdFromPref() } returns "old-session"
         coEvery { accountRepository.getSession(any()) } returns
             flowOf(SessionDataResponse(sessionId = "new-session", success = true))
         coEvery { accountRepository.deleteSession("old-session") } returns flowOf(DeleteSession(success = true))
         val profile = Profile(id = 1, name = "Someone")
         coEvery { accountRepository.getProfile("new-session") } returns flowOf(profile)
-        every { accountRepository.storeSessionId("new-session") } returns Unit
+        coEvery { accountRepository.storeSessionId("new-session") } returns Unit
         every { accountRepository.saveProfileToLocal(profile) } returns Unit
-        every { accountRepository.storeUserAccessToken("access-token", "account-object-id") } returns Unit
+        coEvery { accountRepository.storeUserAccessToken("access-token", "account-object-id") } returns Unit
 
         viewModel.getAccessToken()
 
         verify(timeout = 1000) { accountRepository.deleteSession("old-session") }
-        verify(timeout = 1000) { accountRepository.storeUserAccessToken("access-token", "account-object-id") }
+        coVerify(timeout = 1000) { accountRepository.storeUserAccessToken("access-token", "account-object-id") }
     }
 
     @Test
@@ -203,15 +202,15 @@ class LoginViewModelTest {
     fun `logout always clears local state even when the session id is null`() = runTest {
         accountRepository = mockk()
         val viewModel = viewModel()
-        every { accountRepository.getSessionIdFromPref() } returns null
-        every { accountRepository.getUserAccessToken() } returns null
+        coEvery { accountRepository.getSessionIdFromPref() } returns null
+        coEvery { accountRepository.getUserAccessToken() } returns null
         val cleanupGate = CountDownLatch(1)
         every { accountRepository.clearProfile() } answers {
             cleanupGate.await(2, TimeUnit.SECONDS)
             0
         }
-        every { accountRepository.storeSessionId(null) } returns Unit
-        every { accountRepository.storeUserAccessToken(null, null) } returns Unit
+        coEvery { accountRepository.storeSessionId(null) } returns Unit
+        coEvery { accountRepository.storeUserAccessToken(null, null) } returns Unit
 
         viewModel.isLoggingOut.test {
             assertEquals(false, awaitItem())
@@ -221,8 +220,8 @@ class LoginViewModelTest {
             assertEquals(false, awaitItem())
             cancelAndIgnoreRemainingEvents()
         }
-        verify(timeout = 1000) { accountRepository.storeSessionId(null) }
-        verify(timeout = 1000) { accountRepository.storeUserAccessToken(null, null) }
+        coVerify(timeout = 1000) { accountRepository.storeSessionId(null) }
+        coVerify(timeout = 1000) { accountRepository.storeUserAccessToken(null, null) }
         verify(exactly = 0) { accountRepository.revokeUserAccessToken(any()) }
     }
 
@@ -230,8 +229,8 @@ class LoginViewModelTest {
     fun `logout best-effort revokes the server session and the user's token when they exist`() = runTest {
         accountRepository = mockk()
         val viewModel = viewModel()
-        every { accountRepository.getSessionIdFromPref() } returns "session-id"
-        every { accountRepository.getUserAccessToken() } returns "access-token"
+        coEvery { accountRepository.getSessionIdFromPref() } returns "session-id"
+        coEvery { accountRepository.getUserAccessToken() } returns "access-token"
         coEvery { accountRepository.deleteSession("session-id") } returns flowOf(DeleteSession(success = true))
         // A failed revoke must not stop the local logout.
         coEvery { accountRepository.revokeUserAccessToken("access-token") } returns flow { throw RuntimeException("offline") }
@@ -240,8 +239,8 @@ class LoginViewModelTest {
             cleanupGate.await(2, TimeUnit.SECONDS)
             0
         }
-        every { accountRepository.storeSessionId(null) } returns Unit
-        every { accountRepository.storeUserAccessToken(null, null) } returns Unit
+        coEvery { accountRepository.storeSessionId(null) } returns Unit
+        coEvery { accountRepository.storeUserAccessToken(null, null) } returns Unit
 
         viewModel.isLoggingOut.test {
             assertEquals(false, awaitItem())
@@ -253,7 +252,7 @@ class LoginViewModelTest {
         }
         verify(timeout = 1000) { accountRepository.deleteSession("session-id") }
         verify { accountRepository.revokeUserAccessToken("access-token") }
-        verify { accountRepository.storeSessionId(null) }
-        verify { accountRepository.storeUserAccessToken(null, null) }
+        coVerify { accountRepository.storeSessionId(null) }
+        coVerify { accountRepository.storeUserAccessToken(null, null) }
     }
 }

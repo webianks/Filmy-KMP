@@ -20,17 +20,17 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.Font
@@ -41,7 +41,6 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import tech.salroid.filmy.R
 import com.webianks.filmy.core.ui.component.RegionPickerDialog
-import tech.salroid.filmy.utility.PreferenceHelper
 import java.util.Locale
 
 private const val HERO_HEIGHT_FRACTION = 0.70f
@@ -51,21 +50,14 @@ fun OnboardingScreen(
     onDone: () -> Unit,
     viewModel: OnboardingViewModel = hiltViewModel()
 ) {
-    val context = LocalContext.current
-    var selectedCountry by remember { mutableStateOf(PreferenceHelper.getSelectedCountry(context)) }
-    var hasUserPickedCountry by remember { mutableStateOf(false) }
+    var pickedCountry by remember { mutableStateOf<String?>(null) }
     var showCountryDialog by remember { mutableStateOf(false) }
     val posterUrls by viewModel.posterUrls.collectAsStateWithLifecycle()
+    val storedRegion by viewModel.storedRegion.collectAsStateWithLifecycle()
+    // The IP-based guess arrives later and only replaces the stored region, never a pick.
     val detectedCountry by viewModel.detectedCountry.collectAsStateWithLifecycle()
-
-    // IP-based guess is best-effort and arrives async - only apply it if the
-    // user hasn't already made their own choice in the meantime.
-    LaunchedEffect(detectedCountry) {
-        val country = detectedCountry
-        if (country != null && !hasUserPickedCountry) {
-            selectedCountry = country
-        }
-    }
+    val selectedCountry = pickedCountry ?: detectedCountry ?: storedRegion ?: "US"
+    val scope = rememberCoroutineScope()
 
     val selectedCountryName = remember(selectedCountry) {
         Locale("", selectedCountry).displayCountry.ifBlank { selectedCountry }
@@ -146,9 +138,10 @@ fun OnboardingScreen(
 
                     Button(
                         onClick = {
-                            PreferenceHelper.setSelectedCountry(context, selectedCountry)
-                            PreferenceHelper.setColdStartDone(context)
-                            onDone()
+                            scope.launch {
+                                viewModel.complete(selectedCountry)
+                                onDone()
+                            }
                         },
                         modifier = Modifier
                             .fillMaxWidth()
@@ -166,8 +159,7 @@ fun OnboardingScreen(
             selectedCountry = selectedCountry,
             onDismiss = { showCountryDialog = false },
             onCountrySelected = { code ->
-                selectedCountry = code
-                hasUserPickedCountry = true
+                pickedCountry = code
                 showCountryDialog = false
             }
         )

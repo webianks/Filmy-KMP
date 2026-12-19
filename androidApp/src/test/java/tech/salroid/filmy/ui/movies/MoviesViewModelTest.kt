@@ -16,7 +16,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
-import tech.salroid.filmy.FakeSharedPreferences
+import tech.salroid.filmy.fakeFilmyPreferences
 import tech.salroid.filmy.MainDispatcherRule
 import tech.salroid.filmy.cancelScopeAndJoin
 import tech.salroid.filmy.data.local.db.entity.Movie
@@ -50,7 +50,7 @@ class MoviesViewModelTest {
             moviesRepository,
             MoviePreviewMapper(),
             accountSyncRepository,
-            FakeSharedPreferences()
+            fakeFilmyPreferences()
         )
     }
 

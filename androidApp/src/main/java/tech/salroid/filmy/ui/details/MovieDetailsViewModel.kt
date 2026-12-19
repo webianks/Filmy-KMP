@@ -2,6 +2,7 @@ package tech.salroid.filmy.ui.details
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.webianks.filmy.core.datastore.FilmyPreferences
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
@@ -32,7 +33,8 @@ class MovieDetailsViewModel @Inject constructor(
     private val moviesRepository: MoviesRepository,
     private val mediaDetailsMapper: MediaDetailsMapper,
     private val accountSyncRepository: AccountSyncRepository,
-    private val accountRepository: AccountRepository
+    private val accountRepository: AccountRepository,
+    preferences: FilmyPreferences,
 ) : ViewModel() {
 
     companion object {
@@ -147,8 +149,9 @@ class MovieDetailsViewModel @Inject constructor(
         coreDetails,
         relatedDetails,
         extraDetails,
-        isInAnyList
-    ) { core, related, extra, inAnyList ->
+        isInAnyList,
+        preferences.region,
+    ) { core, related, extra, inAnyList, region ->
         mediaDetailsMapper.map(
             movie = core.movie,
             tv = core.tv,
@@ -162,7 +165,8 @@ class MovieDetailsViewModel @Inject constructor(
             contentRatings = related.contentRatings,
             keywords = extra.keywords,
             images = extra.images,
-            externalIds = extra.externalIds
+            externalIds = extra.externalIds,
+            region = region,
         )?.copy(isInList = inAnyList)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
@@ -527,11 +531,9 @@ class MovieDetailsViewModel @Inject constructor(
         }
     }
 
-    /** Synchronous - just a SharedPreferences read, safe to call right before a UI decision. */
-    fun isLoggedIn(): Boolean = accountRepository.isLoggedIn()
-
-    /** Synchronous, like [isLoggedIn] - whether the list calls below can run. */
-    fun canManageLists(): Boolean = accountRepository.canManageLists()
+    /** Null until it has been read. */
+    val isLoggedIn: StateFlow<Boolean?> = accountRepository.isLoggedInFlow()
+        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     /**
      * Fetches the user's TMDB lists and, for each, asks TMDB whether this

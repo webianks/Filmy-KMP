@@ -20,7 +20,6 @@ import tech.salroid.filmy.data.local.model.watch_providers.WatchProviderResponse
 import tech.salroid.filmy.data.local.model.Videos
 import tech.salroid.filmy.data.local.model.Youtube
 import tech.salroid.filmy.ui.common.model.*
-import tech.salroid.filmy.utility.PreferenceHelper
 import tech.salroid.filmy.utility.parseHtml
 import tech.salroid.filmy.utility.toReadableDate
 import java.util.Locale
@@ -43,12 +42,13 @@ class MediaDetailsMapper @Inject constructor(
         contentRatings: ContentRatingsResponse? = null,
         keywords: List<Keyword>? = null,
         images: ImagesResponse? = null,
-        externalIds: ExternalIdsResponse? = null
+        externalIds: ExternalIdsResponse? = null,
+        region: String = "US",
     ): MediaDetailsUiState? {
-        val providersUiModel = mapWatchProviders(watchProviders)
+        val providersUiModel = mapWatchProviders(watchProviders, region)
         val reviewsUiModel = mapReviews(reviews)
         val ratingsUiModel = mapRatings(movie, tv, ratings)
-        val certification = mapCertification(releaseDates, contentRatings)
+        val certification = mapCertification(releaseDates, contentRatings, region)
         val awards = ratings?.awards?.takeIf { it.isNotBlank() && it != "N/A" }
         val backdropImages = images?.backdrops?.mapNotNull { it.filePath }?.take(8)?.ifEmpty { null }
 
@@ -178,10 +178,10 @@ class MediaDetailsMapper @Inject constructor(
 
     private fun mapCertification(
         releaseDates: ReleaseDatesResponse?,
-        contentRatings: ContentRatingsResponse?
+        contentRatings: ContentRatingsResponse?,
+        preferred: String,
     ): String? {
         // Priority to the user's selected region, falling back to 'US'.
-        val preferred = PreferenceHelper.getSelectedCountry(context)
 
         releaseDates?.results?.let { results ->
             val country = results.find { it.iso31661 == preferred } ?: results.find { it.iso31661 == "US" }
@@ -331,11 +331,10 @@ class MediaDetailsMapper @Inject constructor(
         return ReviewResponseUiModel(results = mappedResults)
     }
 
-    internal fun mapWatchProviders(watchProviders: WatchProviderResponse?): WatchProvidersUiModel? {
+    internal fun mapWatchProviders(watchProviders: WatchProviderResponse?, preferred: String): WatchProvidersUiModel? {
         val results = watchProviders?.results ?: return null
 
         // Priority to the user's selected region, falling back to 'US'.
-        val preferred = PreferenceHelper.getSelectedCountry(context)
         val countryData = results[preferred] ?: results["US"] ?: return null
 
         val stream = countryData.flatrate

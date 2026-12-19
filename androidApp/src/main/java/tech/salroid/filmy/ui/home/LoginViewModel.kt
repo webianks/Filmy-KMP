@@ -45,10 +45,10 @@ class LoginViewModel @Inject constructor(
      * Whether the user's own v4 access token is on hand, which lists need on
      * top of the session. Reactive for the same reason as [uiStateProfile].
      * False while logged in means the login predates lists moving to v4, and
-     * logging in once more fixes it.
+     * logging in once more fixes it. Null until it has been read.
      */
-    val canManageLists: StateFlow<Boolean> = accountRepository.canManageListsFlow()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), accountRepository.canManageLists())
+    val canManageLists: StateFlow<Boolean?> = accountRepository.canManageListsFlow()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
     var requestToken: String? = null
     var accessToken: String? = null

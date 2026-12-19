@@ -22,6 +22,7 @@ import org.junit.Rule
 import org.junit.Test
 import tech.salroid.filmy.MainDispatcherRule
 import tech.salroid.filmy.cancelScopeAndJoin
+import tech.salroid.filmy.fakeFilmyPreferences
 import tech.salroid.filmy.data.local.db.entity.MovieDetails
 import tech.salroid.filmy.data.local.db.entity.Profile
 import tech.salroid.filmy.data.local.model.ReviewResponse
@@ -53,7 +54,8 @@ class MovieDetailsViewModelTest {
         mediaDetailsMapper = mockk(relaxed = true)
         accountSyncRepository = mockk()
         accountRepository = mockk()
-        viewModel = MovieDetailsViewModel(moviesRepository, mediaDetailsMapper, accountSyncRepository, accountRepository)
+        every { accountRepository.isLoggedInFlow() } returns flowOf(false)
+        viewModel = MovieDetailsViewModel(moviesRepository, mediaDetailsMapper, accountSyncRepository, accountRepository, fakeFilmyPreferences())
     }
 
     @After
@@ -236,7 +238,7 @@ class MovieDetailsViewModelTest {
 
     @Test
     fun `loadUserLists fetches lists and asks TMDB which ones hold the title`() = runTest {
-        every { accountRepository.canManageLists() } returns true
+        coEvery { accountRepository.canManageLists() } returns true
         val watchLater = TmdbList(id = 10, name = "Watch later")
         val favourites = TmdbList(id = 11, name = "Favourites")
         coEvery { accountRepository.getLists() } returns
@@ -255,7 +257,7 @@ class MovieDetailsViewModelTest {
 
     @Test
     fun `loadUserLists reports loading until the lists have arrived`() = runTest {
-        every { accountRepository.canManageLists() } returns true
+        coEvery { accountRepository.canManageLists() } returns true
         val gate = kotlinx.coroutines.CompletableDeferred<Unit>()
         coEvery { accountRepository.getLists() } returns flow {
             gate.await()
@@ -273,7 +275,7 @@ class MovieDetailsViewModelTest {
 
     @Test
     fun `a membership check that fails leaves the list usable as not-a-member`() = runTest {
-        every { accountRepository.canManageLists() } returns true
+        coEvery { accountRepository.canManageLists() } returns true
         coEvery { accountRepository.getLists() } returns
             flowOf(TmdbListsResponse(results = listOf(TmdbList(id = 10, name = "Watch later"))))
         coEvery { accountRepository.isInList(10, 55, false) } returns flow { throw RuntimeException("offline") }
@@ -286,7 +288,7 @@ class MovieDetailsViewModelTest {
 
     @Test
     fun `isInAnyList turns true once any list holds the title`() = runTest {
-        every { accountRepository.canManageLists() } returns true
+        coEvery { accountRepository.canManageLists() } returns true
         coEvery { accountRepository.getLists() } returns flowOf(
             TmdbListsResponse(results = listOf(TmdbList(id = 10, name = "A"), TmdbList(id = 11, name = "B")))
         )
@@ -303,7 +305,7 @@ class MovieDetailsViewModelTest {
 
     @Test
     fun `reloading the lists refreshes in place without a loader or losing membership`() = runTest {
-        every { accountRepository.canManageLists() } returns true
+        coEvery { accountRepository.canManageLists() } returns true
         coEvery { accountRepository.getLists() } returns
             flowOf(TmdbListsResponse(results = listOf(TmdbList(id = 10, name = "A"))))
         coEvery { accountRepository.isInList(10, 55, false) } returns flowOf(true)
@@ -326,7 +328,7 @@ class MovieDetailsViewModelTest {
 
     @Test
     fun `toggleListMembership adds a show optimistically and keeps it on success`() = runTest {
-        every { accountRepository.canManageLists() } returns true
+        coEvery { accountRepository.canManageLists() } returns true
         coEvery { accountRepository.addToList(10, 55, true) } returns flowOf(ListItemsResponse(success = true))
 
         viewModel.toggleListMembership(10, 55, isTv = true, currentlyIn = false)
@@ -339,7 +341,7 @@ class MovieDetailsViewModelTest {
     @Test
     fun `toggleListMembership rolls back without list access`() = runTest {
         val pushGate = CountDownLatch(1)
-        every { accountRepository.canManageLists() } answers {
+        coEvery { accountRepository.canManageLists() } answers {
             pushGate.await(2, TimeUnit.SECONDS)
             false
         }
@@ -348,14 +350,14 @@ class MovieDetailsViewModelTest {
 
         assertEquals(true, viewModel.listMembership.value[10])
         pushGate.countDown()
-        verify(timeout = 1000, exactly = 1) { accountRepository.canManageLists() }
+        coVerify(timeout = 1000, exactly = 1) { accountRepository.canManageLists() }
         waitFor { viewModel.listMembership.value[10] == false }
         assertEquals(false, viewModel.listMembership.value[10])
     }
 
     @Test
     fun `toggling keeps the list's shown item count in step`() = runTest {
-        every { accountRepository.canManageLists() } returns true
+        coEvery { accountRepository.canManageLists() } returns true
         coEvery { accountRepository.getLists() } returns
             flowOf(TmdbListsResponse(results = listOf(TmdbList(id = 10, name = "Watch later", itemCount = 3))))
         coEvery { accountRepository.isInList(10, 55, false) } returns flowOf(false)
@@ -375,7 +377,7 @@ class MovieDetailsViewModelTest {
 
     @Test
     fun `a list with a change in flight ignores further taps until it lands`() = runTest {
-        every { accountRepository.canManageLists() } returns true
+        coEvery { accountRepository.canManageLists() } returns true
         val gate = kotlinx.coroutines.CompletableDeferred<Unit>()
         coEvery { accountRepository.addToList(10, 55, false) } returns flow {
             gate.await()
@@ -400,7 +402,7 @@ class MovieDetailsViewModelTest {
 
     @Test
     fun `createList makes the list and puts this title in it`() = runTest {
-        every { accountRepository.canManageLists() } returns true
+        coEvery { accountRepository.canManageLists() } returns true
         coEvery { accountRepository.createList("New list") } returns flowOf(CreateListResponse(listId = 99))
         coEvery { accountRepository.addToList(99, 55, true) } returns flowOf(ListItemsResponse(success = true))
 
@@ -416,7 +418,7 @@ class MovieDetailsViewModelTest {
 
     @Test
     fun `createList keeps the new list even if adding the title to it fails`() = runTest {
-        every { accountRepository.canManageLists() } returns true
+        coEvery { accountRepository.canManageLists() } returns true
         coEvery { accountRepository.createList("New list") } returns flowOf(CreateListResponse(listId = 99))
         coEvery { accountRepository.addToList(99, 55, false) } returns flow { throw RuntimeException("offline") }
 
@@ -431,10 +433,11 @@ class MovieDetailsViewModelTest {
     // --- misc ---
 
     @Test
-    fun `isLoggedIn delegates to AccountRepository`() {
-        every { accountRepository.isLoggedIn() } returns true
+    fun `isLoggedIn follows AccountRepository`() {
+        every { accountRepository.isLoggedInFlow() } returns flowOf(true)
+        viewModel = MovieDetailsViewModel(moviesRepository, mediaDetailsMapper, accountSyncRepository, accountRepository, fakeFilmyPreferences())
 
-        assertTrue(viewModel.isLoggedIn())
+        waitFor { viewModel.isLoggedIn.value == true }
     }
 
     @Test

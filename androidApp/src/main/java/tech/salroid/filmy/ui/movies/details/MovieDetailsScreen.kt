@@ -52,7 +52,7 @@ fun MovieDetailsScreen(
     // title is already in one - and again after a login from this screen.
     val canManageLists by loginViewModel.canManageLists.collectAsStateWithLifecycle()
     LaunchedEffect(movieId, canManageLists) {
-        if (canManageLists) {
+        if (canManageLists == true) {
             viewModel.loadUserLists(movieId, isTv = false)
         }
     }

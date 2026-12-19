@@ -53,8 +53,10 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import com.webianks.filmy.core.model.ThemeMode
+import com.webianks.filmy.feature.account.presentation.SettingsViewModel
 import com.webianks.filmy.feature.settings.presentation.settings.SettingsScreen
 import tech.salroid.filmy.BuildConfig
 import tech.salroid.filmy.R
@@ -62,7 +64,7 @@ import tech.salroid.filmy.data.local.db.entity.Profile
 import tech.salroid.filmy.ui.home.LoginViewModel
 import tech.salroid.filmy.ui.theme.AppTheme
 import tech.salroid.filmy.utility.FilmyUtility
-import tech.salroid.filmy.utility.PreferenceHelper
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun AccountScreen(
@@ -70,7 +72,8 @@ fun AccountScreen(
     onLicenseClick: () -> Unit,
     onMyListsClick: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: LoginViewModel = hiltViewModel()
+    viewModel: LoginViewModel = hiltViewModel(),
+    settingsViewModel: SettingsViewModel = koinViewModel(),
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -116,29 +119,22 @@ fun AccountScreen(
         }
     }
 
-    var themeMode by remember { mutableStateOf(PreferenceHelper.getCurrentThemeMode(context).toThemeMode()) }
-    var region by remember { mutableStateOf(PreferenceHelper.getSelectedCountry(context)) }
+    val themeMode by settingsViewModel.themeMode.collectAsStateWithLifecycle()
+    val region by settingsViewModel.region.collectAsStateWithLifecycle()
     val appLocales = AppCompatDelegate.getApplicationLocales()
 
     SettingsScreen(
         themeMode = themeMode,
         languageTag = if (appLocales.isEmpty) null else appLocales.toLanguageTags(),
-        region = region,
+        region = region.orEmpty(),
         versionName = BuildConfig.VERSION_NAME,
-        onThemeModeChange = { mode ->
-            themeMode = mode
-            PreferenceHelper.setThemeMode(context, mode.storedValue)
-            AppCompatDelegate.setDefaultNightMode(mode.nightMode)
-        },
+        onThemeModeChange = settingsViewModel::setThemeMode,
         onLanguageChange = { appTag ->
             AppCompatDelegate.setApplicationLocales(
                 if (appTag == null) LocaleListCompat.getEmptyLocaleList() else LocaleListCompat.forLanguageTags(appTag)
             )
         },
-        onRegionChange = { code ->
-            region = code
-            PreferenceHelper.setSelectedCountry(context, code)
-        },
+        onRegionChange = settingsViewModel::setRegion,
         onMyListsClick = onMyListsClick,
         onLicensesClick = onLicenseClick,
         onAboutClick = onAboutClick,
@@ -176,27 +172,6 @@ fun AccountScreen(
         )
     }
 }
-
-// androidApp still keeps the theme in SharedPreferences, as AppCompatDelegate's mode names.
-private fun String?.toThemeMode(): ThemeMode = when (this) {
-    "MODE_NIGHT_NO" -> ThemeMode.Light
-    "MODE_NIGHT_YES" -> ThemeMode.Dark
-    else -> ThemeMode.FollowSystem
-}
-
-private val ThemeMode.storedValue: String
-    get() = when (this) {
-        ThemeMode.Light -> "MODE_NIGHT_NO"
-        ThemeMode.Dark -> "MODE_NIGHT_YES"
-        ThemeMode.FollowSystem -> "MODE_NIGHT_FOLLOW_SYSTEM"
-    }
-
-private val ThemeMode.nightMode: Int
-    get() = when (this) {
-        ThemeMode.Light -> AppCompatDelegate.MODE_NIGHT_NO
-        ThemeMode.Dark -> AppCompatDelegate.MODE_NIGHT_YES
-        ThemeMode.FollowSystem -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
-    }
 
 @Composable
 fun LoginCard(

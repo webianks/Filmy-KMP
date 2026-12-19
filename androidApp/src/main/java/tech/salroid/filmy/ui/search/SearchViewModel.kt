@@ -1,8 +1,8 @@
 package tech.salroid.filmy.ui.search
 
-import android.content.SharedPreferences
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.webianks.filmy.core.datastore.FilmyPreferences
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
@@ -18,10 +18,6 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import tech.salroid.filmy.ui.home.MoviesRepository
-import tech.salroid.filmy.utility.PreferenceHelper.addRecentSearch
-import tech.salroid.filmy.utility.PreferenceHelper.clearRecentSearches
-import tech.salroid.filmy.utility.PreferenceHelper.recentSearches
-import tech.salroid.filmy.utility.PreferenceHelper.removeRecentSearch
 import tech.salroid.filmy.utility.toUserMessageRes
 import javax.inject.Inject
 
@@ -33,14 +29,14 @@ import javax.inject.Inject
 class SearchViewModel @Inject constructor(
     private val moviesRepository: MoviesRepository,
     private val searchPreviewMapper: SearchPreviewMapper,
-    private val sharedPreferences: SharedPreferences
+    private val preferences: FilmyPreferences,
 ) : ViewModel() {
 
     private val _searchQuery = MutableStateFlow("")
     val searchQuery = _searchQuery.asStateFlow()
 
-    private val _recentSearches = MutableStateFlow<List<String>>(sharedPreferences.recentSearches())
-    val recentSearches: StateFlow<List<String>> = _recentSearches.asStateFlow()
+    val recentSearches: StateFlow<List<String>> = preferences.recentSearches
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     val uiState = _searchQuery
         .debounce(300)
@@ -84,17 +80,14 @@ class SearchViewModel @Inject constructor(
 
     fun commitSearch(query: String) {
         if (query.isBlank()) return
-        sharedPreferences.addRecentSearch(query)
-        _recentSearches.value = sharedPreferences.recentSearches()
+        viewModelScope.launch { preferences.addRecentSearch(query) }
     }
 
     fun removeRecentSearch(query: String) {
-        sharedPreferences.removeRecentSearch(query)
-        _recentSearches.value = sharedPreferences.recentSearches()
+        viewModelScope.launch { preferences.removeRecentSearch(query) }
     }
 
     fun clearRecentSearches() {
-        sharedPreferences.clearRecentSearches()
-        _recentSearches.value = emptyList()
+        viewModelScope.launch { preferences.clearRecentSearches() }
     }
 }

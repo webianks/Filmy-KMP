@@ -29,7 +29,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -44,25 +43,24 @@ import tech.salroid.filmy.core.navigation.AppNavigationBar
 import tech.salroid.filmy.core.navigation.AppRoute
 import tech.salroid.filmy.core.navigation.TopLevelDestinations
 import tech.salroid.filmy.ui.search.SearchViewModel
-import tech.salroid.filmy.utility.PreferenceHelper
 
 @Composable
 fun FilmyApp(
     windowSizeClass: WindowSizeClass = currentWindowAdaptiveInfo(
         supportLargeAndXLargeWidth = true
     ).windowSizeClass,
+    showOnboarding: Boolean,
     searchViewModel: SearchViewModel = viewModel(),
     throughShortcut: Boolean = false
 ) {
     val navController = rememberNavController()
     val snackBarHostState = remember { SnackbarHostState() }
     val textFieldState = remember { TextFieldState() }
-    val context = LocalContext.current
     // Saveable so the graph keeps the same start destination when the activity is recreated
     // (e.g. on a theme change) and the restored back stack still matches it.
     val startDestination = rememberSaveable {
         when {
-            PreferenceHelper.isColdStart(context) -> AppRoute.Onboarding.route
+            showOnboarding -> AppRoute.Onboarding.route
             throughShortcut -> AppRoute.CollectionGraph.route
             else -> AppRoute.MoviesGraph.route
         }

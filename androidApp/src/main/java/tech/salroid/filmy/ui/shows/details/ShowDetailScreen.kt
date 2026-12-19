@@ -54,7 +54,7 @@ fun ShowDetailsScreen(
     // title is already in one - and again after a login from this screen.
     val canManageLists by loginViewModel.canManageLists.collectAsStateWithLifecycle()
     LaunchedEffect(showId, canManageLists) {
-        if (canManageLists) {
+        if (canManageLists == true) {
             viewModel.loadUserLists(showId, isTv = true)
         }
     }

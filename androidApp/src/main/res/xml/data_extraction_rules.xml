@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Android 12+. The TMDB session and access token live in filmy_account.xml
-     (and, once the app reads DataStore, datastore/filmy_account.preferences_pb)
+<!-- Android 12+. The TMDB session and access token live in
+     datastore/filmy_account.preferences_pb (filmy_account.xml until it is migrated)
      and must never leave the device; everything else is still backed up. -->
 <data-extraction-rules>
     <cloud-backup>

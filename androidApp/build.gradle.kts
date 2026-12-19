@@ -102,12 +102,15 @@ dependencies {
     implementation(project(":shared"))
     // Screens already moved, called from AppNavHost until navigation moves into shared.
     implementation(project(":core:model"))
+    implementation(project(":core:datastore"))
     implementation(project(":core:ui"))
+    implementation(project(":feature:account:presentation"))
     implementation(project(":feature:details:presentation"))
     implementation(project(":feature:people:presentation"))
     implementation(project(":feature:settings:presentation"))
     // androidContext() for initKoin's config.
     implementation(libs.koin.android)
+    implementation(libs.koin.compose.viewmodel)
 
     implementation(libs.kotlin.stdlib.jdk7)
     implementation(libs.material)
@@ -124,7 +127,6 @@ dependencies {
     implementation(libs.androidx.palette.ktx)
     implementation(libs.androidx.concurrent.futures.ktx)
 
-    implementation(libs.androidx.preference.ktx)
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter.kotlinx.serialization)

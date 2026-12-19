@@ -7,8 +7,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import tech.salroid.filmy.FakeSharedPreferences
-import tech.salroid.filmy.utility.PreferenceHelper
+import kotlinx.coroutines.flow.MutableStateFlow
+import tech.salroid.filmy.fakeFilmyPreferences
 import tech.salroid.filmy.utility.resolveImageLanguages
 
 /**
@@ -23,10 +23,10 @@ class AppModuleInterceptorTest {
 
     private fun executeAndCapture(
         url: String,
-        prefs: FakeSharedPreferences = FakeSharedPreferences(),
+        region: String = "US",
         userAuthorization: String? = null
     ) {
-        val client = AppModule.provideOkhttpClient(prefs)
+        val client = AppModule.provideOkhttpClient(fakeFilmyPreferences(MutableStateFlow(region)))
             .newBuilder()
             .addInterceptor { chain ->
                 capturedRequest = chain.request()
@@ -77,10 +77,7 @@ class AppModuleInterceptorTest {
 
     @Test
     fun `the stored region preference is used when set`() {
-        val prefs = FakeSharedPreferences()
-        prefs.edit().putString(PreferenceHelper.COUNTRY_KEY, "IN").apply()
-
-        executeAndCapture("https://api.themoviedb.org/3/movie/popular", prefs)
+        executeAndCapture("https://api.themoviedb.org/3/movie/popular", region = "IN")
 
         assertEquals("IN", capturedRequest.url.queryParameter("region"))
     }
@@ -94,10 +91,7 @@ class AppModuleInterceptorTest {
 
     @Test
     fun `a region already on the request is replaced, not duplicated`() {
-        val prefs = FakeSharedPreferences()
-        prefs.edit().putString(PreferenceHelper.COUNTRY_KEY, "IN").apply()
-
-        executeAndCapture("https://api.themoviedb.org/3/movie/popular?region=US&language=xx", prefs)
+        executeAndCapture("https://api.themoviedb.org/3/movie/popular?region=US&language=xx", region = "IN")
 
         assertEquals(listOf("IN"), capturedRequest.url.queryParameterValues("region"))
         assertEquals(1, capturedRequest.url.queryParameterValues("language").size)

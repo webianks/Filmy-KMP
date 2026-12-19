@@ -1,11 +1,11 @@
 package tech.salroid.filmy.ui.movies
 
-import android.content.SharedPreferences
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import androidx.paging.map
+import com.webianks.filmy.core.datastore.FilmyPreferences
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -25,7 +25,6 @@ import tech.salroid.filmy.ui.home.AccountSyncRepository
 import tech.salroid.filmy.ui.home.MoviesRepository
 import tech.salroid.filmy.utility.ApiLanguage
 import tech.salroid.filmy.utility.ImageConfig
-import tech.salroid.filmy.utility.PreferenceHelper.selectedCountryFlow
 import javax.inject.Inject
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -34,7 +33,7 @@ class MoviesViewModel @Inject constructor(
     private val moviesRepository: MoviesRepository,
     private val moviePreviewMapper: MoviePreviewMapper,
     private val accountSyncRepository: AccountSyncRepository,
-    sharedPreferences: SharedPreferences
+    preferences: FilmyPreferences,
 ) : ViewModel() {
 
     private val _selectedCategory = MutableStateFlow(Movie.MovieType.TRENDING)
@@ -42,7 +41,7 @@ class MoviesViewModel @Inject constructor(
 
     val moviesPagingData: Flow<PagingData<MoviePreview>> = combine(
         _selectedCategory,
-        sharedPreferences.selectedCountryFlow(),
+        preferences.region,
         ApiLanguage.tag
     ) { category, _, _ -> category }
         .flatMapLatest { category ->

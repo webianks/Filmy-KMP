@@ -30,9 +30,12 @@ fun AddToListFlow(
     onDismiss: () -> Unit
 ) {
     val canManageLists by loginViewModel.canManageLists.collectAsStateWithLifecycle()
+    val isLoggedIn by viewModel.isLoggedIn.collectAsStateWithLifecycle()
     val startLogin = rememberLoginLauncher(loginViewModel)
 
-    if (canManageLists) {
+    if (canManageLists == null || isLoggedIn == null) return
+
+    if (canManageLists == true) {
         val userLists by viewModel.userLists.collectAsStateWithLifecycle()
         val listMembership by viewModel.listMembership.collectAsStateWithLifecycle()
         val isLoading by viewModel.userListsLoading.collectAsStateWithLifecycle()
@@ -57,7 +60,7 @@ fun AddToListFlow(
         LoginRequiredDialog(
             // Someone with a session but no list access logged in before
             // lists could hold shows; one more login upgrades them.
-            message = if (viewModel.isLoggedIn()) {
+            message = if (isLoggedIn == true) {
                 stringResource(R.string.lists_relogin_required_message)
             } else {
                 stringResource(R.string.login_required_add_to_list_message)

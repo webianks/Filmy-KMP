@@ -2,10 +2,13 @@ package tech.salroid.filmy.ui.onboarding
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.webianks.filmy.core.datastore.FilmyPreferences
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import tech.salroid.filmy.ui.home.MoviesRepository
 import tech.salroid.filmy.utility.ImageConfig
@@ -19,7 +22,8 @@ import javax.inject.Inject
  */
 @HiltViewModel
 class OnboardingViewModel @Inject constructor(
-    private val moviesRepository: MoviesRepository
+    private val moviesRepository: MoviesRepository,
+    private val preferences: FilmyPreferences,
 ) : ViewModel() {
 
     private val _posterUrls = MutableStateFlow<List<String>>(emptyList())
@@ -28,6 +32,15 @@ class OnboardingViewModel @Inject constructor(
     /** Best-effort IP-based country guess, null until resolved (or if it fails). */
     private val _detectedCountry = MutableStateFlow<String?>(null)
     val detectedCountry: StateFlow<String?> = _detectedCountry.asStateFlow()
+
+    /** The saved region, else the device's: what the picker starts on. */
+    val storedRegion: StateFlow<String?> = preferences.region
+        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    suspend fun complete(countryCode: String) {
+        preferences.setRegion(countryCode)
+        preferences.setColdStartDone()
+    }
 
     init {
         viewModelScope.launch {

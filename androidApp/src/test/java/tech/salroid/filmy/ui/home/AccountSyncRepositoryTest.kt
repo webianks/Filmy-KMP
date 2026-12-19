@@ -40,8 +40,8 @@ class AccountSyncRepositoryTest {
         // Empty-sync defaults: everything used by syncIfNeeded()'s pull/push path is
         // stubbed to "nothing to do" so individual tests only need to override the
         // specific calls relevant to what they're asserting.
-        every { accountRepository.isLoggedIn() } returns true
-        every { accountRepository.getSessionIdFromPref() } returns SESSION_ID
+        coEvery { accountRepository.isLoggedIn() } returns true
+        coEvery { accountRepository.getSessionIdFromPref() } returns SESSION_ID
         every { accountRepository.getProfileFromLocal() } returns Profile(id = ACCOUNT_ID)
 
         every { accountRepository.getFavoriteMovies(ACCOUNT_ID, SESSION_ID, any()) } returns
@@ -67,7 +67,7 @@ class AccountSyncRepositoryTest {
 
     @Test
     fun `syncIfNeeded does nothing when the user is not logged in`() = runTest {
-        every { accountRepository.isLoggedIn() } returns false
+        coEvery { accountRepository.isLoggedIn() } returns false
 
         repository.syncIfNeeded()
 
@@ -76,7 +76,7 @@ class AccountSyncRepositoryTest {
 
     @Test
     fun `syncIfNeeded does nothing when there is no session id`() = runTest {
-        every { accountRepository.getSessionIdFromPref() } returns null
+        coEvery { accountRepository.getSessionIdFromPref() } returns null
 
         repository.syncIfNeeded()
 
@@ -98,7 +98,7 @@ class AccountSyncRepositoryTest {
         repository.syncIfNeeded()
         repository.syncIfNeeded()
 
-        verify(exactly = 1) { accountRepository.isLoggedIn() }
+        coVerify(exactly = 1) { accountRepository.isLoggedIn() }
     }
 
     @Test
@@ -108,7 +108,7 @@ class AccountSyncRepositoryTest {
         repository.syncIfNeeded()
         repository.syncIfNeeded()
 
-        verify(exactly = 1) { accountRepository.isLoggedIn() }
+        coVerify(exactly = 1) { accountRepository.isLoggedIn() }
     }
 
     // --- pull path ---
@@ -192,7 +192,7 @@ class AccountSyncRepositoryTest {
 
     @Test
     fun `pushItemState no-ops as success when logged out`() = runTest {
-        every { accountRepository.isLoggedIn() } returns false
+        coEvery { accountRepository.isLoggedIn() } returns false
 
         val result = repository.pushItemState(MovieDetails(id = 1))
 
@@ -270,7 +270,7 @@ class AccountSyncRepositoryTest {
 
     @Test
     fun `pushRating no-ops as success when logged out`() = runTest {
-        every { accountRepository.isLoggedIn() } returns false
+        coEvery { accountRepository.isLoggedIn() } returns false
 
         assertTrue(repository.pushRating(MovieDetails(id = 1, userRating = 4.5f)))
     }

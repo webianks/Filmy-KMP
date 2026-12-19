@@ -12,7 +12,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
-import tech.salroid.filmy.FakeSharedPreferences
+import tech.salroid.filmy.fakeFilmyPreferences
 import tech.salroid.filmy.MainDispatcherRule
 import tech.salroid.filmy.cancelScopeAndJoin
 import tech.salroid.filmy.data.local.model.SearchResult
@@ -29,14 +29,12 @@ class SearchViewModelTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     private lateinit var moviesRepository: MoviesRepository
-    private lateinit var sharedPreferences: FakeSharedPreferences
     private lateinit var viewModel: SearchViewModel
 
     @Before
     fun setUp() {
         moviesRepository = mockk()
-        sharedPreferences = FakeSharedPreferences()
-        viewModel = SearchViewModel(moviesRepository, SearchPreviewMapper(), sharedPreferences)
+        viewModel = SearchViewModel(moviesRepository, SearchPreviewMapper(), fakeFilmyPreferences())
     }
 
     @After

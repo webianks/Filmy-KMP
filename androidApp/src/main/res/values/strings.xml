@@ -64,12 +64,8 @@
     <!-- TODO Add Translations of these -->
 
     <!-- Pref Keys -->
-    <string name="theme_key" translatable="false">themeKey</string>
 
     <!-- Pref Values -->
-    <string name="mode_night_no" translatable="false">MODE_NIGHT_NO</string>
-    <string name="mode_night_yes" translatable="false">MODE_NIGHT_YES</string>
-    <string name="mode_night_follow_system" translatable="false">MODE_NIGHT_FOLLOW_SYSTEM</string>
     <string name="login_message">Log in to your TMDB account!</string>
     <string name="login_message_benefit">Create custom personal lists, track what you\'ve seen, rate movies etc.</string>
     <string name="login_now">Login</string>

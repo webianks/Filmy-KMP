@@ -52,7 +52,7 @@ class MyListsViewModelTest {
     @Test
     fun `init loads the user's lists when logged in`() = runTest {
         accountRepository = mockk()
-        every { accountRepository.canManageLists() } returns true
+        coEvery { accountRepository.canManageLists() } returns true
         val list = TmdbList(id = 1, name = "Watch later")
         coEvery { accountRepository.getLists() } returns
             flowOf(TmdbListsResponse(results = listOf(list)))
@@ -78,7 +78,7 @@ class MyListsViewModelTest {
     @Test
     fun `each list's first few titles are loaded for its card, movies and shows alike`() = runTest {
         accountRepository = mockk()
-        every { accountRepository.canManageLists() } returns true
+        coEvery { accountRepository.canManageLists() } returns true
         coEvery { accountRepository.getLists() } returns
             flowOf(TmdbListsResponse(results = listOf(TmdbList(id = 1, name = "Mix", itemCount = 6))))
         coEvery { accountRepository.getListDetails(1) } returns flowOf(
@@ -108,7 +108,7 @@ class MyListsViewModelTest {
     @Test
     fun `empty lists are not fetched, and one list failing leaves the others' titles`() = runTest {
         accountRepository = mockk()
-        every { accountRepository.canManageLists() } returns true
+        coEvery { accountRepository.canManageLists() } returns true
         coEvery { accountRepository.getLists() } returns flowOf(
             TmdbListsResponse(
                 results = listOf(
@@ -135,7 +135,7 @@ class MyListsViewModelTest {
     @Test
     fun `deleting a list drops its card titles too`() = runTest {
         accountRepository = mockk()
-        every { accountRepository.canManageLists() } returns true
+        coEvery { accountRepository.canManageLists() } returns true
         coEvery { accountRepository.getLists() } returns
             flowOf(TmdbListsResponse(results = listOf(TmdbList(id = 9, name = "Doomed", itemCount = 1))))
         coEvery { accountRepository.getListDetails(9) } returns
@@ -154,7 +154,7 @@ class MyListsViewModelTest {
     @Test
     fun `init does nothing without list access`() {
         accountRepository = mockk()
-        every { accountRepository.canManageLists() } returns false
+        coEvery { accountRepository.canManageLists() } returns false
 
         val viewModel = viewModel()
 
@@ -164,10 +164,10 @@ class MyListsViewModelTest {
     @Test
     fun `createList appends the new list locally on success`() = runTest {
         accountRepository = mockk()
-        every { accountRepository.canManageLists() } returns false // skip init's loadLists
+        coEvery { accountRepository.canManageLists() } returns false // skip init's loadLists
 
         val viewModel = viewModel()
-        every { accountRepository.canManageLists() } returns true
+        coEvery { accountRepository.canManageLists() } returns true
         coEvery { accountRepository.createList("New list") } returns
             flowOf(CreateListResponse(listId = 42))
 
@@ -192,7 +192,7 @@ class MyListsViewModelTest {
     @Test
     fun `deleteList removes optimistically and keeps it removed on success`() = runTest {
         accountRepository = mockk()
-        every { accountRepository.canManageLists() } returns true
+        coEvery { accountRepository.canManageLists() } returns true
         val list = TmdbList(id = 9, name = "Doomed")
         coEvery { accountRepository.getLists() } returns
             flowOf(TmdbListsResponse(results = listOf(list)))
@@ -211,7 +211,7 @@ class MyListsViewModelTest {
     @Test
     fun `deleteList rolls back when list access is gone at push time`() = runTest {
         accountRepository = mockk()
-        every { accountRepository.canManageLists() } returns true
+        coEvery { accountRepository.canManageLists() } returns true
         val list = TmdbList(id = 9, name = "Doomed")
         coEvery { accountRepository.getLists() } returns
             flowOf(TmdbListsResponse(results = listOf(list)))
@@ -220,7 +220,7 @@ class MyListsViewModelTest {
         waitFor { viewModel.lists.value == listOf(list) && !viewModel.isLoading.value }
 
         val pushGate = CountDownLatch(1)
-        every { accountRepository.canManageLists() } answers {
+        coEvery { accountRepository.canManageLists() } answers {
             pushGate.await(2, TimeUnit.SECONDS)
             false
         }
@@ -230,7 +230,7 @@ class MyListsViewModelTest {
         pushGate.countDown()
         // 2nd call overall (1st was init's loadLists) - waiting for it confirms
         // the rollback branch has run to completion.
-        verify(timeout = 1000, exactly = 2) { accountRepository.canManageLists() }
+        coVerify(timeout = 1000, exactly = 2) { accountRepository.canManageLists() }
         waitFor { viewModel.lists.value.isNotEmpty() }
         assertEquals(listOf(list), viewModel.lists.value)
     }

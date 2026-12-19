@@ -2,7 +2,9 @@ package com.webianks.filmy.core.datastore.di
 
 import com.webianks.filmy.core.datastore.ACCOUNT_FILE
 import com.webianks.filmy.core.datastore.SETTINGS_FILE
+import com.webianks.filmy.core.datastore.accountMigration
 import com.webianks.filmy.core.datastore.createPreferencesDataStore
+import com.webianks.filmy.core.datastore.settingsMigration
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.Module
 import org.koin.dsl.module
@@ -12,14 +14,14 @@ import org.koin.dsl.module
 internal actual val platformDatastoreModule: Module = module {
     single(SettingsDataStore) {
         createPreferencesDataStore(
-            androidContext().filesDir
-                .resolve("datastore/$SETTINGS_FILE").absolutePath
+            androidContext().filesDir.resolve("datastore/$SETTINGS_FILE").absolutePath,
+            migrations = listOf(settingsMigration(androidContext())),
         )
     }
     single(AccountDataStore) {
         createPreferencesDataStore(
-            androidContext().filesDir
-                .resolve("datastore/$ACCOUNT_FILE").absolutePath
+            androidContext().filesDir.resolve("datastore/$ACCOUNT_FILE").absolutePath,
+            migrations = listOf(accountMigration(androidContext())),
         )
     }
 }

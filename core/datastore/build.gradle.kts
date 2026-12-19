@@ -16,5 +16,10 @@ kotlin {
         commonTest.dependencies {
             implementation(libs.kotlinx.coroutines.test.kmp)
         }
+        getByName("androidHostTest").dependencies {
+            implementation(libs.junit)
+            implementation(libs.robolectric)
+            implementation(libs.androidx.test.core.ktx)
+        }
     }
 }

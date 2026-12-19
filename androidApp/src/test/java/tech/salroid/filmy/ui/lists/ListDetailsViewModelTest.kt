@@ -41,7 +41,7 @@ class ListDetailsViewModelTest {
 
     @Test
     fun `loadListDetails does nothing without list access`() = runTest {
-        every { accountRepository.canManageLists() } returns false
+        coEvery { accountRepository.canManageLists() } returns false
 
         viewModel.loadListDetails(1)
 
@@ -50,7 +50,7 @@ class ListDetailsViewModelTest {
 
     @Test
     fun `loadListDetails gathers every page, movies and shows alike`() = runTest {
-        every { accountRepository.canManageLists() } returns true
+        coEvery { accountRepository.canManageLists() } returns true
         val movie = TmdbListItem(id = 1, mediaType = "movie", title = "A Movie")
         val show = TmdbListItem(id = 2, mediaType = "tv", name = "A Show")
         coEvery { accountRepository.getListDetails(5, 1) } returns
@@ -71,7 +71,7 @@ class ListDetailsViewModelTest {
         val show = TmdbListItem(id = 7, mediaType = "tv", name = "To Remove")
         // Same id as the show, but a movie: it must survive the removal.
         val movie = TmdbListItem(id = 7, mediaType = "movie", title = "Keeps")
-        every { accountRepository.canManageLists() } returns true
+        coEvery { accountRepository.canManageLists() } returns true
         coEvery { accountRepository.getListDetails(1, 1) } returns
             flowOf(TmdbListDetailsResponse(id = 1, items = listOf(show, movie)))
         coEvery { accountRepository.removeFromList(1, 7, true) } returns flowOf(ListItemsResponse(success = true))
@@ -93,7 +93,7 @@ class ListDetailsViewModelTest {
     fun `removeItem rolls back when TMDB rejects the removal`() = runTest {
         val movie = TmdbListItem(id = 7, mediaType = "movie", title = "To Remove")
         val other = TmdbListItem(id = 8, mediaType = "movie", title = "Keeps")
-        every { accountRepository.canManageLists() } returns true
+        coEvery { accountRepository.canManageLists() } returns true
         coEvery { accountRepository.getListDetails(1, 1) } returns
             flowOf(TmdbListDetailsResponse(id = 1, items = listOf(movie, other)))
         coEvery { accountRepository.removeFromList(1, 7, false) } returns

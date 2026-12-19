@@ -39,7 +39,6 @@ import tech.salroid.filmy.data.local.model.watch_providers.Rent
 import tech.salroid.filmy.data.local.model.watch_providers.WatchProviderCountry
 import tech.salroid.filmy.data.local.model.watch_providers.WatchProviderResponse
 import tech.salroid.filmy.ui.common.model.RatingSource
-import tech.salroid.filmy.utility.PreferenceHelper
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
@@ -209,7 +208,6 @@ class MediaDetailsMapperTest {
 
     @Test
     fun `certification prefers the user's selected region over US`() {
-        PreferenceHelper.setSelectedCountry(ApplicationProvider.getApplicationContext(), "IN")
         val releaseDates = ReleaseDatesResponse(
             results = listOf(
                 CountryReleaseDates(iso31661 = "US", releaseDates = listOf(ReleaseDateEntry(certification = "PG-13"))),
@@ -217,26 +215,24 @@ class MediaDetailsMapperTest {
             )
         )
 
-        val result = mapper.map(MovieDetails(id = 1), null, null, null, null, null, null, null, releaseDates = releaseDates)
+        val result = mapper.map(MovieDetails(id = 1), null, null, null, null, null, null, null, releaseDates = releaseDates, region = "IN")
 
         assertEquals("U/A", result?.certification)
     }
 
     @Test
     fun `certification falls back to US when the preferred region has no data`() {
-        PreferenceHelper.setSelectedCountry(ApplicationProvider.getApplicationContext(), "FR")
         val releaseDates = ReleaseDatesResponse(
             results = listOf(CountryReleaseDates(iso31661 = "US", releaseDates = listOf(ReleaseDateEntry(certification = "PG-13"))))
         )
 
-        val result = mapper.map(MovieDetails(id = 1), null, null, null, null, null, null, null, releaseDates = releaseDates)
+        val result = mapper.map(MovieDetails(id = 1), null, null, null, null, null, null, null, releaseDates = releaseDates, region = "FR")
 
         assertEquals("PG-13", result?.certification)
     }
 
     @Test
     fun `certification falls back to content ratings when release dates have no certification`() {
-        PreferenceHelper.setSelectedCountry(ApplicationProvider.getApplicationContext(), "US")
         val contentRatings = ContentRatingsResponse(results = listOf(ContentRating(iso31661 = "US", rating = "TV-14")))
 
         val result = mapper.map(
@@ -397,7 +393,6 @@ class MediaDetailsMapperTest {
 
     @Test
     fun `watch providers prefer the selected region falling back to US`() {
-        PreferenceHelper.setSelectedCountry(ApplicationProvider.getApplicationContext(), "IN")
         val watchProviders = WatchProviderResponse(
             results = mapOf(
                 "US" to WatchProviderCountry(flatrate = arrayListOf(FlatRate(providerId = 1, providerName = "US Provider", logoPath = "/us.jpg"))),
@@ -405,14 +400,13 @@ class MediaDetailsMapperTest {
             )
         )
 
-        val result = mapper.map(MovieDetails(id = 1), null, null, watchProviders, null, null, null, null)
+        val result = mapper.map(MovieDetails(id = 1), null, null, watchProviders, null, null, null, null, region = "IN")
 
         assertEquals(listOf("IN Provider"), result?.watchProviders?.providers?.map { it.name })
     }
 
     @Test
     fun `watch providers merge stream buy and rent and dedupe by provider id`() {
-        PreferenceHelper.setSelectedCountry(ApplicationProvider.getApplicationContext(), "US")
         val watchProviders = WatchProviderResponse(
             results = mapOf(
                 "US" to WatchProviderCountry(
@@ -430,7 +424,6 @@ class MediaDetailsMapperTest {
 
     @Test
     fun `watch providers filter out entries with no logo`() {
-        PreferenceHelper.setSelectedCountry(ApplicationProvider.getApplicationContext(), "US")
         val watchProviders = WatchProviderResponse(
             results = mapOf("US" to WatchProviderCountry(flatrate = arrayListOf(FlatRate(providerId = 1, providerName = "No Logo", logoPath = ""))))
         )
@@ -442,7 +435,6 @@ class MediaDetailsMapperTest {
 
     @Test
     fun `watch providers surface just the link when there are no providers`() {
-        PreferenceHelper.setSelectedCountry(ApplicationProvider.getApplicationContext(), "US")
         val watchProviders = WatchProviderResponse(results = mapOf("US" to WatchProviderCountry(link = "https://tmdb.example/watch")))
 
         val result = mapper.map(MovieDetails(id = 1), null, null, watchProviders, null, null, null, null)

@@ -80,12 +80,12 @@ fun MyListsScreen(
     // Logging in here refreshes this same screen's lists immediately -
     // no need to leave and come back.
     LaunchedEffect(profile, canManageLists) {
-        if (profile != null && canManageLists) {
+        if (profile != null && canManageLists == true) {
             viewModel.loadLists()
         }
     }
 
-    if (profile == null || !canManageLists) {
+    if (profile == null || canManageLists == false) {
         LoggedOutContent(
             // Logged in, but from before lists could hold shows: one more
             // login grants the access they need.
@@ -101,7 +101,7 @@ fun MyListsScreen(
         MyListsContent(
             lists = lists,
             itemPreviews = itemPreviews,
-            isLoading = isLoading,
+            isLoading = isLoading || canManageLists == null,
             onListClick = onListClick,
             onCreateClick = { showCreateDialog = true },
             onListLongClick = { listToDelete = it },

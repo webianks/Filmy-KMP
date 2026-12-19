@@ -1,6 +1,7 @@
 package tech.salroid.filmy.ui.onboarding
 
 import app.cash.turbine.test
+import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.flowOf
@@ -10,6 +11,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import tech.salroid.filmy.MainDispatcherRule
+import tech.salroid.filmy.fakeFilmyPreferences
 import tech.salroid.filmy.cancelScopeAndJoin
 import tech.salroid.filmy.data.local.db.entity.Movie
 import tech.salroid.filmy.data.local.model.MoviesResponse
@@ -48,7 +50,7 @@ class OnboardingViewModelTest {
         every { moviesRepository.getMoviesFlow(type = "day", isTrending = true) } returns
             flowOf(Result.success(MoviesResponse(results = movies)))
 
-        viewModel = OnboardingViewModel(moviesRepository)
+        viewModel = OnboardingViewModel(moviesRepository, fakeFilmyPreferences())
 
         viewModel!!.posterUrls.test {
             val urls = awaitItem()
@@ -67,12 +69,25 @@ class OnboardingViewModelTest {
         every { moviesRepository.getMoviesFlow(type = "day", isTrending = true) } returns
             flowOf(Result.failure(RuntimeException("network error")))
 
-        viewModel = OnboardingViewModel(moviesRepository)
+        viewModel = OnboardingViewModel(moviesRepository, fakeFilmyPreferences())
 
         viewModel!!.posterUrls.test {
             assertEquals(emptyList<String>(), awaitItem())
             expectNoEvents()
             cancelAndIgnoreRemainingEvents()
         }
+    }
+
+    @Test
+    fun `completing onboarding saves the region and marks it done`() = runTest {
+        val moviesRepository = mockk<MoviesRepository>()
+        every { moviesRepository.getMoviesFlow(type = "day", isTrending = true) } returns flowOf()
+        val preferences = fakeFilmyPreferences()
+        viewModel = OnboardingViewModel(moviesRepository, preferences)
+
+        viewModel!!.complete("IN")
+
+        assertEquals("IN", viewModel!!.storedRegion.value)
+        coVerify { preferences.setColdStartDone() }
     }
 }

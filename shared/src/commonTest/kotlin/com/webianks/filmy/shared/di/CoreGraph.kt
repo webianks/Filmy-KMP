@@ -23,6 +23,12 @@ import com.webianks.filmy.feature.account.presentation.MyListsViewModel
 import com.webianks.filmy.feature.account.presentation.OnboardingViewModel
 import com.webianks.filmy.feature.account.presentation.SettingsViewModel
 import com.webianks.filmy.feature.browse.domain.BrowseRepository
+import com.webianks.filmy.feature.details.domain.DetailsRepository
+import com.webianks.filmy.feature.details.domain.RatingsRepository
+import com.webianks.filmy.feature.details.presentation.FranchiseViewModel
+import com.webianks.filmy.feature.details.presentation.GalleryViewModel
+import com.webianks.filmy.feature.details.presentation.MediaDetailsViewModel
+import com.webianks.filmy.feature.details.presentation.SeasonViewModel
 import com.webianks.filmy.feature.browse.presentation.DiscoverViewModel
 import com.webianks.filmy.feature.browse.presentation.MoviesViewModel
 import com.webianks.filmy.feature.browse.presentation.ShowsViewModel
@@ -75,6 +81,12 @@ fun assertCoreGraphResolves(platform: KoinAppDeclaration = {}) {
             get<CollectionsViewModel>()
             get<MyListsViewModel>()
             get<ListDetailsViewModel> { parametersOf(1) }
+            get<DetailsRepository>()
+            get<RatingsRepository>()
+            get<MediaDetailsViewModel> { parametersOf(550, MediaType.MOVIE) }
+            get<SeasonViewModel> { parametersOf(1399, 1) }
+            get<GalleryViewModel> { parametersOf(550, MediaType.MOVIE) }
+            get<FranchiseViewModel> { parametersOf(10) }
         }
     } finally {
         app.close()

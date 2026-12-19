@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Terug</string>
+    <string name="retry">Opnieuw proberen</string>
+    <string name="close">Sluiten</string>
+    <string name="list_empty">Deze lijst is leeg.</string>
+</resources>

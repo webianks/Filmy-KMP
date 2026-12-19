@@ -3,7 +3,7 @@
 # ===============================
 
 # App secrets (custom)
-app/src/main/res/values/secrets.xml
+androidApp/src/main/res/values/secrets.xml
 secrets.properties
 
 # Build outputs / caches
@@ -76,4 +76,13 @@ Thumbs.db
 freeline.py
 freeline/
 freeline_project_description.json
-app/release/
+androidApp/release/
+
+# Kotlin 2.x per-project caches
+.kotlin/
+
+# Xcode (iosApp)
+xcuserdata/
+DerivedData/
+*.xcuserstate
+iosApp/build/

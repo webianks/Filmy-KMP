@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_open_details">Open details</string>
+    <string name="more_options">More options</string>
+    <string name="cd_add_to_watchlist">Add to Watchlist</string>
+    <string name="cd_remove_from_watchlist">Remove from Watchlist</string>
+    <string name="cd_mark_watched">Mark as Watched</string>
+    <string name="cd_mark_unwatched">Mark as Unwatched</string>
+    <string name="error_timeout">Request timed out. Please try again.</string>
+    <string name="error_no_internet">No internet connection. Check your network and try again.</string>
+    <string name="error_server">Something went wrong on our end. Please try again later.</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="website">Website</string>
+    <string name="region">Region</string>
+    <string name="search_country">Search country</string>
+    <string name="cancel">Cancel</string>
+    <string name="create_new_list">Create new list</string>
+    <string name="list_name_hint">List name</string>
+    <string name="create">Create</string>
+    <string name="app_name">Filmy</string>
+</resources>

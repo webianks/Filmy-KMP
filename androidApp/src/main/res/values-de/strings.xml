@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">Filmy</string>
+
+    <string name="widget_watchlist_title">Merkliste</string>
+    <string name="widget_watchlist_empty">Keine Einträge auf der Merkliste</string>
+    <string name="unknown_title">Unbekannt</string>
+    <string name="media_type_movie">Film</string>
+    <string name="media_type_show">Serie</string>
+    <string name="widget_to_rate_title">Zu bewerten</string>
+    <string name="widget_to_rate_empty">Alles erledigt</string>
+    <string name="cd_mark_watched">Als gesehen markieren</string>
+    <string name="collection_short_label">Sammlung</string>
+    <string name="collection_long_label">Ihre Sammlung öffnen.</string>
+</resources>

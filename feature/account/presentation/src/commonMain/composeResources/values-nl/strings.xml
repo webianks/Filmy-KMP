@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favourite">Bekeken</string>
+    <string name="watchlist">Kijklijst</string>
+    <string name="syncing_tmdb_account">Synchroniseren met je TMDB-account…</string>
+    <string name="your_fav_movies_appear_here">Je bekeken films/series verschijnen hier.</string>
+    <string name="your_watchlist_movies_appear_here">Je kijklijst verschijnt hier.</string>
+    <string name="remove_from_collection">Verwijderen uit collectie</string>
+    <string name="remove_fav_message">Weet je zeker dat je deze film wilt verwijderen uit je bekeken lijst?</string>
+    <string name="remove_watchlist_message">Weet je zeker dat je deze film wilt verwijderen uit je kijklijst?</string>
+    <string name="remove">Verwijderen</string>
+    <string name="badge_show">SERIE</string>
+    <string name="cancel">Annuleren</string>
+    <string name="cd_open_details">Details openen</string>
+    <string name="my_lists">Mijn lijsten</string>
+    <string name="create_new_list">Nieuwe lijst maken</string>
+    <string name="no_lists_yet">Je hebt nog geen lijsten gemaakt.</string>
+    <string name="lists_login_required_message">Log in bij je TMDB-account om je lijsten te bekijken\n en te beheren</string>
+    <string name="lists_relogin_required_message">Lijsten kunnen nu naast films ook series bevatten. Log nog één keer in bij TMDB om je lijsten te blijven gebruiken.</string>
+    <string name="login_now">Inloggen</string>
+    <string name="delete_list_confirmation">Deze lijst verwijderen?</string>
+    <string name="list_more_items">+%1$d meer</string>
+    <plurals name="list_item_count">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+    <string name="welcome_to_filmy">Welkom bij Filmy</string>
+    <string name="onboarding_country_subtitle">Stel je land in voor nauwkeurige streamingaanbieders, beoordelingen en releasedata.</string>
+    <string name="continue_label">Doorgaan</string>
+    <string name="login_message">Log in bij je TMDB-account!</string>
+    <string name="login_message_benefit">Maak persoonlijke lijsten, houd bij wat je hebt gezien, beoordeel films en meer.</string>
+    <string name="logout">Uitloggen</string>
+    <string name="logout_confirmation">Weet je zeker dat je wilt uitloggen?</string>
+    <string name="yes">Ja</string>
+</resources>

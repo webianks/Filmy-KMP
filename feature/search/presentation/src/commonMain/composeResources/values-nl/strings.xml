@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_bar_hint">Zoek films, series of personen</string>
+    <string name="clear_search">Zoekopdracht wissen</string>
+    <string name="no_results_for_query">Geen resultaten voor "%1$s"</string>
+    <string name="search_prefix">Zoeken </string>
+    <string name="movies">Films</string>
+    <string name="tv_shows">Series</string>
+    <string name="people">Personen</string>
+    <string name="recent_searches">Recente zoekopdrachten</string>
+    <string name="clear_all">Alles wissen</string>
+    <string name="remove">Verwijderen</string>
+    <string name="badge_show">SERIE</string>
+    <string name="badge_person">PERSOON</string>
+</resources>

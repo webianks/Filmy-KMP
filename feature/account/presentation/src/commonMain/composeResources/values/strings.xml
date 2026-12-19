@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favourite">Watched</string>
+    <string name="watchlist">Watch List</string>
+    <string name="syncing_tmdb_account">Syncing with your TMDB account…</string>
+    <string name="your_fav_movies_appear_here">Your watched movies/shows will appear here.</string>
+    <string name="your_watchlist_movies_appear_here">Your watchlist appears here.</string>
+    <string name="remove_from_collection">Remove from collection</string>
+    <string name="remove_fav_message">Are you sure you want to remove this movie from your watched list?</string>
+    <string name="remove_watchlist_message">Are you sure you want to remove this movie from your watchlist?</string>
+    <string name="remove">Remove</string>
+    <string name="badge_show">SHOW</string>
+    <string name="cancel">Cancel</string>
+    <string name="cd_open_details">Open details</string>
+    <string name="my_lists">My Lists</string>
+    <string name="create_new_list">Create new list</string>
+    <string name="no_lists_yet">You haven't created any lists yet.</string>
+    <string name="lists_login_required_message">Log in to your TMDB account to view\n and manage your lists</string>
+    <string name="lists_relogin_required_message">Lists can now hold shows as well as movies. Log in to TMDB once more to keep using your lists.</string>
+    <string name="login_now">Login</string>
+    <string name="delete_list_confirmation">Delete this list?</string>
+    <string name="list_more_items">+%1$d more</string>
+    <plurals name="list_item_count">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+    <string name="welcome_to_filmy">Welcome to Filmy</string>
+    <string name="onboarding_country_subtitle">Set your country for accurate watch providers, ratings, and release dates.</string>
+    <string name="continue_label">Continue</string>
+    <string name="login_message">Log in to your TMDB account!</string>
+    <string name="login_message_benefit">Create custom personal lists, track what you've seen, rate movies etc.</string>
+    <string name="logout">Logout</string>
+    <string name="logout_confirmation">Are you sure you want to logout?</string>
+    <string name="yes">Yes</string>
+</resources>

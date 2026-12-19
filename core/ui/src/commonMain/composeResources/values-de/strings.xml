@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_open_details">Details öffnen</string>
+    <string name="more_options">Weitere Optionen</string>
+    <string name="cd_add_to_watchlist">Zur Merkliste hinzufügen</string>
+    <string name="cd_remove_from_watchlist">Von der Merkliste entfernen</string>
+    <string name="cd_mark_watched">Als gesehen markieren</string>
+    <string name="cd_mark_unwatched">Als ungesehen markieren</string>
+    <string name="error_timeout">Zeitüberschreitung der Anfrage. Bitte versuchen Sie es erneut.</string>
+    <string name="error_no_internet">Keine Internetverbindung. Überprüfen Sie Ihr Netzwerk und versuchen Sie es erneut.</string>
+    <string name="error_server">Bei uns ist etwas schiefgelaufen. Bitte versuchen Sie es später erneut.</string>
+    <string name="error_generic">Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.</string>
+    <string name="website">Webseite</string>
+    <string name="region">Region</string>
+    <string name="search_country">Land suchen</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="create_new_list">Neue Liste erstellen</string>
+    <string name="list_name_hint">Listenname</string>
+    <string name="create">Erstellen</string>
+    <string name="app_name">Filmy</string>
+</resources>

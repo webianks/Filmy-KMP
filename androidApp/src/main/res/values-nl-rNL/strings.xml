@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">Filmy</string>
+
+    <string name="widget_watchlist_title">Kijklijst</string>
+    <string name="widget_watchlist_empty">Geen items op de kijklijst</string>
+    <string name="unknown_title">Onbekend</string>
+    <string name="media_type_movie">Film</string>
+    <string name="media_type_show">Serie</string>
+    <string name="widget_to_rate_title">Te beoordelen</string>
+    <string name="widget_to_rate_empty">Je bent helemaal bij</string>
+    <string name="cd_mark_watched">Markeren als bekeken</string>
+    <string name="collection_short_label">Collectie</string>
+    <string name="collection_long_label">Open je collectie.</string>
+</resources>

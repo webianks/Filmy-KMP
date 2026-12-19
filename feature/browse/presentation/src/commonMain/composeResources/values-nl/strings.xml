@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discover_movies_title">Films ontdekken</string>
+    <string name="discover_shows_title">Series ontdekken</string>
+    <string name="discover_filters">Filters</string>
+    <string name="discover_genre_label">Genre</string>
+    <string name="discover_year_label">Jaar</string>
+    <string name="discover_any_year">Elk jaar</string>
+    <string name="discover_sort_label">Sorteren op</string>
+    <string name="discover_min_rating_label">Minimale beoordeling</string>
+    <string name="discover_reset">Resetten</string>
+    <string name="discover_apply">Toepassen</string>
+    <string name="discover_no_results">Geen resultaten gevonden</string>
+    <string name="discover_sort_popularity">Meest populair</string>
+    <string name="discover_sort_rating">Best beoordeeld</string>
+    <string name="discover_sort_newest">Nieuwste</string>
+    <string name="discover_sort_oldest">Oudste</string>
+    <string name="cd_movie_poster">Filmposter van %1$s</string>
+    <string name="cd_show_poster">Serieposter van %1$s</string>
+    <string name="label_trending">Trending</string>
+    <string name="label_pouplar">Populair</string>
+    <string name="label_now_playing">Nu in de bioscoop</string>
+    <string name="label_upcoming">Binnenkort</string>
+    <string name="label_top_rated">Best beoordeeld</string>
+    <string name="tv_label_trending">Trending</string>
+    <string name="tv_label_popular">Populair</string>
+    <string name="tv_label_arriving_today">Vandaag op tv</string>
+    <string name="tv_label_on_tv">Op tv</string>
+    <string name="tv_label_top_rated">Best beoordeeld</string>
+    <string name="more_options">Meer opties</string>
+    <string name="popular_people_title">Populaire personen</string>
+    <string name="no_movies_found">Geen films gevonden</string>
+    <string name="no_shows_found">Geen series gevonden</string>
+</resources>

@@ -118,11 +118,11 @@ Filmy needs **JDK 21** and runs on Android 7.0 (API 24) and up.
    OMDB_API_KEY=your_omdb_api_key
    ```
 
-3. Add a `google-services.json` from your own [Firebase](https://console.firebase.google.com/) project to `app/`, registered for the package `tech.salroid.filmy`.
+3. Add a `google-services.json` from your own [Firebase](https://console.firebase.google.com/) project to `androidApp/`, registered for the package `tech.salroid.filmy`.
 4. Build and install:
 
    ```bash
-   ./gradlew :app:installDebug
+   ./gradlew :androidApp:installDebug
    ```
 
 Both files are gitignored, so your keys stay out of the repository.
@@ -132,11 +132,11 @@ Both files are gitignored, so your keys stay out of the repository.
 ## 🧪 Testing
 
 ```bash
-./gradlew :app:testDebugUnitTest
-./gradlew :app:validateDebugScreenshotTest
+./gradlew :androidApp:testDebugUnitTest
+./gradlew :androidApp:validateDebugScreenshotTest
 ```
 
-Screenshot references are rendered on Linux to match CI, because macOS renders differ slightly. After an intended UI change, run the **Update screenshot references** workflow from the Actions tab and commit its artifact over `app/src/screenshotTestDebug/reference/`.
+Screenshot references are rendered on Linux to match CI, because macOS renders differ slightly. After an intended UI change, run the **Update screenshot references** workflow from the Actions tab and commit its artifact over `androidApp/src/screenshotTestDebug/reference/`.
 
 ---
 

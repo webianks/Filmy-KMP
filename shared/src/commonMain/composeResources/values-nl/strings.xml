@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_movies">Films</string>
+    <string name="tab_shows">Series</string>
+    <string name="tab_collection">Collectie</string>
+    <string name="tab_account">Account</string>
+    <string name="share_app_message">Bekijk deze geweldige film-app.</string>
+    <string name="share_with">Delen met</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">वापस</string>
+    <string name="retry">फिर से कोशिश करें</string>
+    <string name="close">बंद करें</string>
+    <string name="list_empty">यह सूची खाली है।</string>
+</resources>

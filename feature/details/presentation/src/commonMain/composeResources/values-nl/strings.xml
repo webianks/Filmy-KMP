@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="photos">Foto's</string>
+    <string name="backdrops">Achtergronden</string>
+    <string name="posters">Posters</string>
+    <string name="cd_gallery_backdrop">Achtergrondafbeelding %1$d</string>
+    <string name="cd_gallery_poster">Posterafbeelding %1$d</string>
+    <string name="reviews">Recensies</string>
+    <string name="no_reviews_found">Geen recensies gevonden.</string>
+    <string name="where_to_watch">Waar te kijken</string>
+    <string name="no_watch_providers_available">Geen streamingaanbieders beschikbaar voor je regio.</string>
+    <string name="episode_title_format">%1$d. %2$s</string>
+    <string name="cd_read_full_overview">Volledige samenvatting lezen</string>
+    <string name="watched">Bekeken</string>
+    <string name="watched_question">Bekeken?</string>
+    <string name="watchlisted">Op kijklijst</string>
+    <string name="add_to_watchlist">Kijklijst</string>
+    <string name="rate">Beoordelen</string>
+    <string name="in_list">In lijst</string>
+    <string name="add_to_list">Toevoegen aan lijst</string>
+    <string name="view_all">Alles bekijken</string>
+    <string name="ratings">Beoordelingen</string>
+    <string name="rating_source_you">Jij</string>
+    <string name="rating_source_generic">Beoordeling</string>
+    <string name="cd_play_trailer">Trailer afspelen</string>
+    <string name="plus_more">+ Meer</string>
+    <string name="part_of_a_collection">Onderdeel van een collectie</string>
+    <string name="awards">Prijzen</string>
+    <string name="budget">Budget</string>
+    <string name="revenue">Opbrengst</string>
+    <string name="seasons">Seizoenen</string>
+    <plurals name="episode_count">
+        <item quantity="one">%1$d aflevering</item>
+        <item quantity="other">%1$d afleveringen</item>
+    </plurals>
+    <string name="cast">Cast</string>
+    <string name="crew">Crew</string>
+    <string name="similar_shows">Vergelijkbare series</string>
+    <string name="similar">Vergelijkbaar</string>
+    <string name="recommendations">Aanbevelingen</string>
+    <string name="recommended">Aanbevolen</string>
+    <string name="your_rating">Jouw beoordeling</string>
+    <string name="remove_rating">Beoordeling verwijderen</string>
+    <string name="loading_lists">Je lijsten worden geladen</string>
+    <string name="no_lists_yet">Je hebt nog geen lijsten gemaakt.</string>
+    <plurals name="list_item_count">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+    <string name="login_required_title">Inloggen vereist</string>
+    <string name="login_now">Inloggen</string>
+    <string name="lists_relogin_required_message">Lijsten kunnen nu naast films ook series bevatten. Log nog één keer in bij TMDB om je lijsten te blijven gebruiken.</string>
+    <string name="login_required_add_to_list_message">Log in bij je TMDB-account om dit aan een lijst toe te voegen.</string>
+    <string name="couldnt_load_details">Details konden niet worden geladen. Controleer je verbinding.</string>
+    <string name="share">Delen</string>
+    <string name="share_with">Delen met</string>
+    <string name="runtime_hours_minutes">%1$d u %2$d min</string>
+    <string name="runtime_minutes">%1$d min</string>
+    <string name="season_number">Seizoen %1$d</string>
+    <string name="cancel">Annuleren</string>
+    <string name="create_new_list">Nieuwe lijst maken</string>
+</resources>

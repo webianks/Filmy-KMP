@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">फिल्मी</string>
+
+    <string name="widget_watchlist_title">वॉचलिस्ट</string>
+    <string name="widget_watchlist_empty">वॉचलिस्ट में कोई आइटम नहीं</string>
+    <string name="unknown_title">अज्ञात</string>
+    <string name="media_type_movie">फ़िल्म</string>
+    <string name="media_type_show">शो</string>
+    <string name="widget_to_rate_title">रेट करने के लिए</string>
+    <string name="widget_to_rate_empty">आप सब कुछ पूरा कर चुके हैं</string>
+    <string name="cd_mark_watched">देखा गया के रूप में चिह्नित करें</string>
+    <string name="collection_short_label">संग्रह</string>
+    <string name="collection_long_label">अपना संग्रह खोलें।</string>
+</resources>

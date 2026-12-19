@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="photos">फ़ोटो</string>
+    <string name="backdrops">बैकड्रॉप</string>
+    <string name="posters">पोस्टर</string>
+    <string name="cd_gallery_backdrop">बैकड्रॉप छवि %1$d</string>
+    <string name="cd_gallery_poster">पोस्टर छवि %1$d</string>
+    <string name="reviews">समीक्षाएं</string>
+    <string name="no_reviews_found">कोई समीक्षा नहीं मिली।</string>
+    <string name="where_to_watch">कहाँ देखें</string>
+    <string name="no_watch_providers_available">आपके क्षेत्र के लिए कोई वॉच प्रोवाइडर उपलब्ध नहीं है।</string>
+    <string name="episode_title_format">%1$d. %2$s</string>
+    <string name="cd_read_full_overview">पूरा विवरण पढ़ें</string>
+    <string name="watched">देखा गया</string>
+    <string name="watched_question">देखा गया?</string>
+    <string name="watchlisted">वॉचलिस्ट में जोड़ा गया</string>
+    <string name="add_to_watchlist">वॉचलिस्ट</string>
+    <string name="rate">रेट करें</string>
+    <string name="in_list">सूची में</string>
+    <string name="add_to_list">सूची में जोड़ें</string>
+    <string name="view_all">सभी देखें</string>
+    <string name="ratings">रेटिंग</string>
+    <string name="rating_source_you">आप</string>
+    <string name="rating_source_generic">रेटिंग</string>
+    <string name="cd_play_trailer">ट्रेलर चलाएं</string>
+    <string name="plus_more">+ अधिक</string>
+    <string name="part_of_a_collection">एक संग्रह का हिस्सा</string>
+    <string name="awards">पुरस्कार</string>
+    <string name="budget">बजट</string>
+    <string name="revenue">राजस्व</string>
+    <string name="seasons">सीज़न</string>
+    <plurals name="episode_count">
+        <item quantity="one">%1$d एपिसोड</item>
+        <item quantity="other">%1$d एपिसोड</item>
+    </plurals>
+    <string name="cast">कलाकार</string>
+    <string name="crew">क्रू</string>
+    <string name="similar_shows">मिलते-जुलते शो</string>
+    <string name="similar">मिलती-जुलती फ़िल्में</string>
+    <string name="recommendations">सुझाव</string>
+    <string name="recommended">अनुशंसित</string>
+    <string name="your_rating">आपकी रेटिंग</string>
+    <string name="remove_rating">रेटिंग हटाएं</string>
+    <string name="loading_lists">आपकी सूचियाँ लोड हो रही हैं</string>
+    <string name="no_lists_yet">आपने अभी तक कोई सूची नहीं बनाई है।</string>
+    <plurals name="list_item_count">
+        <item quantity="one">%1$d आइटम</item>
+        <item quantity="other">%1$d आइटम</item>
+    </plurals>
+    <string name="login_required_title">लॉग इन आवश्यक है</string>
+    <string name="login_now">लॉग इन करें</string>
+    <string name="lists_relogin_required_message">सूचियों में अब फ़िल्मों के साथ शो भी जोड़े जा सकते हैं। अपनी सूचियों का उपयोग जारी रखने के लिए TMDB में एक बार फिर लॉग इन करें।</string>
+    <string name="login_required_add_to_list_message">इसे किसी सूची में जोड़ने के लिए अपने TMDB खाते में लॉग इन करें।</string>
+    <string name="couldnt_load_details">विवरण लोड नहीं हो सका। अपना कनेक्शन जांचें।</string>
+    <string name="share">साझा करें</string>
+    <string name="share_with">इसके साथ शेयर करें</string>
+    <string name="runtime_hours_minutes">%1$d घं %2$d मि</string>
+    <string name="runtime_minutes">%1$d मि</string>
+    <string name="season_number">सीज़न %1$d</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="create_new_list">नई सूची बनाएं</string>
+</resources>

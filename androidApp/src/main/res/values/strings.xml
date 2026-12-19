@@ -1,0 +1,17 @@
+<resources>
+
+    <string name="collection_short_label">Collections</string>
+    <string name="collection_long_label">Open your collection.</string>
+
+    <string name="app_name">Filmy</string>
+
+    <string name="widget_watchlist_title">Watchlist</string>
+    <string name="widget_watchlist_empty">No items in watchlist</string>
+    <string name="unknown_title">Unknown</string>
+    <string name="media_type_movie">Movie</string>
+    <string name="media_type_show">Show</string>
+    <string name="widget_to_rate_title">To Rate</string>
+    <string name="widget_to_rate_empty">You\'re all caught up</string>
+
+    <string name="cd_mark_watched">Mark as Watched</string>
+</resources>

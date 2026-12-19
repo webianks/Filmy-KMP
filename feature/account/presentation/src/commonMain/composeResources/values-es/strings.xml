@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favourite">Vistas</string>
+    <string name="watchlist">Lista de seguimiento</string>
+    <string name="syncing_tmdb_account">Sincronizando con tu cuenta de TMDB…</string>
+    <string name="your_fav_movies_appear_here">Tus películas/series vistas aparecerán aquí.</string>
+    <string name="your_watchlist_movies_appear_here">Tu lista de seguimiento aparece aquí.</string>
+    <string name="remove_from_collection">Quitar de la colección</string>
+    <string name="remove_fav_message">¿Seguro que quieres quitar esta película de tu lista de vistas?</string>
+    <string name="remove_watchlist_message">¿Seguro que quieres quitar esta película de tu lista de seguimiento?</string>
+    <string name="remove">Quitar</string>
+    <string name="badge_show">SERIE</string>
+    <string name="cancel">Cancelar</string>
+    <string name="cd_open_details">Abrir detalles</string>
+    <string name="my_lists">Mis listas</string>
+    <string name="create_new_list">Crear nueva lista</string>
+    <string name="no_lists_yet">Todavía no has creado ninguna lista.</string>
+    <string name="lists_login_required_message">Inicia sesión en tu cuenta de TMDB para ver\n y gestionar tus listas</string>
+    <string name="lists_relogin_required_message">Las listas ahora pueden incluir series además de películas. Inicia sesión en TMDB una vez más para seguir usando tus listas.</string>
+    <string name="login_now">Iniciar sesión</string>
+    <string name="delete_list_confirmation">¿Eliminar esta lista?</string>
+    <string name="list_more_items">+%1$d más</string>
+    <plurals name="list_item_count">
+        <item quantity="one">%1$d elemento</item>
+        <item quantity="other">%1$d elementos</item>
+    </plurals>
+    <string name="welcome_to_filmy">Bienvenido a Filmy</string>
+    <string name="onboarding_country_subtitle">Configura tu país para obtener proveedores de streaming, valoraciones y fechas de estreno precisos.</string>
+    <string name="continue_label">Continuar</string>
+    <string name="login_message">¡Inicia sesión en tu cuenta de TMDB!</string>
+    <string name="login_message_benefit">Crea listas personalizadas, registra lo que has visto, valora películas y mucho más.</string>
+    <string name="logout">Cerrar sesión</string>
+    <string name="logout_confirmation">¿Seguro que quieres cerrar sesión?</string>
+    <string name="yes">Sí</string>
+</resources>

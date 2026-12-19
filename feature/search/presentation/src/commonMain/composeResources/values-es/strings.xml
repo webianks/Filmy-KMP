@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_bar_hint">Buscar películas, series o personas</string>
+    <string name="clear_search">Borrar búsqueda</string>
+    <string name="no_results_for_query">Sin resultados para "%1$s"</string>
+    <string name="search_prefix">Buscar </string>
+    <string name="movies">Películas</string>
+    <string name="tv_shows">Series</string>
+    <string name="people">Personas</string>
+    <string name="recent_searches">Búsquedas recientes</string>
+    <string name="clear_all">Borrar todo</string>
+    <string name="remove">Quitar</string>
+    <string name="badge_show">SERIE</string>
+    <string name="badge_person">PERSONA</string>
+</resources>

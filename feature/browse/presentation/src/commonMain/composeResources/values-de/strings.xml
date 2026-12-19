@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discover_movies_title">Filme entdecken</string>
+    <string name="discover_shows_title">Serien entdecken</string>
+    <string name="discover_filters">Filter</string>
+    <string name="discover_genre_label">Genre</string>
+    <string name="discover_year_label">Jahr</string>
+    <string name="discover_any_year">Beliebiges Jahr</string>
+    <string name="discover_sort_label">Sortieren nach</string>
+    <string name="discover_min_rating_label">Mindestbewertung</string>
+    <string name="discover_reset">Zurücksetzen</string>
+    <string name="discover_apply">Anwenden</string>
+    <string name="discover_no_results">Keine Ergebnisse gefunden</string>
+    <string name="discover_sort_popularity">Am beliebtesten</string>
+    <string name="discover_sort_rating">Bestbewertet</string>
+    <string name="discover_sort_newest">Neueste</string>
+    <string name="discover_sort_oldest">Älteste</string>
+    <string name="cd_movie_poster">Filmposter von %1$s</string>
+    <string name="cd_show_poster">Serienposter von %1$s</string>
+    <string name="label_trending">Im Trend</string>
+    <string name="label_pouplar">Beliebt</string>
+    <string name="label_now_playing">Jetzt im Kino</string>
+    <string name="label_upcoming">Demnächst</string>
+    <string name="label_top_rated">Bestbewertet</string>
+    <string name="tv_label_trending">Im Trend</string>
+    <string name="tv_label_popular">Beliebt</string>
+    <string name="tv_label_arriving_today">Läuft heute</string>
+    <string name="tv_label_on_tv">Im TV</string>
+    <string name="tv_label_top_rated">Bestbewertet</string>
+    <string name="more_options">Weitere Optionen</string>
+    <string name="popular_people_title">Beliebte Personen</string>
+    <string name="no_movies_found">Keine Filme gefunden</string>
+    <string name="no_shows_found">Keine Serien gefunden</string>
+</resources>
